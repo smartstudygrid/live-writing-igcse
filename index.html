@@ -125,6 +125,95 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 .cfm-box p{margin:0 0 16px;font-size:15px;color:var(--ink)}
 .cfm-act{display:flex;justify-content:flex-end;gap:8px}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:500;box-shadow:0 6px 20px #0004;max-width:90vw;text-align:center}
+/* study guide */
+.sg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:var(--acc2);border-bottom:1px solid #cfe6e2}
+.sg-types{display:flex;flex-wrap:wrap;gap:6px}
+.sg-type{background:#fff;color:var(--ink);border:1px solid #b7dad5;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;transition:all .15s ease}
+.sg-type:hover{border-color:var(--acc);color:var(--acc)}
+.sg-type.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sg-sub{display:flex;gap:6px;padding:12px 20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#fff}
+.sg-tab{background:transparent;color:var(--mut);border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;padding:8px 14px;font-size:14px;font-weight:600}
+.sg-tab:hover{color:var(--ink);background:var(--bg)}
+.sg-tab.on{color:var(--acc);border-bottom-color:var(--acc);background:var(--acc2)}
+.sg-body{padding:20px}
+.sg-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sg-hero h2{margin:0 0 4px;font-size:20px;color:var(--ink)}
+.sg-hero p{margin:0;color:var(--mut);font-size:14.5px;max-width:760px}
+.sg-pills{display:flex;flex-wrap:wrap;gap:6px}
+.sg-fmt{display:flex;flex-direction:column;gap:10px}
+.sg-fcard{display:grid;grid-template-columns:220px 1fr;gap:14px;background:#fafcfd;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px}
+@media(max-width:720px){.sg-fcard{grid-template-columns:1fr;gap:6px}}
+.sg-fpart b{display:block;font-size:15px;color:var(--ink)}
+.sg-fpart small{color:var(--acc);font-weight:600;font-size:12.5px}
+.sg-fdesc{margin:0;padding-left:18px;font-size:14.5px;color:#2b3649;line-height:1.55}
+.sg-fdesc li{margin:3px 0}
+.sg-model{display:flex;flex-direction:column;gap:12px}
+.sg-mrow{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+@media(max-width:820px){.sg-mrow{grid-template-columns:1fr}}
+.sg-mtxt{padding:14px 18px;font:16px/1.65 Georgia,serif;color:var(--ink)}
+.sg-mlab{font:700 11px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.sg-mtxt.is-title{font-size:19px;font-weight:700}
+.sg-mnote{padding:14px 16px;background:#f5faf9;border-left:1px solid #d5ebe7;font-size:13.5px;line-height:1.55;color:#2b3649}
+@media(max-width:820px){.sg-mnote{border-left:0;border-top:1px solid #d5ebe7}}
+.sg-mnote ul{margin:0;padding-left:18px}
+.sg-mnote li{margin:4px 0}
+.sg-mnote strong{color:var(--ink)}
+.sg-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.sg-grid2{grid-template-columns:1fr}}
+.sg-pbox{background:#fafcfd;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:10px;padding:14px 16px}
+.sg-pbox h3{margin:0 0 10px;font-size:15.5px;color:var(--ink)}
+.sg-plist{display:flex;flex-direction:column;gap:8px}
+.sg-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;font-weight:500;transition:border-color .15s,background .15s}
+.sg-ph:hover{border-color:var(--acc);background:var(--acc2)}
+.sg-ph span{color:var(--acc);font-size:12px;font-weight:700;white-space:nowrap}
+.sg-mcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px}
+.sg-mcard.warn{border-left-color:var(--warn);background:#fffcf5}
+.sg-mcard h3{margin:0 0 8px;font-size:15.5px;color:var(--ink)}
+.sg-mcard ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#2b3649}
+.sg-mcard li{margin:4px 0}
+.sg-chk{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.sg-chk-row{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:#fafcfd;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:14px;line-height:1.5;transition:background .15s,border-color .15s}
+.sg-chk-row:hover{border-color:#b7dad5}
+.sg-chk-row.done{background:var(--acc2);border-color:#b7dad5}
+.sg-chk-row input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--acc);cursor:pointer}
+.sg-chk-row b{color:var(--ink)}
+.sg-tip{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.55;color:#2b3649;margin-top:14px}
+.sg-tip strong{color:var(--ink)}
+.sg-sec-hd{margin:20px 0 6px;font-size:16px;color:var(--ink)}
+.sg-sec-sub{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+.sg-idioms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){.sg-idioms{grid-template-columns:1fr}}
+.sg-idcard{background:#fafcfd;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:9px;padding:10px 13px;display:flex;flex-direction:column;gap:4px}
+.sg-idtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sg-idtop b{color:var(--ink);font-size:14.5px}
+.sg-idtop button{background:#fff;color:var(--acc);border:1px solid #b7dad5;padding:2px 9px;font-size:12px;border-radius:6px}
+.sg-idtop button:hover{background:var(--acc2);border-color:var(--acc)}
+.sg-idmean{font-size:13px;color:var(--acc);font-weight:600}
+.sg-idex{font-size:13.5px;color:#2b3649;font-style:italic;line-height:1.45}
+.sg-swaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.sg-swap{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sg-swap del{color:var(--mut);text-decoration-color:#b4231888}
+.sg-swap b{color:var(--acc)}
+.sg-back{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+/* teacher study guide editor */
+.sge-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 20px;background:#fafcfd;border-bottom:1px solid var(--line)}
+.sge-mode{display:inline-flex;background:#e6eef2;border-radius:8px;padding:3px;gap:3px}
+.sge-mode button{background:transparent;color:var(--mut);padding:6px 14px;font-size:13.5px;border-radius:6px}
+.sge-mode button.on{background:#fff;color:var(--acc);box-shadow:0 1px 3px #14213d18}
+.sge-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sge-status{font-size:13px;color:var(--mut);font-weight:500}
+.sge-status.dirty{color:var(--warn);font-weight:600}
+.sge-card{background:#fafcfd;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.sge-card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sge-card-hd b{font-size:14.5px;color:var(--ink)}
+.sge-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sge-grid3{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px;align-items:center}
+.sge-swaprow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:8px;align-items:center}
+@media(max-width:760px){.sge-grid2,.sge-grid3,.sge-swaprow{grid-template-columns:1fr}}
+.sge-lbl{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin:8px 0 4px}
+.sge-lbl:first-child{margin-top:0}
+.sge-hint{font-size:12.5px;color:var(--mut);margin:4px 0 0}
+.sge-serif{font:15.5px/1.6 Georgia,serif}
 </style>
 </head>
 <body>
@@ -141,7 +230,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 <!-- TEACHER -->
 <div id="teacher" class="hide">
   <header class="top"><h1>IGCSE English · Live Writing Room</h1>
-    <button id="tLive" class="on">Live writing</button><button id="tAdmin">Students</button><button id="tTasks">Tasks</button><button id="tPV">Student view</button><button id="out1">Log out</button></header>
+    <button id="tLive" class="on">Live writing</button><button id="tAdmin">Students</button><button id="tTasks">Tasks</button><button id="tGuides">Study Guides</button><button id="tPV">Student view</button><button id="out1">Log out</button></header>
   <main>
     <div id="live"><div style="text-align:right;margin-bottom:10px"><button id="pdfAll" class="ghost">Download all as PDF</button></div><p id="liveEmpty" style="color:var(--mut)">No students yet. Open the Students tab to add some.</p><div id="grid"></div></div>
     <div id="admin" class="hide">
@@ -163,14 +252,16 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
       <details class="card" style="padding:14px"><summary><b>Firebase rules (set up once so tasks and grades can be saved)</b></summary>
         <p style="color:var(--mut);font-size:13px">Firebase console, Realtime Database, Rules. Replace your current rules with these, then publish.</p><textarea id="rules" readonly rows="16" style="font-family:monospace;font-size:12px"></textarea></details>
     </div>
+    <div id="guides" class="hide"></div>
   </main>
 </div>
 
 <!-- STUDENT -->
 <div id="student" class="hide">
-  <header class="top"><h1 id="sHello">Article writing</h1><button id="out2">Log out</button></header>
+  <header class="top"><h1 id="sHello">Article writing</h1><button id="sWrite" class="on">Write</button><button id="sStudy">Study Guide</button><button id="out2">Log out</button></header>
   <div id="pvbar" class="pv hide"><b>Student view: nothing is saved.</b> View as <select id="pvsel"></select><button id="pvx" class="ghost">Back to teacher</button></div>
   <main>
+    <div id="swrite">
     <div class="taskcard">
       <div class="tc-top"><label for="task">Choose your task</label><select id="task"></select></div>
       <div id="tprompt" class="tc-body"></div>
@@ -207,6 +298,8 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
             <li>Save 2–3 minutes to check spelling, tenses and length.</li></ul></div>
       </div>
     </div>
+    </div>
+    <div id="sstudy" class="hide"></div>
   </main>
 </div>
 
@@ -259,6 +352,13 @@ function notify(msg){
   el.classList.remove("hide");
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>el.classList.add("hide"),3500);
+}
+function copyText(text){
+  const ta=document.createElement("textarea");
+  ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.append(ta);ta.select();
+  try{document.execCommand("copy");notify("Copied: "+text)}catch(e){notify("Could not copy phrase.")}
+  ta.remove();
 }
 function askConfirm(msg,okLabel="Confirm"){
   return new Promise(resolve=>{
@@ -365,6 +465,244 @@ const TYPE_KEYS=["email","article","report","review","essay"];
 const taskType=t=>TYPES[t&&t.type]||TYPES.article;
 const KEYS=["intro","body1","body2","concl"];
 
+/* Structured Study Guides for all 5 IGCSE writing types (Article matches the 7-page Study Notes & Blueprint PDF) */
+const BASE_GUIDES={
+ article:{
+  title:"Article Writing: Study Notes & Blueprint",
+  sub:"Paper 1, Exercise 6 · Semi-formal, lively tone for a school magazine",
+  pills:["Paper 1, Exercise 6","120–160 words","Content: 6 marks","Language: 9 marks","Total: 15 marks"],
+  format:[
+   {part:"1. Catchy Title",sub:"Short statement or question",points:["Short, engaging, and relevant to the topic.","Use a bold statement or a question — e.g. MOBILE PHONES: ARE THEY A DISTRACTION OR A NEED? or Mobile Phones: An Essential Modern Need."]},
+   {part:"2. Introduction",sub:"3 sentences · ~30–35 words",points:["Sentence 1 (The Hook): Grab the reader's attention with a relatable observation or question.","Sentence 2 (Background Info): Briefly introduce the topic and its context.","Sentence 3 (Thesis Statement): Clearly state your opinion and preview your two main reasons."]},
+   {part:"3. Body 1",sub:"4 sentences · ~45–50 words",points:["Present 2 supporting arguments for your opinion.","Sentence 1: Argument 1 · Sentence 2: Elaborate with examples.","Sentence 3: Argument 2 · Sentence 4: Elaborate with examples."]},
+   {part:"4. Body 2",sub:"3 sentences · ~40–45 words",points:["Sentence 1 (Counter-argument): Acknowledge the opposing view.","Sentence 2 (Rebuttal): Refute it clearly using a contrast linker (However, …).","Sentence 3 (Example): Back up your rebuttal with a concrete, practical example."]},
+   {part:"5. Conclusion",sub:"2 sentences · ~20–25 words",points:["Sentence 1: Restate your thesis in different words.","Sentence 2: Summarise your main reasons again using fresh vocabulary."]}
+  ],
+  model:[
+   {lab:"TITLE",isTitle:true,text:"Mobile Phones: An Essential Modern Need",notes:["<strong>Catchy Title:</strong> Immediately signals the topic and the writer's clear stance. (Alternative question-style title: <i>MOBILE PHONES: ARE THEY A DISTRACTION OR A NEED?</i>)"]},
+   {lab:"INTRODUCTION",text:"For most people today, the first thing they touch in the morning and the last thing they see at night is a glowing smartphone screen. Over the past two decades, mobile phones have evolved from simple calling devices into all-in-one tools for work, education, and daily communication. In my opinion, mobile phones are an essential modern need because they support learning, and speed up daily tasks.",notes:["<strong>Sentence 1 (Hook):</strong> Relatable, vivid everyday image that immediately draws the reader in.","<strong>Sentence 2 (Background):</strong> Gives brief context on how phones have developed over time.","<strong>Sentence 3 (Thesis):</strong> Clearly states the writer's opinion and introduces the two reasons that Body 1 will develop."]},
+   {lab:"BODY 1 · SUPPORTING ARGUMENTS",text:"First and foremost, one of the biggest advantages of smartphones is how effectively they support learning. Students can instantly access online dictionaries, educational videos, and revision apps, making studying far more interactive and accessible. Beyond education, these devices also speed up countless daily tasks. Whether it is checking bus timetables, paying for groceries, or organising homework deadlines, a quick tap on a screen saves valuable time every day.",notes:["<strong>Sentence 1 (Argument 1):</strong> Opens with a strong starter phrase (<i>First and foremost…</i>) to introduce learning support.","<strong>Sentence 2 (Elaboration & Examples):</strong> Lists specific tools (dictionaries, videos, apps) and their benefit.","<strong>Sentence 3 (Argument 2):</strong> Smoothly transitions (<i>Beyond education…</i>) to speeding up daily tasks.","<strong>Sentence 4 (Elaboration & Examples):</strong> Uses a varied complex sentence (<i>Whether it is…</i>) with three concrete examples."]},
+   {lab:"BODY 2 · COUNTER-ARGUMENT & REBUTTAL",text:"On the flip side, some argue that phones are a major distraction, tempting students to play games, text, or snap photos during lessons. However, teachers hold full authority and can easily require students to keep their devices put away until needed. For instance, they could simply collect all phones in a basket at the start of class and hand them back only for learning tasks.",notes:["<strong>Sentence 1 (Counter-argument):</strong> Uses a semi-formal transition (<i>On the flip side…</i>) to acknowledge distractions (games, texting, photos).","<strong>Sentence 2 (Rebuttal):</strong> Refutes the concern using <i>However</i>, pointing out the teacher's authority.","<strong>Sentence 3 (Example):</strong> Gives a practical, realistic classroom solution (collecting phones in a basket)."]},
+   {lab:"CONCLUSION",text:"Ultimately, smartphones have become an indispensable part of modern life. When used responsibly, they not only boost our academic progress but also make managing our everyday routines far more efficient.",notes:["<strong>Sentence 1 (Restated Thesis):</strong> Uses <i>Ultimately</i> and high-level vocabulary (<i>indispensable</i>) instead of repeating the introduction.","<strong>Sentence 2 (Restated Reasons):</strong> Combines both reasons neatly with a <i>not only… but also…</i> structure."]}
+  ],
+  modelTip:"<strong>Exam Word Count Tip:</strong> The model above is a detailed full-length teaching example (228 words) so you can see every technique clearly. In the actual IGCSE exam, aim strictly for <strong>120–160 words</strong> by keeping Introduction ~30–35 words, Body 1 ~45–50 words, Body 2 ~40–45 words, and Conclusion ~20–25 words.",
+  phrases:[
+   {hd:"Body 1: Introducing Points in Favour",items:["First and foremost, one of the biggest advantages is that…","On the one hand, there is no denying that…","To begin with, many students agree that…","What makes this so worthwhile is that…","Beyond that, it also gives us the chance to…","Another major plus is that…"]},
+   {hd:"Body 2: Introducing Points Against & Rebuttal",items:["On the flip side, however, not everyone is convinced.","Having said that, there are a few drawbacks to consider.","Despite these benefits, some students argue that…","However, we cannot ignore the fact that…","To make matters worse,…","Another common concern is that…"]}
+  ],
+  marks:{
+   content:["<strong>Format & Layout:</strong> Always include a catchy title and 4 clear, well-separated paragraphs (Introduction, Body 1, Body 2, Conclusion).","<strong>Ideas & Development:</strong> Use 1–2 ideas from the exam prompt bubbles plus at least 1–2 original ideas of your own. Develop every point with a brief reason, result, or example.","<strong>Appropriate Register:</strong> Write in a semi-formal, lively magazine tone. Address fellow students directly using pronouns (<i>we, you, our</i>) and natural contractions (<i>it's, don't</i>)."],
+   language:["<strong>Sentence Structure & Variation:</strong> Mix short, punchy sentences with longer complex sentences. Vary your openings (<i>Although…, Not only does…, Whether it is…</i>).","<strong>Vocabulary:</strong> Use precise, topic-specific words and natural collocations (<i>boost academic progress, strike a balance</i>). Upgrade basic words (<i>good → rewarding, bad → counterproductive</i>).","<strong>Cohesion & Linking Devices:</strong> Connect ideas smoothly for adding (<i>Furthermore, Beyond that</i>), contrasting (<i>However, On the flip side</i>), and concluding (<i>Ultimately, All things considered</i>).","<strong>Accuracy:</strong> Check verb tenses, subject-verb agreement, articles (<i>a/an/the</i>), spelling, and punctuation."],
+   habits:["<strong>Paraphrase the Prompts:</strong> Never copy the speech bubbles word-for-word; rephrase them to show your vocabulary range.","<strong>Plan & Proofread:</strong> Spend 2 minutes jotting down your paragraph plan before writing, and save 2–3 minutes at the end solely to check spelling, punctuation, and word count."]
+  },
+  checklist:[
+   {k:"Format & Layout",d:"I included a catchy, relevant title and organised my article into 4 clear paragraphs (Introduction, Body 1, Body 2, Conclusion)."},
+   {k:"Introduction",d:"My opening has a hook, brief background information, and a clear thesis statement giving my opinion and two reasons."},
+   {k:"Ideas & Paraphrasing",d:"I used 1–2 ideas from the prompt bubbles (paraphrased in my own words) plus at least 1–2 original ideas, each developed with reasons or examples."},
+   {k:"Counter-Argument",d:"In Body 2, I acknowledged an opposing view, refuted it clearly, and backed up my rebuttal with a practical example."},
+   {k:"Register & Tone",d:"My tone is semi-formal, lively, and engaging for a school magazine, addressing fellow students directly (we, you, our)."},
+   {k:"Sentence Variation",d:"I mixed short and complex sentences and used varied starter phrases instead of repeating 'I think' or 'Firstly'."},
+   {k:"Vocabulary & Linkers",d:"I used precise, topic-specific vocabulary and smooth linking devices (First and foremost, Beyond that, On the flip side, Ultimately)."},
+   {k:"Accuracy & Length",d:"I proofread for grammar, verb tenses, spelling, and punctuation, and my article is strictly within 120–160 words."}
+  ]
+ },
+ email:{
+  title:"Email Writing: Study Notes & Blueprint",
+  sub:"Paper 1, Exercise 5 (Question 16) · Casual, friendly tone with contractions, personalising & natural idioms",
+  pills:["Paper 1, Exercise 5","120–160 words","Content: 6 marks","Language: 9 marks","Total: 15 marks"],
+  format:[
+   {part:"1. Friendly Greeting",sub:"Informal salutation",points:["Address your friend warmly using a first name — e.g. Hi Sam, or Dear Maya, (never Dear Sir/Madam)."]},
+   {part:"2. Opening & Bullet 1",sub:"~40 words",points:["Start with a warm, chatty opening and personalise it for your friend (e.g. 'I know how much you love…').","Use contractions (I'm, you're, didn't) and clearly develop the first bullet point."]},
+   {part:"3. Body 1 (Bullet 2)",sub:"~45 words",points:["Dedicate a clear paragraph to the second bullet point.","Share honest feelings or reactions using casual vocabulary and a natural idiom (e.g. over the moon, on cloud nine)."]},
+   {part:"4. Body 2 (Bullet 3)",sub:"~45 words",points:["Cover the third bullet point thoroughly with concrete details or future plans.","Keep the friend involved with a shared memory or personal reference."]},
+   {part:"5. Closing & Sign-off",sub:"~20 words",points:["Write a warm closing line inviting a reply, followed by an informal sign-off (Best wishes, Take care, Lots of love,) and your first name."]}
+  ],
+  model:[
+   {lab:"GREETING",isTitle:true,text:"Hey Alex,",notes:["<strong>Casual Greeting:</strong> Warm, friendly opening suited to a close friend."]},
+   {lab:"OPENING & BULLET 1",text:"Hope you're doing great! Sorry I haven't written for ages — I've been totally snowed under with schoolwork. Remember my funny-looking older brother Omar, who always made us laugh? Well, out of the blue, he just moved to Canada after landing his dream engineering job in Toronto!",notes:["<strong>Contractions & Idioms:</strong> Uses <i>you're, haven't, I've</i> plus natural idioms (<i>snowed under, out of the blue</i>).","<strong>Personalising:</strong> Brings the friend into the story (<i>Remember my funny-looking older brother…</i>).","<strong>Bullet 1 Covered:</strong> Clearly explains why he moved away."]},
+   {lab:"BODY 1 · BULLET 2",text:"To be honest, I've got mixed feelings about it. I'm over the moon for him because he's been on cloud nine since he got the offer, and I know how much you love hearing good news! At the same time, the house feels weirdly quiet without his terrible jokes.",notes:["<strong>Idioms & Casual Vocab:</strong> Uses <i>over the moon, on cloud nine, weirdly quiet</i> naturally.","<strong>Personalising:</strong> Directly connects to the friend (<i>I know how much you love…</i>).","<strong>Bullet 2 Covered:</strong> Expresses genuine, balanced feelings."]},
+   {lab:"BODY 2 · BULLET 3",text:"The good news is we've already made plans to visit him during the winter holidays. We're booking our flights next week, and he promised we'll have a blast ice-skating — I know how much you're into winter sports, so I'll send you loads of photos!",notes:["<strong>Bullet 3 Covered:</strong> Gives clear, concrete plans for seeing him again.","<strong>Casual Tone & Idiom:</strong> Uses <i>have a blast</i>, <i>loads of</i>, and contractions throughout."]},
+   {lab:"CLOSING & SIGN-OFF",text:"Write back soon and tell me what you've been up to! Take care, Zaid",notes:["<strong>Natural Sign-off:</strong> Invites a reply and ends warmly with an informal farewell."]}
+  ],
+  modelTip:"<strong>Exam Tip:</strong> Keep your tone genuinely chatty — use <strong>contractions</strong>, <strong>1–2 personal details</strong> about your friend, and <strong>1–2 natural idioms</strong> (don't force too many). Always cover <strong>all three bullet points</strong> evenly within 120–160 words.",
+  phrases:[
+   {hd:"Friendly Openings & Giving News",items:["Hope you're doing well!","Sorry I haven't written for ages — I've been snowed under with…","You won't believe what just happened…","Guess what? Out of the blue,…","I'm writing to tell you all about…"]},
+   {hd:"Personalising (Sound Like a Real Friend!)",items:["I know how much you love…","Remember that funny-looking guy we met at…?","You'd have laughed so hard if you'd seen…","I instantly thought of you because…","Just like that time we…","I know you're a huge fan of…, so…"]},
+   {hd:"Sharing Feelings & Plans",items:["To be honest, I'm over the moon about…","I've got mixed feelings because…","The good news is that we're planning to…","Hopefully, we'll be able to…","I can't wait to…"]},
+   {hd:"Casual Closings & Sign-offs",items:["Write back soon and tell me all your news!","Let's catch up soon — I've got loads to tell you!","Say hi to your family for me!","Best wishes,","Take care, / Catch you soon,"]}
+  ],
+  idioms:[
+   {id:"Over the moon",mean:"Extremely happy or delighted",ex:"I was over the moon when I heard we'd won the competition!"},
+   {id:"On cloud nine",mean:"Feeling pure joy; thrilled",ex:"Ever since she got accepted, she's been on cloud nine."},
+   {id:"Barking up the wrong tree",mean:"Having the wrong idea or blaming the wrong person",ex:"If you think I'm going to miss your birthday party, you're barking up the wrong tree!"},
+   {id:"A piece of cake",mean:"Very easy to do",ex:"Don't worry about the cycling trail — it'll be a piece of cake for you."},
+   {id:"Once in a blue moon",mean:"Very rarely",ex:"We only get the chance to travel together once in a blue moon."},
+   {id:"Under the weather",mean:"Feeling slightly ill or unwell",ex:"Sorry I missed football practice — I was feeling a bit under the weather."},
+   {id:"Cost an arm and a leg",mean:"Very expensive",ex:"Luckily, the concert tickets didn't cost an arm and a leg!"},
+   {id:"Break a leg",mean:"Good luck (before an exam, match, or show)",ex:"Break a leg in your school play this Friday!"},
+   {id:"Snowed under",mean:"Very busy with too much work",ex:"Sorry I haven't replied sooner — I've been totally snowed under with exams."},
+   {id:"A breath of fresh air",mean:"Something new, refreshing, and exciting",ex:"Moving to a new country will be a real breath of fresh air for him."},
+   {id:"In the same boat",mean:"In the same tricky situation",ex:"Don't stress about the maths test — we're all in the same boat!"},
+   {id:"Out of the blue",mean:"Completely unexpectedly",ex:"The invitation arrived completely out of the blue yesterday."},
+   {id:"Hit the road",mean:"Set off on a journey",ex:"We're planning to hit the road super early on Saturday morning."},
+   {id:"Time flies",mean:"Time passes very quickly",ex:"I can't believe it's already been a year — time flies!"},
+   {id:"Have a blast",mean:"Have an amazing, fun time",ex:"We had a blast at the theme park — you would've loved it!"},
+   {id:"Keep your fingers crossed",mean:"Hope for good luck",ex:"Keep your fingers crossed that the weather stays sunny for our trip!"}
+  ],
+  swaps:[
+   ["I am writing to inform you","I'm writing to tell you"],
+   ["Furthermore / In addition","Plus / Also / On top of that"],
+   ["I would like to","I'd love to"],
+   ["Purchase / Obtain","Buy / Get"],
+   ["Assistance","Help"],
+   ["Apologise","Say sorry"],
+   ["Many / Numerous","Loads of / Tons of"],
+   ["Extremely happy","Over the moon / Thrilled"]
+  ],
+  marks:{
+   content:["<strong>Cover All 3 Bullets:</strong> Give each bullet point its own clear focus and develop it with realistic details.","<strong>Personalise for Your Friend:</strong> Add 1–2 personal touches (e.g. <i>I know how much you love…, Remember that funny-looking guy…</i>) so it reads like a real email to a friend."],
+   language:["<strong>Casual Tone & Contractions:</strong> Always use contractions (<i>I'm, you're, we've, didn't</i>), friendly phrasal verbs (<i>catch up, hang out</i>), and informal vocabulary.","<strong>Natural Idioms:</strong> Weave in 1–2 fitting idioms (<i>over the moon, on cloud nine, out of the blue</i>) to boost your Language mark without overdoing it.","<strong>Accuracy & Cohesion:</strong> Link ideas casually (<i>Anyway, By the way, Plus</i>) and keep verb tenses accurate."],
+   habits:["<strong>Don't Copy Bullet Wording:</strong> Rephrase each bullet naturally into your own story.","<strong>Avoid Formal Words:</strong> Skip stiff phrases like <i>Yours sincerely, Furthermore,</i> or <i>I regret to inform you</i>.","<strong>Stay Within 120–160 Words:</strong> Keep your greeting and sign-off short so your word count goes into the 3 bullets."]
+  },
+  checklist:[
+   {k:"Greeting & Sign-off",d:"I included a friendly greeting (Hi/Hey/Dear + first name) and an informal sign-off."},
+   {k:"All 3 Bullets",d:"I addressed and developed all three bullet points clearly and evenly."},
+   {k:"Casual Tone & Contractions",d:"I used contractions (I'm, you're, we've) and informal, everyday vocabulary."},
+   {k:"Personalising & Idioms",d:"I personalised the email for my friend (e.g. 'I know how much you love…') and included 1–2 natural idioms."},
+   {k:"Accuracy & Length",d:"I checked tenses, spelling, punctuation, and stayed within 120–160 words."}
+  ]
+ },
+ report:{
+  title:"Report Writing: Study Notes & Blueprint",
+  sub:"Paper 1, Exercise 6 · Formal, objective report with recommendations",
+  pills:["Paper 1, Exercise 6","120–160 words","Content: 6 marks","Language: 9 marks","Total: 15 marks"],
+  format:[
+   {part:"1. Clear Title",sub:"Formal heading",points:["State the exact subject plainly — e.g. Report on the Recent School Trip."]},
+   {part:"2. Introduction",sub:"Purpose · ~25–30 words",points:["State the purpose of the report clearly in 1–2 formal sentences."]},
+   {part:"3. Positive Findings",sub:"Strengths · ~45 words",points:["Use a subheading (e.g. Strengths) and summarise what worked well using objective language."]},
+   {part:"4. Areas for Improvement",sub:"Weaknesses · ~45 words",points:["Use a subheading (e.g. Concerns) and present drawbacks calmly and factually."]},
+   {part:"5. Recommendations",sub:"Suggestions · ~30 words",points:["End with 1–2 practical, polite recommendations for the future."]}
+  ],
+  model:[
+   {lab:"TITLE",isTitle:true,text:"Report on the Year 10 Science Museum Trip",notes:["<strong>Formal Title:</strong> Direct, factual, and free of exclamation marks or slang."]},
+   {lab:"INTRODUCTION",text:"The purpose of this report is to evaluate our recent school trip to the Science Museum and suggest improvements for next year's visit.",notes:["<strong>Clear Purpose:</strong> Immediately establishes a formal register and explains why the report is written."]},
+   {lab:"POSITIVE FINDINGS",text:"Overall, the visit was highly educational. Students were particularly impressed by the interactive exhibitions, and the museum guides were exceptionally helpful in answering questions clearly.",notes:["<strong>Objective Praise:</strong> Paraphrases the positive prompt comment using upgraded vocabulary (<i>exceptionally helpful</i>)."]},
+   {lab:"AREAS FOR IMPROVEMENT",text:"However, several classmates felt that the timetable was overly packed. Rushing between galleries left very little time to explore individual displays properly.",notes:["<strong>Balanced Critique:</strong> Paraphrases the negative comment politely without sounding emotional."]},
+   {lab:"RECOMMENDATIONS",text:"To improve future trips, I would recommend reducing the number of scheduled activities and allowing students an extra hour to explore at their own pace.",notes:["<strong>Actionable Suggestions:</strong> Uses formal recommendation phrasing (<i>I would recommend…</i>)."]}
+  ],
+  modelTip:"<strong>Exam Tip:</strong> Reports are written for a teacher, principal, or organiser. Avoid contractions (use <i>cannot</i> instead of <i>can't</i>) and keep the tone calm and factual.",
+  phrases:[
+   {hd:"Purpose & Findings",items:["The purpose of this report is to evaluate…","This report outlines the main strengths and weaknesses of…","Overall, students were very impressed by…","One drawback that should be noted is…","A number of participants felt that…"]},
+   {hd:"Recommendations",items:["To improve future…, I would recommend…","It would be advisable to…","Another practical step would be to…","With these adjustments, next year's… would be far more effective."]}
+  ],
+  marks:{
+   content:["<strong>Clear Structure:</strong> Include a formal title and logical sections (purpose, strengths, weaknesses, recommendations).","<strong>Balanced & Relevant:</strong> Use paraphrased prompt ideas plus your own practical suggestions."],
+   language:["<strong>Formal Register:</strong> Avoid slang, exclamation marks, and contractions. Use passive voice and impersonal phrasing where natural.","<strong>Precise Vocabulary:</strong> Use formal linkers (<i>However, In addition, Consequently</i>) and exact adjectives."],
+   habits:["<strong>Subheadings Help:</strong> Short subheadings make your report look authentic and easy to scan.","<strong>Check Word Count:</strong> Keep each section tight to stay comfortably inside 120–160 words."]
+  },
+  checklist:[
+   {k:"Formal Title & Layout",d:"I used a clear formal title and well-organised paragraphs or subheadings."},
+   {k:"Purpose Statement",d:"My introduction clearly states the aim of the report."},
+   {k:"Balanced Findings",d:"I covered both strengths and areas for improvement using paraphrased and original ideas."},
+   {k:"Recommendations",d:"I ended with polite, practical suggestions in a formal tone within 120–160 words."}
+  ]
+ },
+ review:{
+  title:"Review Writing: Study Notes & Blueprint",
+  sub:"Paper 1, Exercise 6 · Engaging, descriptive review with a clear verdict",
+  pills:["Paper 1, Exercise 6","120–160 words","Content: 6 marks","Language: 9 marks","Total: 15 marks"],
+  format:[
+   {part:"1. Catchy Title",sub:"Names what you review",points:["Create an engaging title that hints at your opinion — e.g. Thrills and Spills at Adventure World!"]},
+   {part:"2. Introduction",sub:"~30 words",points:["Hook the reader, name the place/event/film, and give a quick first impression."]},
+   {part:"3. Strengths",sub:"Highlights · ~45 words",points:["Describe what stood out using vivid adjectives and specific examples."]},
+   {part:"4. Weaknesses",sub:"Drawbacks · ~40 words",points:["Mention 1–2 minor downsides fairly to keep the review balanced and trustworthy."]},
+   {part:"5. Verdict & Recommendation",sub:"~25–30 words",points:["Give your overall judgement and say clearly who would enjoy it most."]}
+  ],
+  model:[
+   {lab:"TITLE",isTitle:true,text:"Thrills and Spills at Adventure World!",notes:["<strong>Engaging Title:</strong> Immediately sparks curiosity for school magazine readers."]},
+   {lab:"INTRODUCTION",text:"If you are looking for an unforgettable weekend outing, Adventure World is well worth a visit. Last Saturday, my friends and I spent the day trying out its outdoor activities.",notes:["<strong>Reader Hook:</strong> Directly addresses fellow students with <i>you</i> and sets the scene quickly."]},
+   {lab:"STRENGTHS",text:"What impressed us most was the incredible variety of attractions, from zip-lining to rock climbing. Better still, the student ticket price offered genuinely great value for money.",notes:["<strong>Vivid Detail:</strong> Paraphrases the positive prompt comment and adds concrete examples."]},
+   {lab:"WEAKNESSES",text:"That said, the park wasn't completely faultless. Poor signposting near the main road meant we struggled to locate the entrance at first, which wasted twenty minutes.",notes:["<strong>Fair Balance:</strong> Smoothly introduces a drawback (<i>That said…</i>) and explains its impact."]},
+   {lab:"VERDICT",text:"Overall, despite that minor hiccup, Adventure World is a brilliant choice for active teenagers. I would definitely recommend it — just check the map before you go!",notes:["<strong>Clear Recommendation:</strong> Ends with a punchy verdict tailored to the target audience."]}
+  ],
+  modelTip:"<strong>Exam Tip:</strong> A great review uses <strong>vivid descriptive language</strong> (<i>breathtaking, overpriced, well-organised</i>) instead of repeating <i>good</i> or <i>nice</i>.",
+  phrases:[
+   {hd:"Opening & Highlights",items:["If you're looking for…, then… is well worth a look.","What impressed us most was…","Another standout feature was…","Not only was it…, but it also offered…"]},
+   {hd:"Drawbacks & Verdict",items:["That said, it wasn't completely faultless.","The only minor drawback was that…","Overall, I would definitely recommend… to…","All in all, it's a fantastic choice for anyone who…"]}
+  ],
+  marks:{
+   content:["<strong>Balanced Opinion:</strong> Cover both highlights and drawbacks, and end with a clear recommendation.","<strong>Audience Awareness:</strong> Write in a lively, semi-formal tone suited to a school magazine."],
+   language:["<strong>Descriptive Vocabulary:</strong> Upgrade basic adjectives to precise, vivid ones.","<strong>Cohesion & Variety:</strong> Mix short emphatic sentences with longer descriptive ones."],
+   habits:["<strong>Give a Specific Verdict:</strong> Always state <i>who</i> should (or shouldn't) try it and why.","<strong>Proofread Carefully:</strong> Check spelling, tenses, and word count (120–160 words)."]
+  },
+  checklist:[
+   {k:"Engaging Title & Hook",d:"I wrote a catchy title and introduced what I am reviewing in a lively way."},
+   {k:"Strengths & Weaknesses",d:"I gave a balanced review with vivid details, paraphrasing prompt ideas and adding my own."},
+   {k:"Clear Verdict",d:"I ended with a clear overall judgement and recommendation."},
+   {k:"Accuracy & Length",d:"I proofread grammar, spelling, and stayed within 120–160 words."}
+  ]
+ },
+ essay:{
+  title:"Essay Writing: Study Notes & Blueprint",
+  sub:"Paper 1, Exercise 6 · Formal, balanced discussion with a clear conclusion",
+  pills:["Paper 1, Exercise 6","120–160 words","Content: 6 marks","Language: 9 marks","Total: 15 marks"],
+  format:[
+   {part:"1. Clear Essay Title",sub:"Formal topic heading",points:["Use a straightforward, academic heading — e.g. The Effects of Computer Games on Young People."]},
+   {part:"2. Introduction",sub:"~30 words",points:["Introduce the topic formally and acknowledge that there are differing viewpoints."]},
+   {part:"3. Body 1 (One Side)",sub:"Positive / For · ~45–50 words",points:["Present 1–2 strong points supporting one side, each backed by a reason or example."]},
+   {part:"4. Body 2 (Other Side)",sub:"Negative / Against · ~45–50 words",points:["Present 1–2 opposing points using formal contrast linkers (On the other hand, However)."]},
+   {part:"5. Conclusion",sub:"~25 words",points:["Weigh both sides briefly and state your final, balanced opinion clearly."]}
+  ],
+  model:[
+   {lab:"TITLE",isTitle:true,text:"The Effects of Computer Games on Young People",notes:["<strong>Academic Heading:</strong> Neutral, formal, and directly reflects the essay focus."]},
+   {lab:"INTRODUCTION",text:"In recent years, computer games have become a major pastime for teenagers worldwide. While gaming offers certain benefits, it also raises serious concerns regarding young people's wellbeing.",notes:["<strong>Formal Context & Thesis:</strong> Introduces both sides smoothly without using contractions or slang."]},
+   {lab:"BODY 1 · POSITIVE EFFECTS",text:"On the one hand, well-designed games can be highly entertaining and mentally stimulating. Many strategy titles help players develop valuable problem-solving, teamwork, and quick decision-making skills.",notes:["<strong>Developed Arguments:</strong> Paraphrases positive prompt ideas and adds concrete skills."]},
+   {lab:"BODY 2 · NEGATIVE EFFECTS",text:"On the other hand, spending excessive hours in front of a screen can harm physical health by reducing sleep and exercise. Furthermore, some teenagers struggle to limit their playing time, causing their schoolwork to suffer.",notes:["<strong>Formal Contrast:</strong> Uses <i>On the other hand</i> and <i>Furthermore</i> to link opposing points cleanly."]},
+   {lab:"CONCLUSION",text:"In conclusion, although computer games can be both enjoyable and educational, moderation is essential. When played responsibly, they can remain a healthy form of entertainment.",notes:["<strong>Balanced Verdict:</strong> Synthesises both sides into a clear final viewpoint."]}
+  ],
+  modelTip:"<strong>Exam Tip:</strong> Essays are written for your class teacher, so keep the register <strong>formal and academic</strong> — avoid contractions (<i>don't, it's</i>) and chatty idioms.",
+  phrases:[
+   {hd:"Presenting & Adding Points",items:["In recent years, … has become a widely debated topic.","On the one hand, proponents argue that…","Furthermore, it can help young people develop…","Another significant factor to consider is…"]},
+   {hd:"Contrasting & Concluding",items:["On the other hand, critics point out that…","However, excessive… can lead to…","In conclusion, although…, I believe that…","Ultimately, the key lies in finding a healthy balance."]}
+  ],
+  marks:{
+   content:["<strong>Balanced Discussion:</strong> Explore both sides of the issue clearly and finish with your own reasoned opinion.","<strong>Idea Development:</strong> Paraphrase 1–2 prompt comments and contribute 1–2 original ideas."],
+   language:["<strong>Formal Academic Tone:</strong> Avoid contractions, slang, and direct 'you' chatty phrasing.","<strong>Cohesive Linkers:</strong> Use formal connectors (<i>Furthermore, Nevertheless, Consequently, In conclusion</i>)."],
+   habits:["<strong>Stay Focused on the Prompt:</strong> Make sure every paragraph directly answers the bold focus line.","<strong>Proofread:</strong> Check verb agreement, articles, spelling, and the 120–160 word target."]
+  },
+  checklist:[
+   {k:"Formal Tone",d:"I maintained a formal, academic register without contractions or slang."},
+   {k:"Both Sides Covered",d:"I presented balanced arguments in Body 1 and Body 2 with reasons or examples."},
+   {k:"Paraphrasing & Own Ideas",d:"I paraphrased the prompt comments and added original ideas of my own."},
+   {k:"Conclusion & Length",d:"I ended with a clear final opinion and stayed within 120–160 words."}
+  ]
+ }
+};
+
+/* Live merged Study Guides (built-in defaults + teacher edits stored in Firebase) */
+let GUIDES={};
+const cloneGuide=g=>JSON.parse(JSON.stringify(g));
+function mergeGuides(d){
+  GUIDES={};
+  TYPE_KEYS.forEach(k=>{
+    const base=cloneGuide(BASE_GUIDES[k]),ov=d&&d[k];
+    GUIDES[k]=ov?{...base,...ov,marks:{...base.marks,...(ov.marks||{})}}:base;
+  });
+}
+mergeGuides({});
+
+/* Safe lightweight formatting: lets teachers type **bold** and *italic* without HTML tags */
+function htmlToMark(s){
+  return String(s||"")
+    .replace(/<strong>([\s\S]*?)<\/strong>/gi,"**$1**")
+    .replace(/<i>([\s\S]*?)<\/i>/gi,"*$1*")
+    .replace(/<em>([\s\S]*?)<\/em>/gi,"*$1*");
+}
+function markToHtml(s){
+  const esc=htmlToMark(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return esc.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+}
+
 const BASE={
  t1:{type:"article",name:"Task 1: Teenagers doing volunteer work",ex:"Exercise 6",qn:"",intro:"You have had a discussion in class about teenagers doing volunteer work in their free time. Your teacher has asked you to write an article for the school magazine.",cl:"Here are some comments:",q:["It feels really rewarding to help people in your local community.","You can develop useful skills like teamwork and communication.","I already have too much schoolwork to find the spare time.","It's unfair to work hard and not get paid for it."],ins:"Now write an article for the school magazine, giving your views.",note:"Use some ideas above, and include some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9},
  t2:{type:"article",name:"Task 2: Compulsory cooking classes at school",ex:"Exercise 6",qn:"Question 17",intro:"You have had a discussion in class about whether cooking should be a compulsory subject at school. Your teacher has asked you to write an article for the school magazine.",cl:"Here are some comments:",q:["Everyone needs to know how to prepare healthy meals for themselves.","It's a fun, practical break from sitting at a desk all day.","Ingredients and kitchen equipment would cost the school too much.","Students should focus on academic subjects that help them pass exams."],ins:"Now write an article for the school magazine, giving your views.",note:"Use some ideas above, and include some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9}
@@ -450,6 +788,10 @@ function renderPrompt(t,p){
 
 function fillTaskSel(force){const s=$("#task"),cur=force||s.value;s.innerHTML="";Object.values(TASKS).filter(t=>t.enabled!==false||t.id===cur).forEach(t=>{const o=h("option",0,t.name);o.value=t.id;s.append(o)});s.value=TASKS[cur]?cur:(s.options[0]?s.options[0].value:"")}
 function afterTasks(){if(isT){renderTasks();renderAll()}if(built){fillTaskSel();showTask()}}
+function afterGuides(){
+  if(isT&&!$("#guides").classList.contains("hide")&&!tgDirty){tgDraft=cloneGuide(GUIDES[tgType]);renderTGuide()}
+  if(built&&!$("#sstudy").classList.contains("hide"))renderGuide();
+}
 function anchor(text,a){if(text.slice(a.s,a.e)===a.q)return a;const i=a.q?text.indexOf(a.q):-1;return i<0?null:{...a,s:i,e:i+a.q.length}}
 function marked(el,text,anns,cb){anns=anns.map(a=>anchor(text,a)).filter(Boolean);const cuts=new Set([0,text.length]);anns.forEach(a=>{cuts.add(a.s);cuts.add(a.e)});
  const pts=[...cuts].sort((a,b)=>a-b);for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],cov=anns.filter(x=>x.s<=a&&x.e>=b),seg=text.slice(a,b);
@@ -476,17 +818,22 @@ let myComments=[],me=null,myName="",timer=null,built=false;
 onAuthStateChanged(auth,user=>{
   unsubs.forEach(f=>f());unsubs=[];
   clearTimeout(timer);PV=false;me=null;myComments=[];myGrade=null;$("#pvbar").classList.add("hide");$("#pop").classList.add("hide");$("#hl").classList.add("hide");
+  sTab("write");
   if(built){$("#title").disabled=false;$("#title").value="";KEYS.forEach(k=>{$("#ta_"+k).disabled=false;$("#ta_"+k).value=""});$("#sstate").textContent="";count();renderFb()}
   if(!user){isT=false;show("login");return}
   unsubs.push(onValue(ref(db,"tasks"),sn=>{mergeTasks(sn.val()||{});afterTasks()},()=>{}));
+  unsubs.push(onValue(ref(db,"guides"),sn=>{mergeGuides(sn.val()||{});afterGuides()},()=>{}));
   isT=user.email===TEACHER_EMAIL;
   if(isT){show("teacher");startTeacher()}else startStudent(user);
 });
 
 /* ---------------- TEACHER ---------------- */
-const TABS={tLive:"live",tAdmin:"admin",tTasks:"tasks"};
+const TABS={tLive:"live",tAdmin:"admin",tTasks:"tasks",tGuides:"guides"};
 Object.keys(TABS).forEach(b=>$("#"+b).onclick=()=>tab(b));
-function tab(on){Object.entries(TABS).forEach(([b,d])=>{$("#"+d).classList.toggle("hide",b!==on);$("#"+b).classList.toggle("on",b===on)})}
+function tab(on){
+  Object.entries(TABS).forEach(([b,d])=>{$("#"+d).classList.toggle("hide",b!==on);$("#"+b).classList.toggle("on",b===on)});
+  if(on==="tGuides"){if(!tgDraft||!tgDirty)tgDraft=cloneGuide(GUIDES[tgType]);renderTGuide()}
+}
 
 let S={},W={},C={},cards={};
 function startTeacher(){
@@ -569,8 +916,229 @@ const node=x=>({".read":T_ONLY,".write":T_ONLY,"$uid":{".read":OWN,...x}});
 const RULES=JSON.stringify({rules:{".read":false,".write":false,students:node(),
   writings:node({".write":OWN+" && root.child('students').child($uid).exists() && newData.exists()"}),
   comments:node(),grades:node(),
-  tasks:{".read":`auth != null && (auth.token.email === '${TEACHER_EMAIL}' || root.child('students').child(auth.uid).exists())`,".write":T_ONLY}}},null,2);
+  tasks:{".read":`auth != null && (auth.token.email === '${TEACHER_EMAIL}' || root.child('students').child(auth.uid).exists())`,".write":T_ONLY},
+  guides:{".read":`auth != null && (auth.token.email === '${TEACHER_EMAIL}' || root.child('students').child(auth.uid).exists())`,".write":T_ONLY}}},null,2);
 $("#rules").value=RULES;
+
+/* ---------------- TEACHER STUDY GUIDE VIEWER & EDITOR ---------------- */
+let tgType="article",tgMode="preview",tgSub="format",tgDraft=null,tgDirty=false;
+const linesOf=s=>String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const markDirty=()=>{tgDirty=true;const st=$("#sgeSt");if(st){st.textContent="Unsaved changes";st.className="sge-status dirty"}};
+
+async function switchTGType(nextType){
+  if(nextType===tgType)return;
+  if(tgDirty&&!(await askConfirm("You have unsaved changes in this guide. Discard them and switch?","Discard")))return;
+  tgType=nextType;tgDirty=false;tgDraft=cloneGuide(GUIDES[tgType]);renderTGuide();
+}
+
+async function saveTGuide(){
+  if(!tgDraft)return;
+  const clean=cloneGuide(tgDraft);
+  clean.pills=(clean.pills||[]).map(x=>x.trim()).filter(Boolean);
+  clean.format=(clean.format||[]).filter(f=>f.part||(f.points&&f.points.length));
+  clean.model=(clean.model||[]).filter(m=>m.lab||m.text);
+  clean.phrases=(clean.phrases||[]).filter(p=>p.hd||(p.items&&p.items.length));
+  if(clean.idioms)clean.idioms=clean.idioms.filter(i=>i.id||i.mean||i.ex);
+  if(clean.swaps)clean.swaps=clean.swaps.filter(s=>s[0]||s[1]);
+  clean.checklist=(clean.checklist||[]).filter(c=>c.k||c.d);
+  try{
+    await set(ref(db,"guides/"+tgType),clean);
+    tgDirty=false;
+    GUIDES[tgType]=cloneGuide(clean);
+    tgDraft=cloneGuide(clean);
+    notify("Study Guide saved for "+TYPES[tgType].label+".");
+    renderTGuide();
+  }catch(e){
+    notify("Could not save. Update Firebase rules in the Tasks tab (add the guides rule).");
+  }
+}
+
+async function resetTGuide(){
+  if(!(await askConfirm(`Reset ${TYPES[tgType].label} Study Guide back to the built-in default?`,"Reset")))return;
+  try{
+    await remove(ref(db,"guides/"+tgType));
+    tgDirty=false;
+    GUIDES[tgType]=cloneGuide(BASE_GUIDES[tgType]);
+    tgDraft=cloneGuide(BASE_GUIDES[tgType]);
+    notify("Study Guide reset to default.");
+    renderTGuide();
+  }catch(e){
+    notify("Could not reset. Check your Firebase rules (Tasks tab).");
+  }
+}
+
+function renderTGuide(){
+  const box=$("#guides");if(!box)return;
+  if(!tgDraft)tgDraft=cloneGuide(GUIDES[tgType]);
+  box.innerHTML="";
+  const card=h("div","taskcard");
+
+  /* Top bar: choose writing type */
+  const head=h("div","sg-head");
+  const lbl=h("label",0,"STUDY GUIDES · CHOOSE WRITING TYPE");
+  lbl.style.cssText="font-weight:700;color:var(--acc);font-size:12.5px;letter-spacing:.06em";
+  head.append(lbl);
+  const tbar=h("div","sg-types");
+  TYPE_KEYS.forEach(k=>{
+    const b=h("button","sg-type"+(k===tgType?" on":""),TYPES[k].label);
+    b.type="button";b.onclick=()=>switchTGType(k);tbar.append(b);
+  });
+  head.append(tbar);
+  card.append(head);
+
+  /* Mode & action bar: Preview vs Edit, Save, Reset */
+  const bar=h("div","sge-bar");
+  const mgrp=h("div","sge-mode");
+  [["preview","Student preview"],["edit","Edit guide"]].forEach(([m,tx])=>{
+    const b=h("button",tgMode===m?"on":"",tx);b.type="button";
+    b.onclick=()=>{tgMode=m;renderTGuide()};mgrp.append(b);
+  });
+  const act=h("div","sge-act");
+  const st=h("span","sge-status"+(tgDirty?" dirty":""),tgDirty?"Unsaved changes":"Synced");st.id="sgeSt";
+  const bReset=h("button","ghost sm","Reset default");bReset.type="button";bReset.onclick=resetTGuide;
+  const bSave=h("button","sm","Save changes");bSave.type="button";bSave.onclick=saveTGuide;
+  act.append(st,bReset,bSave);
+  bar.append(mgrp,act);
+  card.append(bar);
+
+  /* 4 sub-tabs */
+  const subBar=h("div","sg-sub");
+  [["format","1 · Format & Blueprint"],["model","2 · Annotated Model"],["phrases","3 · Useful Phrases"],["marks","4 · Top Marks & Checklist"]].forEach(([k,l])=>{
+    const b=h("button","sg-tab"+(k===tgSub?" on":""),l);b.type="button";
+    b.onclick=()=>{tgSub=k;renderTGuide()};subBar.append(b);
+  });
+  card.append(subBar);
+
+  const body=h("div","sg-body");
+  if(tgMode==="preview"){
+    renderGuideBody(body,tgType,tgDraft,tgSub,{showBack:false});
+  }else{
+    renderTGuideEditor(body,tgDraft,tgSub);
+  }
+  card.append(body);
+  box.append(card);
+}
+
+function renderTGuideEditor(body,g,sub){
+  const mkInp=(val,ph,onCh)=>{const i=h("input");i.value=val||"";i.placeholder=ph||"";i.oninput=()=>{onCh(i.value);markDirty()};return i};
+  const mkTa=(val,rows,ph,onCh,cls)=>{const t=h("textarea",cls||"");t.rows=rows;t.value=val||"";t.placeholder=ph||"";t.oninput=()=>{onCh(t.value);markDirty()};return t};
+
+  if(sub==="format"){
+    const ov=h("div","sge-card");
+    ov.append(h("div","sge-card-hd"));ov.firstChild.append(h("b",0,"Header & Badges"));
+    const g2=h("div","sge-grid2");
+    const c1=h("div");c1.append(h("label","sge-lbl","Guide title"),mkInp(g.title,"e.g. Article Writing: Study Notes & Blueprint",v=>g.title=v));
+    const c2=h("div");c2.append(h("label","sge-lbl","Subtitle"),mkInp(g.sub,"e.g. Paper 1, Exercise 6 · Semi-formal tone",v=>g.sub=v));
+    g2.append(c1,c2);
+    ov.append(g2,h("label","sge-lbl","Info badges (comma-separated)"),mkInp((g.pills||[]).join(", "),"Paper 1, Exercise 6, 120–160 words, Content: 6 marks",v=>g.pills=v.split(",").map(x=>x.trim()).filter(Boolean)));
+    body.append(ov);
+
+    body.append(h("h3","sg-sec-hd","Structure & Blueprint Sections"));
+    (g.format||[]).forEach((f,idx)=>{
+      const c=h("div","sge-card"),hd=h("div","sge-card-hd");
+      const del=h("button","danger sm","Remove");del.type="button";del.onclick=()=>{g.format.splice(idx,1);markDirty();renderTGuide()};
+      hd.append(h("b",0,`Section ${idx+1}`),del);c.append(hd);
+      const r2=h("div","sge-grid2");
+      const a=h("div");a.append(h("label","sge-lbl","Section name"),mkInp(f.part,"e.g. 2. Introduction",v=>f.part=v));
+      const b=h("div");b.append(h("label","sge-lbl","Length / subtitle"),mkInp(f.sub,"e.g. 3 sentences · ~30–35 words",v=>f.sub=v));
+      r2.append(a,b);
+      c.append(r2,h("label","sge-lbl","Bullet points (one per line)"),mkTa((f.points||[]).join("\n"),3,"What students should include in this section…",v=>f.points=linesOf(v)));
+      body.append(c);
+    });
+    const add=h("button","ghost sm","+ Add format section");add.type="button";
+    add.onclick=()=>{if(!g.format)g.format=[];g.format.push({part:"",sub:"",points:[]});markDirty();renderTGuide()};
+    body.append(add);
+  }else if(sub==="model"){
+    const tip=h("p","sge-hint","Tip: Wrap words in **double asterisks** for bold or *single asterisks* for italics in the technique notes.");
+    tip.style.marginBottom="12px";body.append(tip);
+    (g.model||[]).forEach((m,idx)=>{
+      const c=h("div","sge-card"),hd=h("div","sge-card-hd");
+      const del=h("button","danger sm","Remove");del.type="button";del.onclick=()=>{g.model.splice(idx,1);markDirty();renderTGuide()};
+      hd.append(h("b",0,`Model Part ${idx+1}`),del);c.append(hd);
+      const top=h("div","sge-grid2");
+      const a=h("div");a.append(h("label","sge-lbl","Section label"),mkInp(m.lab,"e.g. INTRODUCTION",v=>m.lab=v));
+      const b=h("div");b.style.cssText="display:flex;align-items:end;padding-bottom:8px";
+      const chk=h("label");chk.style.cssText="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer";
+      const cb=h("input");cb.type="checkbox";cb.checked=!!m.isTitle;cb.style.width="auto";cb.onchange=()=>{m.isTitle=cb.checked;markDirty()};
+      chk.append(cb,document.createTextNode("Style as title / greeting"));b.append(chk);
+      top.append(a,b);
+      const r2=h("div","sge-grid2");
+      const ml=h("div");ml.append(h("label","sge-lbl","Model text (left column)"),mkTa(m.text,4,"Write or paste the model paragraph…",v=>m.text=v,"sge-serif"));
+      const mr=h("div");mr.append(h("label","sge-lbl","Technique notes (right column, one per line)"),mkTa((m.notes||[]).map(htmlToMark).join("\n"),4,"**Sentence 1 (Hook):** Explain the technique…",v=>m.notes=linesOf(v)));
+      r2.append(ml,mr);
+      c.append(top,r2);body.append(c);
+    });
+    const add=h("button","ghost sm","+ Add model section");add.type="button";
+    add.onclick=()=>{if(!g.model)g.model=[];g.model.push({lab:"",text:"",notes:[]});markDirty();renderTGuide()};
+    body.append(add);
+
+    const tc=h("div","sge-card");tc.style.marginTop="14px";
+    tc.append(h("label","sge-lbl","Exam / Word Count Tip (shown below the model)"),mkTa(htmlToMark(g.modelTip||""),2,"**Exam Tip:** …",v=>g.modelTip=v));
+    body.append(tc);
+  }else if(sub==="phrases"){
+    body.append(h("h3","sg-sec-hd","Starter Phrase Groups"));
+    (g.phrases||[]).forEach((gr,idx)=>{
+      const c=h("div","sge-card"),hd=h("div","sge-card-hd");
+      const del=h("button","danger sm","Remove");del.type="button";del.onclick=()=>{g.phrases.splice(idx,1);markDirty();renderTGuide()};
+      hd.append(h("b",0,`Group ${idx+1}`),del);c.append(hd);
+      c.append(h("label","sge-lbl","Group heading"),mkInp(gr.hd,"e.g. Body 1: Introducing Points in Favour",v=>gr.hd=v),
+        h("label","sge-lbl","Phrases (one per line)"),mkTa((gr.items||[]).join("\n"),4,"Enter one starter phrase per line…",v=>gr.items=linesOf(v)));
+      body.append(c);
+    });
+    const addP=h("button","ghost sm","+ Add phrase group");addP.type="button";
+    addP.onclick=()=>{if(!g.phrases)g.phrases=[];g.phrases.push({hd:"",items:[]});markDirty();renderTGuide()};
+    body.append(addP);
+
+    /* Idioms editor */
+    body.append(h("h3","sg-sec-hd","Idioms (optional — great for Email Writing)"));
+    const idBox=h("div","sge-card");
+    (g.idioms||[]).forEach((it,idx)=>{
+      const row=h("div","sge-grid3");row.style.marginBottom="8px";
+      const del=h("button","danger sm","✕");del.type="button";del.onclick=()=>{g.idioms.splice(idx,1);markDirty();renderTGuide()};
+      row.append(mkInp(it.id,"Idiom (e.g. Over the moon)",v=>it.id=v),mkInp(it.mean,"Meaning",v=>it.mean=v),mkInp(it.ex,"Example sentence",v=>it.ex=v),del);
+      idBox.append(row);
+    });
+    const addI=h("button","ghost sm","+ Add idiom");addI.type="button";
+    addI.onclick=()=>{if(!g.idioms)g.idioms=[];g.idioms.push({id:"",mean:"",ex:""});markDirty();renderTGuide()};
+    idBox.append(addI);body.append(idBox);
+
+    /* Vocabulary swaps editor */
+    body.append(h("h3","sg-sec-hd","Vocabulary Swaps (optional — Formal → Casual)"));
+    const swBox=h("div","sge-card");
+    (g.swaps||[]).forEach((sw,idx)=>{
+      const row=h("div","sge-swaprow");row.style.marginBottom="8px";
+      const del=h("button","danger sm","✕");del.type="button";del.onclick=()=>{g.swaps.splice(idx,1);markDirty();renderTGuide()};
+      row.append(mkInp(sw[0],"Formal / basic word",v=>sw[0]=v),h("span",0,"→"),mkInp(sw[1],"Better / casual alternative",v=>sw[1]=v),del);
+      swBox.append(row);
+    });
+    const addS=h("button","ghost sm","+ Add vocabulary swap");addS.type="button";
+    addS.onclick=()=>{if(!g.swaps)g.swaps=[];g.swaps.push(["",""]);markDirty();renderTGuide()};
+    swBox.append(addS);body.append(swBox);
+  }else if(sub==="marks"){
+    const tip=h("p","sge-hint","Enter one bullet point per line. Use **bold** and *italic* if needed.");
+    tip.style.marginBottom="12px";body.append(tip);
+    if(!g.marks)g.marks={content:[],language:[],habits:[]};
+    const g2=h("div","sge-grid2");
+    const c1=h("div","sge-card");c1.append(h("label","sge-lbl","Content & Task Fulfilment (Up to 6 Marks)"),mkTa((g.marks.content||[]).map(htmlToMark).join("\n"),5,"One point per line…",v=>g.marks.content=linesOf(v)));
+    const c2=h("div","sge-card");c2.append(h("label","sge-lbl","Language Quality (Up to 9 Marks)"),mkTa((g.marks.language||[]).map(htmlToMark).join("\n"),5,"One point per line…",v=>g.marks.language=linesOf(v)));
+    g2.append(c1,c2);body.append(g2);
+
+    const hb=h("div","sge-card");hb.append(h("label","sge-lbl","Essential Exam Habits (one per line)"),mkTa((g.marks.habits||[]).map(htmlToMark).join("\n"),3,"One habit per line…",v=>g.marks.habits=linesOf(v)));
+    body.append(hb);
+
+    body.append(h("h3","sg-sec-hd","Draft Review Checklist"));
+    const ckBox=h("div","sge-card");
+    (g.checklist||[]).forEach((it,idx)=>{
+      const row=h("div","sge-swaprow");row.style.marginBottom="8px";
+      const del=h("button","danger sm","✕");del.type="button";del.onclick=()=>{g.checklist.splice(idx,1);markDirty();renderTGuide()};
+      row.append(mkInp(it.k,"Checklist heading (e.g. Format & Layout)",v=>it.k=v),h("span",0,":"),mkInp(it.d,"What the student should verify…",v=>it.d=v),del);
+      ckBox.append(row);
+    });
+    const addC=h("button","ghost sm","+ Add checklist item");addC.type="button";
+    addC.onclick=()=>{if(!g.checklist)g.checklist=[];g.checklist.push({k:"",d:""});markDirty();renderTGuide()};
+    ckBox.append(addC);body.append(ckBox);
+  }
+}
 
 function renderTasks(){const b=$("#tlist");b.innerHTML="";Object.values(TASKS).forEach(t=>{const r=h("div","trow"),on=t.enabled!==false,m=h("div","tinfo"),tp=taskType(t);
   const itemLbl=tp.mode==="bullets"?"bullets":"comments";
@@ -662,7 +1230,7 @@ $("#pdfAll").onclick=()=>{const ids=Object.keys(S).filter(id=>W[id]&&(W[id].titl
   if(!ids.length){notify("No student writing yet.");return}buildPdf(ids.map(entry),"Class_Writings_"+new Date().toISOString().slice(0,10)+".pdf")};
 
 /* student view (teacher preview) */
-$("#tPV").onclick=()=>{PV=true;me=null;show("student");$("#pvbar").classList.remove("hide");if(!built)buildStudent();
+$("#tPV").onclick=()=>{PV=true;me=null;show("student");sTab("write");$("#pvbar").classList.remove("hide");if(!built)buildStudent();
   const sl=$("#pvsel");sl.innerHTML="";const o0=h("option",0,"Blank practice page");o0.value="";sl.append(o0);
   Object.entries(S).forEach(([id,x])=>{const o=h("option",0,x.name);o.value=id;sl.append(o)});loadPV("")};
 $("#pvsel").onchange=e=>loadPV(e.target.value);
@@ -705,6 +1273,8 @@ async function startStudent(user){
 }
 function buildStudent(){
   built=true;fillTaskSel();
+  $("#sWrite").onclick=()=>sTab("write");
+  $("#sStudy").onclick=()=>{sgType=(curT().type&&GUIDES[curT().type])?curT().type:"article";sTab("study")};
   $("#task").onchange=()=>{showTask();count();queue()};
   const box=$("#secs");
   KEYS.forEach(k=>{
@@ -718,6 +1288,174 @@ function buildStudent(){
   $("#prev").onclick=()=>{const d=data("writing"),t=curT();previewPdf([{name:myName||"Student",w:d,t,cm:myComments,g:myGrade}],((myName||"student").replace(/\s+/g,"_"))+"_"+taskType(t).short+".pdf")};
 }
 const curT=()=>TASKS[$("#task").value]||TASKS.t2;
+
+/* Student tab switcher (Write vs Study Guide) & Study Guide renderer */
+let sgType="article",sgSub="format",sgChecked={};
+function sTab(mode){
+  const isStudy=mode==="study";
+  $("#swrite").classList.toggle("hide",isStudy);
+  $("#sstudy").classList.toggle("hide",!isStudy);
+  $("#sWrite").classList.toggle("on",!isStudy);
+  $("#sStudy").classList.toggle("on",isStudy);
+  if(isStudy)renderGuide();
+}
+function renderGuide(){
+  const box=$("#sstudy"),g=GUIDES[sgType]||GUIDES.article;
+  box.innerHTML="";
+  const card=h("div","taskcard");
+
+  /* Top 5-type selector bar */
+  const head=h("div","sg-head");
+  head.append(h("label",0,"STUDY GUIDE · CHOOSE WRITING TYPE"));
+  head.firstChild.style.cssText="font-weight:700;color:var(--acc);font-size:12.5px;letter-spacing:.06em";
+  const tbar=h("div","sg-types");
+  TYPE_KEYS.forEach(k=>{
+    const b=h("button","sg-type"+(k===sgType?" on":""),TYPES[k].label);
+    b.type="button";
+    b.onclick=()=>{sgType=k;renderGuide()};
+    tbar.append(b);
+  });
+  head.append(tbar);
+  card.append(head);
+
+  /* 4 inner sub-tabs */
+  const subBar=h("div","sg-sub");
+  [["format","1 · Format & Blueprint"],["model","2 · Annotated Model"],["phrases","3 · Useful Phrases"],["marks","4 · Top Marks & Checklist"]].forEach(([k,lbl])=>{
+    const b=h("button","sg-tab"+(k===sgSub?" on":""),lbl);
+    b.type="button";
+    b.onclick=()=>{sgSub=k;renderGuide()};
+    subBar.append(b);
+  });
+  card.append(subBar);
+
+  /* Body content */
+  const body=h("div","sg-body");
+  renderGuideBody(body,sgType,g,sgSub,{showBack:true});
+  card.append(body);
+  box.append(card);
+}
+
+/* Shared renderer used by both the Student Study Guide and Teacher Student Preview */
+function renderGuideBody(body,typeKey,g,sub,opts={}){
+  const hero=h("div","sg-hero"),hl=h("div");
+  hl.append(h("h2",0,g.title||""),h("p",0,g.sub||""));
+  const pills=h("div","sg-pills");
+  (g.pills||[]).forEach(p=>pills.append(h("span","tlabel",p)));
+  hero.append(hl,pills);
+  body.append(hero);
+
+  if(sub==="format"){
+    const wrap=h("div","sg-fmt");
+    (g.format||[]).forEach(f=>{
+      const r=h("div","sg-fcard"),p=h("div","sg-fpart");
+      p.append(h("b",0,f.part||""),h("small",0,f.sub||""));
+      const ul=h("ul","sg-fdesc");
+      (f.points||[]).forEach(pt=>ul.append(h("li",0,pt)));
+      r.append(p,ul);wrap.append(r);
+    });
+    body.append(wrap);
+  }else if(sub==="model"){
+    const wrap=h("div","sg-model");
+    (g.model||[]).forEach(m=>{
+      const r=h("div","sg-mrow");
+      const left=h("div","sg-mtxt"+(m.isTitle?" is-title":""));
+      left.append(h("div","sg-mlab",m.lab||""),document.createTextNode(m.text||""));
+      const right=h("div","sg-mnote"),ul=h("ul");
+      (m.notes||[]).forEach(n=>{const li=h("li");li.innerHTML=markToHtml(n);ul.append(li)});
+      right.append(ul);
+      r.append(left,right);wrap.append(r);
+    });
+    body.append(wrap);
+    if(g.modelTip){const tip=h("div","sg-tip");tip.innerHTML=markToHtml(g.modelTip);body.append(tip)}
+  }else if(sub==="phrases"){
+    const intro=h("p",0,"Click any starter phrase below to copy it to your clipboard, then paste and adapt it in your draft.");
+    intro.style.cssText="margin:0 0 14px;color:var(--mut);font-size:14px";
+    body.append(intro);
+    const grid=h("div","sg-grid2");
+    (g.phrases||[]).forEach(gr=>{
+      const pb=h("div","sg-pbox");
+      pb.append(h("h3",0,gr.hd||""));
+      const list=h("div","sg-plist");
+      (gr.items||[]).forEach(ph=>{
+        const b=h("button","sg-ph");b.type="button";
+        b.append(document.createTextNode(ph),h("span",0,"Copy"));
+        b.onclick=()=>copyText(ph);
+        list.append(b);
+      });
+      pb.append(list);grid.append(pb);
+    });
+    body.append(grid);
+    if(g.idioms&&g.idioms.length){
+      body.append(h("h3","sg-sec-hd",`Frequently Used Idioms (${g.idioms.length})`),h("p","sg-sec-sub","Use 1–2 natural idioms in an informal email to boost your Language mark. Click Copy to grab any idiom."));
+      const ig=h("div","sg-idioms");
+      g.idioms.forEach(item=>{
+        const c=h("div","sg-idcard"),top=h("div","sg-idtop");
+        const cp=h("button",0,"Copy");cp.type="button";cp.onclick=()=>copyText(item.id);
+        top.append(h("b",0,item.id),cp);
+        c.append(top,h("div","sg-idmean",item.mean),h("div","sg-idex","“"+item.ex+"”"));
+        ig.append(c);
+      });
+      body.append(ig);
+    }
+    if(g.swaps&&g.swaps.length){
+      body.append(h("h3","sg-sec-hd","Formal → Casual Vocabulary & Contractions"),h("p","sg-sec-sub","Swap stiff, formal phrasing for natural, everyday English."));
+      const sg=h("div","sg-swaps");
+      g.swaps.forEach(([formal,casual])=>{
+        const r=h("div","sg-swap");
+        const d=h("del",0,formal);
+        r.append(d,h("span",0,"→"),h("b",0,casual));
+        sg.append(r);
+      });
+      body.append(sg);
+    }
+  }else if(sub==="marks"){
+    const mk=g.marks||{content:[],language:[],habits:[]};
+    const grid=h("div","sg-grid2");
+    const mkCard=(title,items,cls)=>{
+      const c=h("div","sg-mcard"+(cls?" "+cls:""));
+      c.append(h("h3",0,title));
+      const ul=h("ul");
+      (items||[]).forEach(x=>{const li=h("li");li.innerHTML=markToHtml(x);ul.append(li)});
+      c.append(ul);return c;
+    };
+    grid.append(mkCard("Content & Task Fulfilment (Up to 6 Marks)",mk.content));
+    grid.append(mkCard("Language Quality (Up to 9 Marks)",mk.language));
+    body.append(grid);
+    if(mk.habits&&mk.habits.length){
+      const hb=mkCard("Essential Exam Habits",mk.habits,"warn");
+      hb.style.marginTop="16px";
+      body.append(hb);
+    }
+    const chHead=h("h3",0,"Draft Review Checklist (Self-Assessment)");
+    chHead.style.cssText="margin:20px 0 4px;font-size:16px";
+    const chSub=h("p",0,"Tick each box once you have verified it in your draft.");
+    chSub.style.cssText="margin:0;color:var(--mut);font-size:13.5px";
+    body.append(chHead,chSub);
+    const list=h("div","sg-chk");
+    if(!sgChecked[typeKey])sgChecked[typeKey]={};
+    (g.checklist||[]).forEach((item,idx)=>{
+      const done=!!sgChecked[typeKey][idx];
+      const lbl=h("label","sg-chk-row"+(done?" done":""));
+      const cb=h("input");cb.type="checkbox";cb.checked=done;
+      cb.onchange=()=>{sgChecked[typeKey][idx]=cb.checked;lbl.classList.toggle("done",cb.checked)};
+      const tx=h("div");tx.append(h("b",0,(item.k||"")+": "),document.createTextNode(item.d||""));
+      lbl.append(cb,tx);list.append(lbl);
+    });
+    body.append(list);
+  }
+
+  /* Quick return bar for students */
+  if(opts.showBack){
+    const foot=h("div","sg-back");
+    const hint=h("small",0,"Your draft in the Write tab stays saved while you review these notes.");
+    hint.style.color="var(--mut)";
+    const back=h("button",0,"← Back to my writing");
+    back.type="button";
+    back.onclick=()=>sTab("write");
+    foot.append(hint,back);
+    body.append(foot);
+  }
+}
 
 /* Updates student writing scaffold (title prompt, 4 section guides, starters & checklist) for the active task type without clearing text */
 function applyScaffold(t){
