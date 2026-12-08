@@ -65,7 +65,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 @media(max-width:700px){.form3{grid-template-columns:1fr}}
 .form3 label{font-weight:600;font-size:13px}
 .sm{padding:4px 10px;font-size:12.5px}
-.hd .pdf{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hd .pdf,.hd .pvw{background:transparent;color:var(--ink);border:1px solid var(--line)}.hd .pvw{color:var(--acc);border-color:var(--acc)}
+.pdfbox{max-width:920px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 40px)}
+.pdfbar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:linear-gradient(135deg,#0f766e,#0a5c55);color:#fff;flex-wrap:wrap}.pdfbar b{flex:1}.pdfbar button,.pdfbar a{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:6px;padding:6px 12px;font-weight:600;text-decoration:none;font-size:14px;cursor:pointer}.pdfbar .dl{background:#fff;color:var(--acc);border-color:#fff}
+#pdfframe{flex:1;width:100%;border:0;background:#e9eef1}
 .tipline{padding:4px 14px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);background:#fafcfd}
 mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{background:#ffc94d}
 .lnk{background:none;color:var(--bad);padding:0 4px;font-size:12px;font-weight:500;border:0;text-decoration:underline}
@@ -155,7 +158,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
         </div>
         <div id="secs"></div>
         <div id="notes" class="sec hide"><h3>Teacher's notes on your article <span>tap a highlight</span></h3><div id="nbody" class="wbody" style="max-height:none"></div></div>
-        <button id="fin" style="font-size:16px;padding:12px 20px">Finish and download PDF</button>
+        <button id="prev" class="ghost" style="font-size:16px;padding:12px 20px;margin-right:8px">Preview PDF</button><button id="fin" style="font-size:16px;padding:12px 20px">Finish and download PDF</button>
         <span id="sstate" style="margin-left:10px;color:var(--mut)"></span>
       </div>
       <div class="side">
@@ -178,6 +181,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 
 <div id="pop" class="hide"></div>
 <div id="hl" class="hide"><small id="hlq"></small><input id="hlt" placeholder="Comment on this text…"><div class="row"><button id="hlok">Add comment</button><button id="hlno" class="ghost">Cancel</button></div></div>
+<div id="pdfm" class="modal hide"><div class="pdfbox"><div class="pdfbar"><b>PDF preview</b><button class="dl" id="pdfdl">Download</button><a id="pdfopen" target="_blank" rel="noopener">Open in new tab</a><button id="pdfx">Close</button></div><iframe id="pdfframe" title="PDF preview"></iframe></div></div>
 <div id="tm" class="modal hide"><div class="mbox">
  <div class="mform"><h3 id="tmh">New task</h3>
   <label for="tn">Task name (shown in lists)</label><input id="tn" placeholder="e.g. Task 3: Cooking classes">
@@ -289,14 +293,14 @@ function renderAll(){
 }
 function makeCard(id){
   const el=h("div","card");el.dataset.uid=id;
-  el.innerHTML=`<div class="hd"><b></b><span class="badge"></span><button class="sm pdf">PDF</button></div><div class="meta"></div><div class="wbody"></div>
+  el.innerHTML=`<div class="hd"><b></b><span class="badge"></span><button class="sm pdf">PDF</button><button class="sm pvw">Preview</button></div><div class="meta"></div><div class="wbody"></div>
   <div class="tipline">Select a word, phrase or sentence above to comment on it.</div>
   <div class="cm"><div class="row"><input placeholder="Write a comment to help this student improve…" aria-label="Comment"><button>Send</button></div><div class="clist"></div></div>
   <details class="gr"><summary>Grade &amp; feedback <span class="gst"></span></summary><div class="gform"><label><span class="gcl">Content</span><input type="number" min="0" step="1" class="gc"></label><label><span class="gll">Language</span><input type="number" min="0" step="1" class="gl"></label><div class="gt">Total <b>–</b></div></div><textarea class="gf" rows="3" placeholder="Overall feedback for the student…"></textarea><div class="row"><button class="gsend">Send feedback &amp; grade</button><small class="gmsg"></small></div></details>`;
   const q=x=>el.querySelector(x),inp=q(".cm input");
   const send=async()=>{const t=inp.value.trim();if(!t)return;inp.value="";await push(ref(db,"comments/"+id),{text:t,time:Date.now()})};
   q(".cm button").onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};
-  q(".pdf").onclick=()=>pdfOne(id);
+  q(".pdf").onclick=()=>pdfOne(id);q(".pvw").onclick=()=>previewPdf([entry(id)],S[id].name.replace(/\s+/g,"_")+"_Article.pdf");
   const tot=()=>{const c=q(".gc").value,l=q(".gl").value;q(".gt b").textContent=c===""||l===""?"–":+c+ +l};
   q(".gc").oninput=q(".gl").oninput=tot;el._tot=tot;
   q(".gsend").onclick=async()=>{const t=TASKS[(W[id]||{}).task]||TASKS.t2,c=q(".gc").value,l=q(".gl").value,m=q(".gmsg");
@@ -433,6 +437,7 @@ function buildStudent(){
   });
   $("#title").oninput=()=>{renderNotes();queue()};
   $("#fin").onclick=finish;
+  $("#prev").onclick=()=>{const d=data("writing");previewPdf([{name:myName||"Student",w:d,t:curT(),cm:myComments,g:myGrade}],((myName||"student").replace(/\s+/g,"_"))+"_Article.pdf")};
 }
 const curT=()=>TASKS[$("#task").value]||TASKS.t2;
 function showTask(){const t=curT();renderPrompt(t,$("#tprompt"));$("#wtarget").textContent=`Word count (aim for ${t.wmin}–${t.wmax})`}
@@ -463,12 +468,22 @@ async function finish(){
   buildPdf([{name:myName,w:d,t,cm:myComments,g:myGrade}],(myName.replace(/\s+/g,"_")||"student")+"_Article.pdf");$("#sstate").textContent="Finished. PDF downloaded.";
 }
 /* PDF (one or many students) */
-function buildPdf(list,fn){
+function buildPdf(list,fn){makePdf(list).save(fn)}
+let pvUrl=null,pvFn="";
+function previewPdf(list,fn){if(!window.jspdf){alert("PDF library not loaded. Check your connection.");return}
+  const blob=makePdf(list).output("blob");if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl=URL.createObjectURL(blob);pvFn=fn;
+  $("#pdfframe").src=pvUrl;$("#pdfopen").href=pvUrl;$("#pdfm").classList.remove("hide")}
+$("#pdfx").onclick=()=>{$("#pdfm").classList.add("hide");$("#pdfframe").src="about:blank"};
+$("#pdfdl").onclick=()=>{const a=document.createElement("a");a.href=pvUrl;a.download=pvFn;document.body.append(a);a.click();a.remove()};
+function makePdf(list){
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"});
   list.forEach((e,i)=>pdfPage(doc,e,i===0));
   const L=18,W=174,n=doc.getNumberOfPages(),CR="Created by: Amanullah Khan - +966568959394 - amankhan@smartstudygrid.com";
-  for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(217,224,230);doc.line(L,284,L+W,284);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(91,102,119);doc.text(CR,L,289);doc.text("Page "+p+" of "+n,L+W,289,{align:"right"})}
-  doc.save(fn);
+  for(let p=1;p<=n;p++){doc.setPage(p);
+    doc.setFillColor(15,118,110);doc.rect(0,284,210,13,"F");doc.setFillColor(20,184,166);doc.rect(0,284,210,0.9,"F");
+    doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(230,247,244);
+    doc.text(CR,L,291.5);doc.text("Page "+p+" of "+n,L+W,291.5,{align:"right"})}
+  return doc;
 }
 function pdfPage(doc,e,first){
   if(!first)doc.addPage();
@@ -477,50 +492,58 @@ function pdfPage(doc,e,first){
   drawArticle(doc,e,scale);
 }
 function drawArticle(doc,e,k){
-  const d=e.w,t=e.t,g=e.g,T=[15,118,110],INK=[20,33,61],MUT=[91,102,119],LN=[217,224,230],L=18,W=174,BOT=280;
+  const d=e.w,t=e.t,g=e.g,T=[15,118,110],TL=[233,245,243],TB=[183,218,213],INK=[20,33,61],MUT=[91,102,119],LN=[217,224,230],WH=[255,255,255],L=18,W=174,BOT=279;
   const date=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
-  let y=12;const need=n=>{if(y+n>BOT){doc.addPage();y=18}};
+  let y=0;const need=n=>{if(y+n>BOT){doc.addPage();y=18}};
   const font=(f,st,size,col)=>{doc.setFont(f,st);doc.setFontSize(size);doc.setTextColor(...col)};
   const order=["title",...KEYS],cm=e.cm||[];
   const hl=cm.filter(c=>c.kind==="hl").sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k)||a.s-b.s),gen=cm.filter(c=>c.kind!=="hl").sort((a,b)=>a.time-b.time);
   const mk=key=>withMarks(d[key]||"",hl.map((c,i)=>[i+1,c]).filter(x=>x[1].k===key));
-  // student, date, word count
-  doc.setDrawColor(...LN);doc.setFillColor(243,246,248);doc.roundedRect(L,y,W,14,2,2,"FD");
-  const info=(lab,val,x,mw)=>{font("helvetica","normal",8,MUT);doc.text(lab,x,y+5);font("helvetica","bold",10.5,INK);doc.text(doc.splitTextToSize(val,mw)[0],x,y+10.5)};
-  info("Student",e.name,L+4,70);info("Date",date,L+80,40);info("Word count",(d.words||0)+`  (target ${t.wmin}-${t.wmax})`,L+126,45);
-  y+=20;
-  // task information
-  const label="Paper 1, "+[t.ex||"Exercise 6",t.qn].filter(Boolean).join(", ");
-  font("helvetica","bold",8.5,T);const lw=doc.getTextWidth(label);doc.text(label,L+W,y,{align:"right"});
-  const para=(tx,st,size,col,indent=0)=>{if(!tx)return;font("helvetica",st,size*k,col);doc.splitTextToSize(tx,W-indent).forEach(l=>{need(4.6*k);doc.text(l,L+indent,y);y+=4.3*k});y+=1};
-  font("helvetica","bold",10.5,INK);doc.splitTextToSize(t.name,W-lw-6).forEach(l=>{doc.text(l,L,y);y+=5});
-  para(t.intro,"normal",9.5,INK);
-  if((t.q||[]).length){para(t.cl||"Here are some comments:","normal",9.5,INK);t.q.forEach(x=>para("• "+x,"italic",9,MUT,3))}
-  para(t.ins,"bold",9.5,INK);para(t.note,"normal",9.5,INK);
-  para(`Write about ${t.wmin} to ${t.wmax} words. Up to ${t.mc} marks for content and ${t.ml} marks for language.`,"normal",9.5,INK);
-  doc.setDrawColor(...LN);doc.line(L,y,L+W,y);y+=8;
-  // article
+  /* green header band: student name, date, word count */
+  doc.setFillColor(...T);doc.rect(0,0,210,30,"F");doc.setFillColor(20,184,166);doc.rect(0,30,210,1.2,"F");
+  font("helvetica","bold",7.5,[178,226,220]);
+  doc.text("SMART STUDYGRID  |  ARTICLE WRITING",L,10);doc.text("DATE",L+98,10);doc.text("WORDS  (TARGET)",L+138,10);
+  font("helvetica","bold",19,WH);doc.text(doc.splitTextToSize(e.name||"Student",72)[0],L,21.5);
+  font("helvetica","bold",11,WH);doc.text(date,L+98,21);doc.text((d.words||0)+"  ("+t.wmin+"-"+t.wmax+")",L+138,21);
+  doc.setDrawColor(90,165,157);doc.setLineWidth(0.3);doc.line(L+94,8,L+94,24);doc.line(L+134,8,L+134,24);
+  y=41;
+  /* task box: title, paper label and scenario only */
+  const lab="Paper 1, "+[t.ex||"Exercise 6",t.qn].filter(Boolean).join(", ");
+  font("helvetica","bold",8.5,T);const lw=doc.getTextWidth(lab)+8;
+  font("helvetica","bold",11,INK);const tl=doc.splitTextToSize(t.name||"",W-lw-16);
+  font("helvetica","normal",9.5*k,INK);const il=doc.splitTextToSize(t.intro||"",W-12);
+  const yt=y+8.8+(tl.length-1)*5.4,yi=yt+6+(il.length-1)*4.4*k,bh=yi-y+5;
+  doc.setFillColor(...TL);doc.setDrawColor(...TB);doc.setLineWidth(0.3);doc.rect(L,y,W,bh,"FD");
+  doc.setFillColor(...T);doc.rect(L,y,1.8,bh,"F");
+  doc.setFillColor(...WH);doc.roundedRect(L+W-lw-4,y+3.8,lw,6.2,3.1,3.1,"FD");
+  font("helvetica","bold",8.5,T);doc.text(lab,L+W-4-lw/2,y+8,{align:"center"});
+  font("helvetica","bold",11,INK);tl.forEach((l,n)=>doc.text(l,L+6,y+8.8+n*5.4));
+  font("helvetica","normal",9.5*k,INK);il.forEach((l,n)=>doc.text(l,L+6,yt+6+n*4.4*k));
+  y+=bh+10;
+  /* article */
   font("times","bold",16*k,INK);
-  doc.splitTextToSize(mk("title")||"(No title)",W).forEach(l=>{need(7*k);doc.text(l,105,y,{align:"center"});y+=7*k});y+=2;
+  doc.splitTextToSize(mk("title")||"(No title)",W).forEach(l=>{need(7*k);doc.text(l,105,y,{align:"center"});y+=7*k});
+  doc.setDrawColor(...T);doc.setLineWidth(0.7);doc.line(90,y-3.8,120,y-3.8);y+=3;
   font("times","normal",12*k,INK);
   KEYS.forEach(key=>{const tx=mk(key).trim().replace(/\s*\n\s*/g," ");if(!tx)return;
     doc.splitTextToSize(tx,W).forEach(l=>{need(5.6*k);doc.text(l,L,y);y+=5.4*k});y+=2.5*k});
-  // marks
+  /* marks */
   y+=3;need(23);
   font("helvetica","bold",10.5,T);doc.text("For teacher use: marks",L,y);y+=2.5;
   [["Content",g?g.content:"",t.mc],["Language",g?g.language:"",t.ml],["Total",g?g.total:"",t.mc+t.ml]].forEach((m,i)=>{
-    const x=L+i*59;doc.setDrawColor(...LN);doc.roundedRect(x,y,56,13,2,2,"S");
-    font("helvetica","normal",9,MUT);doc.text(m[0],x+4,y+8);
-    font("helvetica","bold",13,INK);doc.text(String(m[1]),x+30,y+8.8);doc.setTextColor(...MUT);doc.text("/ "+m[2],x+52,y+8.8,{align:"right"})});
+    const x=L+i*59,tot=i===2;doc.setLineWidth(0.3);
+    if(tot){doc.setFillColor(...T);doc.roundedRect(x,y,56,13,2,2,"F")}else{doc.setDrawColor(...LN);doc.roundedRect(x,y,56,13,2,2,"S")}
+    font("helvetica","normal",9,tot?[205,236,232]:MUT);doc.text(m[0],x+4,y+8);
+    font("helvetica","bold",13,tot?WH:INK);doc.text(String(m[1]),x+30,y+8.8);doc.setTextColor(...(tot?[205,236,232]:MUT));doc.text("/ "+m[2],x+52,y+8.8,{align:"right"})});
   y+=19;
-  // feedback
+  /* feedback */
   font("helvetica","italic",10*k,INK);
   const fl=[],add=x=>doc.splitTextToSize(x,W-4).forEach(z=>fl.push(z));
   if(g&&g.feedback)add(g.feedback);gen.forEach(c=>add("- "+c.text));hl.forEach((c,i)=>add(`[${i+1}] "${c.q}" - ${c.text}`));
   const lh=7*k;need(3+lh*Math.max(3,Math.min(fl.length,6)));
   font("helvetica","bold",10.5,T);doc.text("Teacher feedback",L,y);y+=1;
   const rows=Math.max(fl.length,Math.min(6,Math.floor((BOT-y)/lh)));
-  doc.setDrawColor(...LN);font("helvetica","italic",10*k,INK);
+  doc.setDrawColor(...LN);doc.setLineWidth(0.2);font("helvetica","italic",10*k,INK);
   for(let i=0;i<rows;i++){need(lh);y+=lh;doc.line(L,y,L+W,y);if(fl[i])doc.text(fl[i],L+1,y-1.6)}
 }
 </script>
