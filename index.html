@@ -61,6 +61,29 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 .form3{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:end}
 @media(max-width:700px){.form3{grid-template-columns:1fr}}
 .form3 label{font-weight:600;font-size:13px}
+.sm{padding:4px 10px;font-size:12.5px}
+.hd .pdf{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tipline{padding:4px 14px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);background:#fafcfd}
+mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{background:#ffc94d}
+.lnk{background:none;color:var(--bad);padding:0 4px;font-size:12px;font-weight:500;border:0;text-decoration:underline}
+.c em{color:var(--ink)}
+.gr{border-top:1px solid var(--line);padding:8px 14px;background:#fafcfd}.gr summary{cursor:pointer;font-weight:600}.gr .gst{color:var(--acc);font-weight:500;font-size:13px;margin-left:6px}
+.gform{display:flex;gap:10px;align-items:end;margin:8px 0;flex-wrap:wrap}.gform label{font-size:12.5px;font-weight:600;flex:1;min-width:110px}.gt{font-size:15px;padding-bottom:8px}.gt b{font-size:20px;color:var(--acc)}
+.gr textarea{margin-bottom:8px}.gr .row{display:flex;gap:10px;align-items:center}
+#pop,#hl{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px #0003;padding:10px;width:280px}
+#pop .pi{padding:4px 0}#pop small,#hl small{color:var(--mut);display:block}
+#hl .row{display:flex;gap:6px;margin-top:8px}
+.bub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.bub div{border:1px solid var(--ink);border-radius:50%/40%;padding:10px 18px;text-align:center;font-family:Georgia,serif;font-size:14px}
+@media(max-width:700px){.bub{grid-template-columns:1fr}}
+#tprompt>*,#tmprev>*{margin:6px 0}
+.trow{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.tinfo{flex:1;min-width:200px}.tinfo small{display:block;color:var(--mut)}
+.modal{position:fixed;inset:0;background:#0007;z-index:60;overflow:auto;padding:20px}.mbox{background:#fff;border-radius:12px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+@media(max-width:820px){.mbox{grid-template-columns:1fr}}
+.mform{padding:20px}.mprev{padding:20px;background:var(--bg);border-radius:0 12px 12px 0}
+.mform h3{margin:0 0 10px}.mform label{display:block;font-weight:600;font-size:13px;margin:10px 0 3px}
+.mform fieldset{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:6px 12px 12px}.mform legend{font-weight:700;color:var(--acc);font-size:13px;padding:0 6px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmrow{display:flex;gap:6px;margin:6px 0}.cmrow button{padding:4px 10px}
+.pv{background:var(--warnbg);border-bottom:2px solid var(--warn);padding:8px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pv select{width:auto}
 </style>
 </head>
 <body>
@@ -77,9 +100,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 <!-- TEACHER -->
 <div id="teacher" class="hide">
   <header class="top"><h1>Teacher · Live class</h1>
-    <button id="tLive" class="on">Live writing</button><button id="tAdmin">Students</button><button id="out1">Log out</button></header>
+    <button id="tLive" class="on">Live writing</button><button id="tAdmin">Students</button><button id="tTasks">Tasks</button><button id="tPV">Student view</button><button id="out1">Log out</button></header>
   <main>
-    <div id="live"><p id="liveEmpty" style="color:var(--mut)">No students yet. Open the Students tab to add some.</p><div id="grid"></div></div>
+    <div id="live"><div style="text-align:right;margin-bottom:10px"><button id="pdfAll" class="ghost">Download all as PDF</button></div><p id="liveEmpty" style="color:var(--mut)">No students yet. Open the Students tab to add some.</p><div id="grid"></div></div>
     <div id="admin" class="hide">
       <div class="card" style="padding:14px;margin-bottom:16px">
         <h3 style="margin-top:0">Add a student</h3>
@@ -94,12 +117,18 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
       </div>
       <div class="card"><table><thead><tr><th>Name</th><th>Username</th><th></th></tr></thead><tbody id="slist"></tbody></table></div>
     </div>
+    <div id="tasks" class="hide">
+      <div class="card" style="padding:14px;margin-bottom:16px"><div style="display:flex;gap:10px;align-items:center"><h3 style="margin:0;flex:1">Writing tasks</h3><button id="newT">+ New task</button></div><div id="tlist"></div></div>
+      <details class="card" style="padding:14px"><summary><b>Firebase rules (set up once so tasks and grades can be saved)</b></summary>
+        <p style="color:var(--mut);font-size:13px">Firebase console, Realtime Database, Rules. Replace your current rules with these, then publish.</p><textarea id="rules" readonly rows="16" style="font-family:monospace;font-size:12px"></textarea></details>
+    </div>
   </main>
 </div>
 
 <!-- STUDENT -->
 <div id="student" class="hide">
   <header class="top"><h1 id="sHello">Article writing</h1><button id="out2">Log out</button></header>
+  <div id="pvbar" class="pv hide"><b>Student view: nothing is saved.</b> View as <select id="pvsel"></select><button id="pvx" class="ghost">Back to teacher</button></div>
   <main>
     <div class="prompt">
       <label for="task"><b>Choose your task</b></label>
@@ -114,12 +143,14 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
           <input id="title" placeholder="Write your title here">
         </div>
         <div id="secs"></div>
+        <div id="notes" class="sec hide"><h3>Teacher's notes on your article <span>tap a highlight</span></h3><div id="nbody" class="wbody" style="max-height:none"></div></div>
         <button id="fin" style="font-size:16px;padding:12px 20px">Finish and download PDF</button>
         <span id="sstate" style="margin-left:10px;color:var(--mut)"></span>
       </div>
       <div class="side">
-        <div class="prompt"><div>Word count (aim for 120–160)</div><div id="wc" class="wc">0</div>
+        <div class="prompt"><div id="wtarget">Word count (aim for 120–160)</div><div id="wc" class="wc">0</div>
           <small style="color:var(--mut)">Introduction ~30–35 · Body 1 ~45–50 · Body 2 ~40–45 · Conclusion ~20–25</small></div>
+        <div id="mygrade" class="prompt hide" style="border-left:4px solid var(--acc)"></div>
         <div class="prompt" style="border-left:4px solid var(--warn)"><b>Teacher comments</b>
           <div id="mycm" class="clist" style="max-height:300px"><span style="color:var(--mut)">Comments from your teacher will appear here live.</span></div></div>
         <div class="prompt"><b>Before you finish</b>
@@ -134,6 +165,20 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
   </main>
 </div>
 
+<div id="pop" class="hide"></div>
+<div id="hl" class="hide"><small id="hlq"></small><input id="hlt" placeholder="Comment on this text…"><div class="row"><button id="hlok">Add comment</button><button id="hlno" class="ghost">Cancel</button></div></div>
+<div id="tm" class="modal hide"><div class="mbox">
+ <div class="mform"><h3 id="tmh">New task</h3>
+  <label for="tn">Task name (shown in lists)</label><input id="tn" placeholder="e.g. Task 3: Cooking classes">
+  <fieldset><legend>1 · Paper label</legend><div class="r2"><div><label for="tx">Exercise</label><input id="tx" placeholder="Exercise 6"></div><div><label for="tq">Question</label><input id="tq" placeholder="Question 17"></div></div></fieldset>
+  <fieldset><legend>2 · Scenario</legend><textarea id="ti" rows="3" placeholder="You have had a discussion in class about… Your teacher has asked you to write an article for the school magazine."></textarea></fieldset>
+  <fieldset><legend>3 · Comments (speech bubbles)</legend><label for="tcl">Heading</label><input id="tcl"><label>Comments</label><div id="tcw"></div><button type="button" id="tcadd" class="ghost sm">+ Add comment</button></fieldset>
+  <fieldset><legend>4 · Instruction</legend><label for="tins">Bold instruction line</label><input id="tins"><label for="tnote">Extra note (optional)</label><textarea id="tnote" rows="2"></textarea></fieldset>
+  <fieldset><legend>5 · Length and marks</legend><div class="r2"><div><label for="twmin">Words from</label><input id="twmin" type="number" min="1"></div><div><label for="twmax">to</label><input id="twmax" type="number" min="1"></div><div><label for="tmc">Content marks</label><input id="tmc" type="number" min="0"></div><div><label for="tml">Language marks</label><input id="tml" type="number" min="0"></div></div><small style="color:var(--mut)">Total: <b id="ttot">15</b> marks</small></fieldset>
+  <label style="display:flex;gap:8px;align-items:center"><input id="ten" type="checkbox" style="width:auto"> Visible to students</label>
+  <div id="tmerr" style="color:var(--bad);min-height:20px;margin:8px 0"></div>
+  <div style="display:flex;gap:8px"><button id="tsave">Save task</button><button id="tcancel" class="ghost">Cancel</button></div></div>
+ <div class="mprev"><b>Student preview</b><div id="tmprev" class="prompt" style="margin-top:10px"></div></div></div></div>
 <div class="credit">Created by: Amanullah Khan - +966568959394 - amankhan@smartstudygrid.com</div>
 
 <script type="module">
@@ -153,10 +198,31 @@ const show=id=>{["login","teacher","student"].forEach(i=>$("#"+i).classList.togg
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const fmt=ts=>ts?new Date(ts).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"";
 
-const TASKS={
- t1:{name:"Task 1: Teenagers doing volunteer work",intro:"You have had a discussion in class about teenagers doing volunteer work in their free time. Your teacher has asked you to write an article for the school magazine.",q:["It feels really rewarding to help people in your local community.","You can develop useful skills like teamwork and communication.","I already have too much schoolwork to find the spare time.","It's unfair to work hard and not get paid for it."]},
- t2:{name:"Task 2: Compulsory cooking classes at school",intro:"You have had a discussion in class about whether cooking should be a compulsory subject at school. Your teacher has asked you to write an article for the school magazine.",q:["Everyone needs to know how to prepare healthy meals for themselves.","It's a fun, practical break from sitting at a desk all day.","Ingredients and kitchen equipment would cost the school too much.","Students should focus on academic subjects that help them pass exams."]}
+const BASE={
+ t1:{name:"Task 1: Teenagers doing volunteer work",ex:"Exercise 6",qn:"",intro:"You have had a discussion in class about teenagers doing volunteer work in their free time. Your teacher has asked you to write an article for the school magazine.",q:["It feels really rewarding to help people in your local community.","You can develop useful skills like teamwork and communication.","I already have too much schoolwork to find the spare time.","It's unfair to work hard and not get paid for it."],ins:"Now write an article for the school magazine, giving your views.",note:"The comments above may give you some ideas, and you should also use some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9},
+ t2:{name:"Task 2: Compulsory cooking classes at school",ex:"Exercise 6",qn:"Question 17",intro:"You have had a discussion in class about whether cooking should be a compulsory subject at school. Your teacher has asked you to write an article for the school magazine.",q:["Everyone needs to know how to prepare healthy meals for themselves.","It's a fun, practical break from sitting at a desk all day.","Ingredients and kitchen equipment would cost the school too much.","Students should focus on academic subjects that help them pass exams."],ins:"Now write an article for the school magazine, giving your views.",note:"The comments above may give you some ideas, and you should also use some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9}
 };
+let TASKS={},isT=false,PV=false,myGrade=null,G={};
+const DEF={wmin:120,wmax:160,mc:6,ml:9};
+function mergeTasks(d){TASKS={};Object.keys(BASE).forEach(k=>TASKS[k]={...BASE[k],...(d[k]||{}),id:k});Object.keys(d).forEach(k=>{if(!BASE[k])TASKS[k]={...DEF,...d[k],id:k}})}
+mergeTasks({});
+function renderPrompt(t,p){p.innerHTML="";const hd=[t.ex,t.qn].filter(Boolean).join(" · ");if(hd)p.append(h("b",0,hd));
+ p.append(h("div",0,t.intro||""));
+ if((t.q||[]).length){p.append(h("div",0,t.cl||"Here are some comments:"));const g=h("div","bub");t.q.forEach(x=>g.append(h("div",0,x)));p.append(g)}
+ if(t.ins)p.append(h("b",0,t.ins));if(t.note)p.append(h("div",0,t.note));
+ p.append(h("div",0,`Write about ${t.wmin} to ${t.wmax} words. You will receive up to ${t.mc} marks for the content and up to ${t.ml} marks for the language used.`))}
+function fillTaskSel(force){const s=$("#task"),cur=force||s.value;s.innerHTML="";Object.values(TASKS).filter(t=>t.enabled!==false||t.id===cur).forEach(t=>{const o=h("option",0,t.name);o.value=t.id;s.append(o)});s.value=TASKS[cur]?cur:(s.options[0]?s.options[0].value:"")}
+function afterTasks(){if(isT){renderTasks();renderAll()}if(built){fillTaskSel();showTask()}}
+function anchor(text,a){if(text.slice(a.s,a.e)===a.q)return a;const i=a.q?text.indexOf(a.q):-1;return i<0?null:{...a,s:i,e:i+a.q.length}}
+function marked(el,text,anns,cb){anns=anns.map(a=>anchor(text,a)).filter(Boolean);const cuts=new Set([0,text.length]);anns.forEach(a=>{cuts.add(a.s);cuts.add(a.e)});
+ const pts=[...cuts].sort((a,b)=>a-b);for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],cov=anns.filter(x=>x.s<=a&&x.e>=b),seg=text.slice(a,b);
+  if(!cov.length){el.append(document.createTextNode(seg));continue}
+  const m=h("mark",cov.length>1?"m2":"",seg);m.onclick=ev=>{ev.stopPropagation();cb(cov,m)};el.append(m)}}
+function withMarks(text,list){list.map(([n,c])=>[n,anchor(text,c)]).filter(x=>x[1]).sort((x,y)=>y[1].e-x[1].e).forEach(([n,c])=>{text=text.slice(0,c.e)+` [${n}]`+text.slice(c.e)});return text}
+const pop=$("#pop");
+function showPop(cov,m,uid){pop.innerHTML="";cov.forEach(a=>{const d=h("div","pi");d.append(h("small",0,"“"+a.q+"”"),h("div",0,a.text));if(uid){const x=h("button","lnk","delete");x.onclick=()=>{remove(ref(db,"comments/"+uid+"/"+a.id));pop.classList.add("hide")};d.append(x)}pop.append(d)});
+ const r=m.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(r.left,innerWidth-300))+"px";pop.style.top=(r.bottom+6)+"px";pop.classList.remove("hide")}
+document.addEventListener("click",e=>{if(!pop.contains(e.target))pop.classList.add("hide")});
 const SECS=[
  {k:"intro",n:"Introduction",sub:"3 sentences · about 30–35 words",tips:["Sentence 1 – Hook: a relatable observation or question that grabs the reader.","Sentence 2 – Background: briefly introduce the topic and its context.","Sentence 3 – Thesis: state your opinion and preview your two main reasons."],st:["For most people today, …","Over the past few years, …","In my opinion, … because …"]},
  {k:"body1",n:"Body 1: your arguments",sub:"4 sentences · about 45–50 words",tips:["Sentence 1 – Argument 1.","Sentence 2 – Elaborate with an example.","Sentence 3 – Argument 2.","Sentence 4 – Elaborate with an example."],st:["First and foremost, one of the biggest advantages is that…","To begin with, many students agree that…","Beyond that, it also gives us the chance to…","Another major plus is that…","What makes this so worthwhile is that…"]},
@@ -175,23 +241,30 @@ $("#p").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
 const logout=()=>{unsubs.forEach(f=>f());unsubs=[];signOut(auth)};
 $("#out1").onclick=$("#out2").onclick=logout;
 let unsubs=[];
+let myComments=[],me=null,myName="",timer=null,built=false;
 
 onAuthStateChanged(auth,user=>{
   unsubs.forEach(f=>f());unsubs=[];
-  if(!user){show("login");return}
-  if(user.email===TEACHER_EMAIL){show("teacher");startTeacher()}else startStudent(user);
+  clearTimeout(timer);PV=false;me=null;myComments=[];myGrade=null;$("#pvbar").classList.add("hide");$("#pop").classList.add("hide");$("#hl").classList.add("hide");
+  if(built){$("#title").disabled=false;$("#title").value="";KEYS.forEach(k=>{$("#ta_"+k).disabled=false;$("#ta_"+k).value=""});$("#sstate").textContent="";count();renderFb()}
+  if(!user){isT=false;show("login");return}
+  unsubs.push(onValue(ref(db,"tasks"),sn=>{mergeTasks(sn.val()||{});afterTasks()},()=>{}));
+  isT=user.email===TEACHER_EMAIL;
+  if(isT){show("teacher");startTeacher()}else startStudent(user);
 });
 
 /* ---------------- TEACHER ---------------- */
-$("#tLive").onclick=()=>tab(true);$("#tAdmin").onclick=()=>tab(false);
-function tab(live){$("#live").classList.toggle("hide",!live);$("#admin").classList.toggle("hide",live);$("#tLive").classList.toggle("on",live);$("#tAdmin").classList.toggle("on",!live)}
+const TABS={tLive:"live",tAdmin:"admin",tTasks:"tasks"};
+Object.keys(TABS).forEach(b=>$("#"+b).onclick=()=>tab(b));
+function tab(on){Object.entries(TABS).forEach(([b,d])=>{$("#"+d).classList.toggle("hide",b!==on);$("#"+b).classList.toggle("on",b===on)})}
 
 let S={},W={},C={},cards={};
 function startTeacher(){
-  S={};W={};C={};cards={};$("#grid").innerHTML="";
+  S={};W={};C={};G={};cards={};$("#grid").innerHTML="";
   unsubs.push(onValue(ref(db,"students"),s=>{S=s.val()||{};renderAll()}));
   unsubs.push(onValue(ref(db,"writings"),s=>{W=s.val()||{};renderAll()}));
   unsubs.push(onValue(ref(db,"comments"),s=>{C=s.val()||{};renderAll()}));
+  unsubs.push(onValue(ref(db,"grades"),s=>{G=s.val()||{};renderAll()},()=>{}));
 }
 function renderAll(){
   const ids=Object.keys(S).sort((a,b)=>(S[a].created||0)-(S[b].created||0));
@@ -201,33 +274,110 @@ function renderAll(){
   const tb=$("#slist");tb.innerHTML="";
   ids.forEach(id=>{const tr=h("tr");tr.append(h("td",0,S[id].name),h("td",0,S[id].username));
     const td=h("td"),b=h("button","danger","Remove");
-    b.onclick=async()=>{if(confirm("Remove "+S[id].name+" and their writing?")){await remove(ref(db,"students/"+id));await remove(ref(db,"writings/"+id));await remove(ref(db,"comments/"+id))}};
+    b.onclick=async()=>{if(confirm("Remove "+S[id].name+" and their writing?")){await remove(ref(db,"students/"+id));await remove(ref(db,"writings/"+id));await remove(ref(db,"comments/"+id));await remove(ref(db,"grades/"+id))}};
     td.append(b);tr.append(td);tb.append(tr)});
 }
 function makeCard(id){
-  const el=h("div","card");
-  el.innerHTML=`<div class="hd"><b></b><span class="badge"></span></div><div class="meta"></div><div class="wbody"></div>
-  <div class="cm"><div class="row"><input placeholder="Write a comment to help this student improve…" aria-label="Comment"><button>Send</button></div><div class="clist"></div></div>`;
-  const inp=el.querySelector("input"),btn=el.querySelector(".cm button");
+  const el=h("div","card");el.dataset.uid=id;
+  el.innerHTML=`<div class="hd"><b></b><span class="badge"></span><button class="sm pdf">PDF</button></div><div class="meta"></div><div class="wbody"></div>
+  <div class="tipline">Select a word, phrase or sentence above to comment on it.</div>
+  <div class="cm"><div class="row"><input placeholder="Write a comment to help this student improve…" aria-label="Comment"><button>Send</button></div><div class="clist"></div></div>
+  <details class="gr"><summary>Grade &amp; feedback <span class="gst"></span></summary><div class="gform"><label><span class="gcl">Content</span><input type="number" min="0" step="1" class="gc"></label><label><span class="gll">Language</span><input type="number" min="0" step="1" class="gl"></label><div class="gt">Total <b>–</b></div></div><textarea class="gf" rows="3" placeholder="Overall feedback for the student…"></textarea><div class="row"><button class="gsend">Send feedback &amp; grade</button><small class="gmsg"></small></div></details>`;
+  const q=x=>el.querySelector(x),inp=q(".cm input");
   const send=async()=>{const t=inp.value.trim();if(!t)return;inp.value="";await push(ref(db,"comments/"+id),{text:t,time:Date.now()})};
-  btn.onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};
+  q(".cm button").onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};
+  q(".pdf").onclick=()=>pdfOne(id);
+  const tot=()=>{const c=q(".gc").value,l=q(".gl").value;q(".gt b").textContent=c===""||l===""?"–":+c+ +l};
+  q(".gc").oninput=q(".gl").oninput=tot;el._tot=tot;
+  q(".gsend").onclick=async()=>{const t=TASKS[(W[id]||{}).task]||TASKS.t2,c=q(".gc").value,l=q(".gl").value,m=q(".gmsg");
+    if(c===""||l===""||+c<0||+c>t.mc||+l<0||+l>t.ml){m.textContent=`Enter content 0–${t.mc} and language 0–${t.ml}.`;return}
+    try{await set(ref(db,"grades/"+id),{content:+c,language:+l,total:+c+ +l,mc:t.mc,ml:t.ml,feedback:q(".gf").value.trim(),time:Date.now()});m.textContent="Sent to student."}
+    catch(e){m.textContent="Not sent. Add the Firebase rules (Tasks tab)."}};
   $("#grid").append(el);return {el};
 }
 function fillCard(id){
-  const {el}=cards[id],w=W[id],q=el;
-  q.querySelector("b").textContent=S[id].name;
-  const bd=q.querySelector(".badge");
-  const live=w&&w.updated&&Date.now()-w.updated<20000;
+  const {el}=cards[id],w=W[id],q=x=>el.querySelector(x),t=TASKS[w&&w.task]||TASKS.t2;
+  q("b").textContent=S[id].name;
+  const bd=q(".badge"),live=w&&w.updated&&Date.now()-w.updated<20000;
   bd.textContent=!w?"Not started":w.status==="finished"?"Finished":live?"Writing now":"Idle";
   bd.className="badge"+(!w?" off":w.status==="finished"?" fin":live?"":" off");
-  q.querySelector(".meta").textContent=w?`${w.words||0} words · ${TASKS[w.task]?TASKS[w.task].name:""} · updated ${fmt(w.updated)}`:"Waiting for this student to start";
-  const body=q.querySelector(".wbody");body.innerHTML="";
-  if(!w){body.append(h("p","empty","Nothing written yet."))}
-  else{if(w.title)body.append(h("h4",0,w.title));KEYS.forEach(k=>{if(w[k])body.append(h("p",0,w[k]))});
-    if(!w.title&&!KEYS.some(k=>w[k]))body.append(h("p","empty","Nothing written yet."))}
-  const cl=q.querySelector(".clist");cl.innerHTML="";
-  Object.values(C[id]||{}).sort((a,b)=>b.time-a.time).forEach(c=>{const d=h("div","c",c.text);d.append(h("small",0,fmt(c.time)));cl.append(d)});
+  q(".meta").textContent=w?`${w.words||0} words · ${TASKS[w.task]?TASKS[w.task].name:""} · updated ${fmt(w.updated)}`:"Waiting for this student to start";
+  const sig=JSON.stringify([w&&[w.title,...KEYS.map(k=>w[k])],C[id]]),body=q(".wbody");
+  if(el._sig!==sig){el._sig=sig;body.innerHTML="";
+    if(!w||(!w.title&&!KEYS.some(k=>w[k])))body.append(h("p","empty","Nothing written yet."));
+    else{const an=Object.entries(C[id]||{}).filter(([,c])=>c.kind==="hl").map(([cid,c])=>({...c,id:cid}));
+      [["title",w.title],...KEYS.map(k=>[k,w[k]])].forEach(([k,tx])=>{if(!tx)return;const p=h(k==="title"?"h4":"p");p.dataset.k=k;marked(p,tx,an.filter(a=>a.k===k),(cov,m)=>showPop(cov,m,id));body.append(p)})}}
+  const cl=q(".clist");cl.innerHTML="";
+  Object.entries(C[id]||{}).sort((a,b)=>b[1].time-a[1].time).forEach(([cid,c])=>{const d=h("div","c");if(c.q)d.append(h("em",0,"“"+c.q+"” "));d.append(document.createTextNode(c.text));
+    const sm=h("small",0,fmt(c.time)+" "),x=h("button","lnk","delete");x.onclick=()=>remove(ref(db,"comments/"+id+"/"+cid));sm.append(x);d.append(sm);cl.append(d)});
+  q(".gcl").textContent="Content / "+t.mc;q(".gll").textContent="Language / "+t.ml;q(".gc").max=t.mc;q(".gl").max=t.ml;
+  const g=G[id];q(".gst").textContent=g?`· sent ${fmt(g.time)} · ${g.total}/${g.mc+g.ml}`:"";
+  if(g&&!el._gd){el._gd=1;q(".gc").value=g.content;q(".gl").value=g.language;q(".gf").value=g.feedback||"";el._tot()}
 }
+/* highlight + comment */
+let HL=null;
+function selCheck(){setTimeout(()=>{const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+  const r=sel.getRangeAt(0);let p=r.startContainer;p=p.nodeType===3?p.parentElement:p;p=p.closest&&p.closest("[data-k]");
+  if(!p||!p.contains(r.endContainer))return;
+  const pre=document.createRange();pre.selectNodeContents(p);pre.setEnd(r.startContainer,r.startOffset);
+  const tx=p.textContent;let s0=pre.toString().length,e0=s0+r.toString().length;
+  while(s0<e0&&/\s/.test(tx[s0]))s0++;while(e0>s0&&/\s/.test(tx[e0-1]))e0--;
+  while(s0>0&&/\S/.test(tx[s0-1]))s0--;while(e0<tx.length&&/\S/.test(tx[e0]))e0++;
+  if(e0<=s0)return;
+  HL={uid:p.closest(".card").dataset.uid,k:p.dataset.k,s:s0,e:e0,q:tx.slice(s0,e0)};
+  const b=r.getBoundingClientRect(),bx=$("#hl");$("#hlq").textContent="“"+HL.q+"”";$("#hlt").value="";
+  bx.style.left=Math.max(8,Math.min(b.left,innerWidth-300))+"px";bx.style.top=Math.min(b.bottom+8,innerHeight-150)+"px";bx.classList.remove("hide");$("#hlt").focus()},0)}
+$("#grid").addEventListener("mouseup",selCheck);$("#grid").addEventListener("touchend",selCheck);
+$("#hlno").onclick=()=>{$("#hl").classList.add("hide");HL=null};
+const hlSave=async()=>{const t=$("#hlt").value.trim();if(!t||!HL)return;const o=HL;HL=null;$("#hl").classList.add("hide");getSelection().removeAllRanges();
+  await push(ref(db,"comments/"+o.uid),{kind:"hl",k:o.k,s:o.s,e:o.e,q:o.q,text:t,time:Date.now()})};
+$("#hlok").onclick=hlSave;$("#hlt").onkeydown=e=>{if(e.key==="Enter")hlSave()};
+/* tasks tab + editor */
+const T_ONLY=`auth != null && auth.token.email === '${TEACHER_EMAIL}'`,OWN="auth != null && auth.uid === $uid";
+const node=x=>({".read":T_ONLY,".write":T_ONLY,"$uid":{".read":OWN,...x}});
+const RULES=JSON.stringify({rules:{".read":false,".write":false,students:node(),
+  writings:node({".write":OWN+" && root.child('students').child($uid).exists() && newData.exists()"}),
+  comments:node(),grades:node(),
+  tasks:{".read":`auth != null && (auth.token.email === '${TEACHER_EMAIL}' || root.child('students').child(auth.uid).exists())`,".write":T_ONLY}}},null,2);
+$("#rules").value=RULES;
+function renderTasks(){const b=$("#tlist");b.innerHTML="";Object.values(TASKS).forEach(t=>{const r=h("div","trow"),on=t.enabled!==false,m=h("div","tinfo");
+  m.append(h("b",0,t.name),h("small",0,`${[t.ex,t.qn].filter(Boolean).join(" · ")||"No paper label"} · ${t.wmin}–${t.wmax} words · ${t.mc}+${t.ml} marks · ${(t.q||[]).length} comments${BASE[t.id]?" · built-in":""}`));
+  const bt=(x,f,c)=>{const e=h("button",c==null?"ghost":c,x);e.onclick=f;return e};
+  r.append(m,bt(on?"Visible to students":"Hidden",()=>update(ref(db,"tasks/"+t.id),{enabled:!on}),on?"":"ghost"),bt("Duplicate",()=>openTM(t,true)));
+  if(!BASE[t.id])r.append(bt("Edit",()=>openTM(t)),bt("Delete",async()=>{if(confirm("Delete this task?"))await remove(ref(db,"tasks/"+t.id))},"danger"));
+  b.append(r)})}
+let TE=null;
+function cmRow(v){const r=h("div","cmrow"),i=h("input");i.value=v||"";i.placeholder="Student comment, e.g. It's a fun, practical break";const x=h("button","danger","✕");x.type="button";x.onclick=()=>{r.remove();tmPrev()};r.append(i,x);$("#tcw").append(r)}
+function tmRead(){const n=id=>+$("#"+id).value||0;return{name:$("#tn").value.trim(),ex:$("#tx").value.trim(),qn:$("#tq").value.trim(),intro:$("#ti").value.trim(),cl:$("#tcl").value.trim(),q:[...$("#tcw").querySelectorAll("input")].map(i=>i.value.trim()).filter(Boolean),ins:$("#tins").value.trim(),note:$("#tnote").value.trim(),wmin:n("twmin"),wmax:n("twmax"),mc:n("tmc"),ml:n("tml"),enabled:$("#ten").checked}}
+function tmPrev(){const d=tmRead();renderPrompt(d,$("#tmprev"));$("#ttot").textContent=d.mc+d.ml}
+$("#tm").addEventListener("input",tmPrev);$("#tcadd").onclick=()=>{if($("#tcw").children.length<8)cmRow("")};
+function openTM(t,copy){TE=t&&!copy?t.id:null;const d=t||{ex:"Exercise 6",cl:"Here are some comments:",ins:"Now write an article for the school magazine, giving your views.",note:"The comments above may give you some ideas, and you should also use some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9};
+  $("#tmh").textContent=TE?"Edit task":"New task";$("#tn").value=(d.name||"")+(copy?" (copy)":"");$("#tx").value=d.ex||"";$("#tq").value=d.qn||"";$("#ti").value=d.intro||"";$("#tcl").value=d.cl||"";$("#tins").value=d.ins||"";$("#tnote").value=d.note||"";
+  $("#twmin").value=d.wmin;$("#twmax").value=d.wmax;$("#tmc").value=d.mc;$("#tml").value=d.ml;$("#ten").checked=d.enabled!==false;$("#tmerr").textContent="";
+  $("#tcw").innerHTML="";(d.q&&d.q.length?d.q:["","","",""]).forEach(cmRow);$("#tm").classList.remove("hide");tmPrev()}
+$("#newT").onclick=()=>openTM(null);$("#tcancel").onclick=()=>$("#tm").classList.add("hide");
+$("#tsave").onclick=async()=>{const d=tmRead(),m=$("#tmerr");
+  if(!d.name||!d.intro){m.textContent="Add a task name and the scenario text.";return}
+  if(d.wmin<1||d.wmax<d.wmin){m.textContent="Check the word range.";return}
+  const id=TE||push(ref(db,"tasks")).key;d.created=(TE&&TASKS[TE]&&TASKS[TE].created)||Date.now();
+  try{await set(ref(db,"tasks/"+id),d);$("#tm").classList.add("hide")}catch(e){m.textContent="Not saved. Add the Firebase rules first (Tasks tab, bottom)."}};
+/* teacher PDFs */
+function entry(id){const w=W[id]||{},t=TASKS[w.task]||TASKS.t2,el=cards[id]&&cards[id].el;let g=G[id]||null;
+  if(el){const c=el.querySelector(".gc").value,l=el.querySelector(".gl").value;if(c!==""&&l!==""&&!el._gd||(el._gd&&c!==""&&l!==""))g={content:+c,language:+l,total:+c+ +l,mc:t.mc,ml:t.ml,feedback:el.querySelector(".gf").value.trim()}}
+  return{name:S[id].name,w,t,cm:Object.values(C[id]||{}),g}}
+const pdfOne=id=>buildPdf([entry(id)],S[id].name.replace(/\s+/g,"_")+"_Article.pdf");
+$("#pdfAll").onclick=()=>{const ids=Object.keys(S).filter(id=>W[id]&&(W[id].title||KEYS.some(k=>W[id][k]))).sort((a,b)=>(S[a].created||0)-(S[b].created||0));
+  if(!ids.length){alert("No student writing yet.");return}buildPdf(ids.map(entry),"Class_Articles_"+new Date().toISOString().slice(0,10)+".pdf")};
+/* student view (teacher preview) */
+$("#tPV").onclick=()=>{PV=true;me=null;show("student");$("#pvbar").classList.remove("hide");if(!built)buildStudent();
+  const sl=$("#pvsel");sl.innerHTML="";const o0=h("option",0,"Blank practice page");o0.value="";sl.append(o0);
+  Object.entries(S).forEach(([id,x])=>{const o=h("option",0,x.name);o.value=id;sl.append(o)});loadPV("")};
+$("#pvsel").onchange=e=>loadPV(e.target.value);
+$("#pvx").onclick=()=>{PV=false;$("#pvbar").classList.add("hide");show("teacher")};
+function loadPV(id){const w=(id&&W[id])||{};myName=id?S[id].name:"Student name";$("#sHello").textContent="Hello, "+myName;fillTaskSel(w.task||"");
+  $("#title").value=w.title||"";$("#title").disabled=!!id;KEYS.forEach(k=>{$("#ta_"+k).value=w[k]||"";$("#ta_"+k).disabled=!!id});
+  myComments=id?Object.values(C[id]||{}):[];myGrade=id?G[id]||null:null;showTask();count();renderFb();$("#sstate").textContent=id?"Read-only view of this student's page.":"Practice only. Nothing is saved."}
+
 setInterval(()=>{if(!$("#teacher").classList.contains("hide"))Object.keys(cards).forEach(fillCard)},10000);
 
 $("#add").onclick=async()=>{
@@ -247,25 +397,21 @@ $("#add").onclick=async()=>{
 };
 
 /* ---------------- STUDENT ---------------- */
-let myComments=[],me=null,myName="",timer=null,built=false;
 async function startStudent(user){
   const sn=await get(ref(db,"students/"+user.uid));
   if(!sn.exists()){alert("This account is not registered as a student. Ask your teacher.");logout();return}
   me=user.uid;myName=sn.val().name;show("student");$("#sHello").textContent="Hello, "+myName;
   if(!built)buildStudent();
+  try{mergeTasks((await get(ref(db,"tasks"))).val()||{})}catch(e){}
   const ws=await get(ref(db,"writings/"+me)),w=ws.val()||{};
-  $("#task").value=TASKS[w.task]?w.task:"t1";$("#title").value=w.title||"";
+  fillTaskSel(TASKS[w.task]?w.task:"t2");$("#title").value=w.title||"";
   KEYS.forEach(k=>$("#ta_"+k).value=w[k]||"");
   showTask();count();
-  unsubs.push(onValue(ref(db,"comments/"+me),s=>{
-    const box=$("#mycm");box.innerHTML="";const v=Object.values(s.val()||{}).sort((a,b)=>b.time-a.time);myComments=v;
-    if(!v.length)box.append(h("span",0,"Comments from your teacher will appear here live."));
-    v.forEach(c=>{const d=h("div","c",c.text);d.append(h("small",0,fmt(c.time)));box.append(d)});
-  }));
+  unsubs.push(onValue(ref(db,"comments/"+me),s=>{myComments=Object.values(s.val()||{});renderFb()}));
+  unsubs.push(onValue(ref(db,"grades/"+me),s=>{myGrade=s.val();renderFb()},()=>{}));
 }
 function buildStudent(){
-  built=true;
-  $("#task").innerHTML=Object.entries(TASKS).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join("");
+  built=true;fillTaskSel();
   $("#task").onchange=()=>{showTask();queue()};
   const box=$("#secs");
   SECS.forEach(s=>{
@@ -275,77 +421,81 @@ function buildStudent(){
     s.st.forEach(p=>{const b=h("button",0,p);b.type="button";b.onclick=()=>{ta.value+=(ta.value&&!/\s$/.test(ta.value)?" ":"")+p+" ";ta.focus();count();queue()};d.querySelector(".chips").append(b)});
     ta.oninput=()=>{count();queue()};box.append(d);
   });
-  $("#title").oninput=queue;
+  $("#title").oninput=()=>{renderNotes();queue()};
   $("#fin").onclick=finish;
 }
-function showTask(){
-  const t=TASKS[$("#task").value],p=$("#tprompt");p.innerHTML="";
-  p.append(h("div",0,t.intro),h("div",0,"Here are some comments:"));t.q.forEach(x=>p.append(h("q",0,"“"+x+"”")));
-  p.append(h("div",0,"Now write an article for the school magazine, giving your views. Use some of these ideas and some ideas of your own. Write about 120 to 160 words (6 marks for content, 9 for language)."));
-}
+const curT=()=>TASKS[$("#task").value]||TASKS.t2;
+function showTask(){const t=curT();renderPrompt(t,$("#tprompt"));$("#wtarget").textContent=`Word count (aim for ${t.wmin}–${t.wmax})`}
 function count(){
-  let tot=0;SECS.forEach(s=>{const n=words($("#ta_"+s.k).value);tot+=n;$("#c_"+s.k).textContent=n+" words"});
-  const e=$("#wc");e.textContent=tot;e.className="wc"+(tot>=120&&tot<=160?" ok":tot>160?" bad":"");return tot;
+  const t=curT();let tot=0;SECS.forEach(s=>{const n=words($("#ta_"+s.k).value);tot+=n;$("#c_"+s.k).textContent=n+" words"});
+  const e=$("#wc");e.textContent=tot;e.className="wc"+(tot>=t.wmin&&tot<=t.wmax?" ok":tot>t.wmax?" bad":"");renderNotes();return tot;
 }
+function renderNotes(){const hl=myComments.filter(c=>c.kind==="hl"),nb=$("#nbody");$("#notes").classList.toggle("hide",!hl.length);if(!hl.length)return;nb.innerHTML="";
+  [["title","#title"],...KEYS.map(k=>[k,"#ta_"+k])].forEach(([k,sel])=>{const t=$(sel).value;if(!t)return;const p=h(k==="title"?"h4":"p");marked(p,t,hl.filter(c=>c.k===k),(cov,m)=>showPop(cov,m,null));nb.append(p)})}
+function renderFb(){const box=$("#mycm");box.innerHTML="";const v=myComments.slice().sort((a,b)=>b.time-a.time);
+  if(!v.length)box.append(h("span",0,"Comments from your teacher will appear here live."));
+  v.forEach(c=>{const d=h("div","c");if(c.q)d.append(h("em",0,"“"+c.q+"” "));d.append(document.createTextNode(c.text));d.append(h("small",0,fmt(c.time)));box.append(d)});
+  const g=$("#mygrade");g.classList.toggle("hide",!myGrade);
+  if(myGrade){g.innerHTML="";g.append(h("b",0,"Your marks"),h("div","wc ok",`${myGrade.total} / ${myGrade.mc+myGrade.ml}`),h("small",0,`Content ${myGrade.content}/${myGrade.mc} · Language ${myGrade.language}/${myGrade.ml}`));if(myGrade.feedback)g.append(h("p",0,myGrade.feedback))}
+  renderNotes()}
 function data(status){
   const d={task:$("#task").value,title:$("#title").value,words:count(),updated:Date.now(),status};
   KEYS.forEach(k=>d[k]=$("#ta_"+k).value);return d;
 }
-function queue(){$("#sstate").textContent="Saving…";clearTimeout(timer);timer=setTimeout(async()=>{
+function queue(){if(PV)return;$("#sstate").textContent="Saving…";clearTimeout(timer);timer=setTimeout(async()=>{
   try{await update(ref(db,"writings/"+me),data("writing"));$("#sstate").textContent="Saved"}catch(e){$("#sstate").textContent="Not saved. Check your connection."}},500)}
-
 async function finish(){
-  const d=data("finished");
-  if(d.words<120||d.words>160){if(!confirm(`Your article has ${d.words} words (target 120–160). Finish anyway?`))return}
+  if(PV){$("#sstate").textContent="Preview only: nothing to finish.";return}
+  const d=data("finished"),t=curT();
+  if(d.words<t.wmin||d.words>t.wmax){if(!confirm(`Your article has ${d.words} words (target ${t.wmin}–${t.wmax}). Finish anyway?`))return}
   clearTimeout(timer);
   try{await update(ref(db,"writings/"+me),d)}catch(e){alert("Could not save. Check your connection and try again.");return}
-  makePdf(d);$("#sstate").textContent="Finished. PDF downloaded.";
+  buildPdf([{name:myName,w:d,t,cm:myComments,g:myGrade}],(myName.replace(/\s+/g,"_")||"student")+"_Article.pdf");$("#sstate").textContent="Finished. PDF downloaded.";
 }
-function makePdf(d){
+/* PDF (one or many students) */
+function buildPdf(list,fn){
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"});
-  const T=[15,118,110],INK=[20,33,61],MUT=[91,102,119],LN=[217,224,230],L=18,W=174;
-  const CR="Created by: Amanullah Khan - +966568959394 - amankhan@smartstudygrid.com";
+  list.forEach((e,i)=>pdfPage(doc,e,i===0));
+  const L=18,W=174,n=doc.getNumberOfPages(),CR="Created by: Amanullah Khan - +966568959394 - amankhan@smartstudygrid.com";
+  for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(217,224,230);doc.line(L,284,L+W,284);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(91,102,119);doc.text(CR,L,289);doc.text("Page "+p+" of "+n,L+W,289,{align:"right"})}
+  doc.save(fn);
+}
+function pdfPage(doc,e,first){
+  const d=e.w,t=e.t,g=e.g,T=[15,118,110],INK=[20,33,61],MUT=[91,102,119],LN=[217,224,230],L=18,W=174;
   const date=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
   let y=0;const need=n=>{if(y+n>272){doc.addPage();y=20}};
-  // header band
+  if(!first)doc.addPage();
+  const order=["title",...KEYS],cm=e.cm||[];
+  const hl=cm.filter(c=>c.kind==="hl").sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k)||a.s-b.s),gen=cm.filter(c=>c.kind!=="hl").sort((a,b)=>a.time-b.time);
+  const mk=k=>withMarks(d[k]||"",hl.map((c,i)=>[i+1,c]).filter(x=>x[1].k===k));
   doc.setFillColor(...T);doc.rect(0,0,210,30,"F");
   doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text("IGCSE English Article",L,14);
-  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text("Smart StudyGrid  |  Paper 1, Exercise 6",L,22);
-  // student details box
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text("Smart StudyGrid  |  Paper 1, "+(t.ex||"Exercise 6"),L,22);
   y=38;doc.setDrawColor(...LN);doc.setFillColor(243,246,248);doc.roundedRect(L,y,W,26,2,2,"FD");
   const info=(lab,val,x,yy,mw)=>{doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.text(lab,x,yy);
     doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text(doc.splitTextToSize(val,mw)[0],x,yy+5)};
-  info("Student",myName,L+5,y+7,85);info("Date",date,L+95,y+7,75);
-  info("Task",TASKS[d.task].name,L+5,y+18,85);info("Word count",d.words+"  (target 120-160)",L+95,y+18,75);
+  info("Student",e.name,L+5,y+7,85);info("Date",date,L+95,y+7,75);
+  info("Task",t.name,L+5,y+18,85);info("Word count",(d.words||0)+`  (target ${t.wmin}-${t.wmax})`,L+95,y+18,75);
   y+=38;
-  // title
   doc.setFont("times","bold");doc.setFontSize(18);doc.setTextColor(...INK);
-  const tl=doc.splitTextToSize(d.title||"(No title)",W);doc.text(tl,105,y,{align:"center"});y+=tl.length*8;
+  const tl=doc.splitTextToSize(mk("title")||"(No title)",W);doc.text(tl,105,y,{align:"center"});y+=tl.length*8;
   doc.setDrawColor(...T);doc.setLineWidth(.8);doc.line(85,y,125,y);doc.setLineWidth(.2);y+=9;
-  // article body
   doc.setFont("times","normal");doc.setFontSize(12);doc.setTextColor(...INK);
-  KEYS.forEach(k=>{const t=d[k].trim().replace(/\s*\n\s*/g," ");if(!t)return;
-    doc.splitTextToSize(t,W).forEach(l=>{need(7);doc.text(l,L,y);y+=6.5});y+=3.5});
-  // teacher marks
-  const fl=[];myComments.slice().reverse().forEach(c=>doc.splitTextToSize("- "+c.text,W-8).forEach(x=>fl.push(x)));
-  const rows=Math.max(6,fl.length);
-  y+=6;need(34+9*rows+16);
+  KEYS.forEach(k=>{const tx=mk(k).trim().replace(/\s*\n\s*/g," ");if(!tx)return;
+    doc.splitTextToSize(tx,W).forEach(l=>{need(7);doc.text(l,L,y);y+=6.5});y+=3.5});
+  y+=6;need(40);
   doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...T);doc.text("For teacher use: marks",L,y);y+=3;
-  [["Content","/ 6"],["Language","/ 9"],["Total","/ 15"]].forEach((m,i)=>{
+  [["Content",g?g.content:"","/ "+t.mc],["Language",g?g.language:"","/ "+t.ml],["Total",g?g.total:"","/ "+(t.mc+t.ml)]].forEach((m,i)=>{
     const x=L+i*59;doc.setDrawColor(...LN);doc.roundedRect(x,y,56,20,2,2,"S");
     doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MUT);doc.text(m[0],x+4,y+6);
-    doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(...INK);doc.text(m[1],x+52,y+16,{align:"right"})});
-  y+=30;
+    doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(...INK);doc.text(String(m[1]),x+4,y+16);doc.setTextColor(...MUT);doc.text(m[2],x+52,y+16,{align:"right"})});
+  y+=30;need(30);
   doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...T);doc.text("Teacher feedback",L,y);y+=3;
-  doc.setDrawColor(...LN);doc.roundedRect(L,y,W,9*rows+4,2,2,"S");
-  for(let i=0;i<rows;i++){const yy=y+9*(i+1);doc.line(L+4,yy,L+W-4,yy);
-    if(fl[i]){doc.setFont("helvetica","italic");doc.setFontSize(10);doc.setTextColor(...INK);doc.text(fl[i],L+5,yy-1.8)}}
-  // footer on every page
-  const n=doc.getNumberOfPages();
-  for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(...LN);doc.line(L,284,L+W,284);
-    doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(...MUT);
-    doc.text(CR,L,289);doc.text("Page "+p+" of "+n,L+W,289,{align:"right"})}
-  doc.save((myName.replace(/\s+/g,"_")||"student")+"_Article.pdf");
+  doc.setFont("helvetica","italic");doc.setFontSize(10);
+  const fl=[],add=x=>doc.splitTextToSize(x,W-4).forEach(z=>fl.push(z));
+  if(g&&g.feedback)add(g.feedback);gen.forEach(c=>add("- "+c.text));hl.forEach((c,i)=>add(`[${i+1}] "${c.q}" - ${c.text}`));
+  doc.setDrawColor(...LN);doc.setTextColor(...INK);
+  for(let i=0;i<Math.max(6,fl.length);i++){need(9);y+=9;doc.line(L,y,L+W,y);if(fl[i])doc.text(fl[i],L+1,y-1.8)}
 }
 </script>
 </body>
