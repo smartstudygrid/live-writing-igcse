@@ -86,6 +86,14 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 #hl .row{display:flex;gap:6px;margin-top:8px}
 /* task card & prompt layout */
 .taskcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 16px #14213d14}
+#sWrite,#sStudy{font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px}
+#sstudy .sg-types .sg-type{font-size:14.5px;padding:9px 18px}
+#sstudy .sg-sub{gap:8px;padding:12px 20px;position:sticky;top:0;z-index:5}
+#sstudy .sg-tab{flex:1;min-width:130px;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+#sstudy .sg-tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:760px){#sstudy .sg-sub{position:static}}
+.sg-search{width:100%;font-size:15px;padding:11px 14px;margin-bottom:10px}
+.sg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .old{margin:8px 12px;font-size:13px}
 .old summary{cursor:pointer;color:var(--mut)}
 .tk{margin:8px 12px;background:var(--acc2);border:1px solid #cfe6e2;border-radius:8px}
@@ -263,7 +271,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 
 <!-- STUDENT -->
 <div id="student" class="hide">
-  <header class="top"><h1 id="sHello">Article writing</h1><button id="sWrite" class="on">Write</button><button id="sStudy">Study Guide</button><button id="out2">Log out</button></header>
+  <header class="top"><h1 id="sHello">Article writing</h1><button id="sWrite" class="on">✏️ Write</button><button id="sStudy">📘 Study Guide</button><button id="out2">Log out</button></header>
   <div id="pvbar" class="pv hide"><b>Student view: nothing is saved.</b> View as <select id="pvsel"></select><button id="pvx" class="ghost">Back to teacher</button></div>
   <main>
     <div id="swrite">
@@ -537,22 +545,56 @@ const BASE_GUIDES={
    {hd:"Casual Closings & Sign-offs",items:["Write back soon and tell me all your news!","Let's catch up soon — I've got loads to tell you!","Say hi to your family for me!","Best wishes,","Take care, / Catch you soon,"]}
   ],
   idioms:[
-   {id:"Over the moon",mean:"Extremely happy or delighted",ex:"I was over the moon when I heard we'd won the competition!"},
-   {id:"On cloud nine",mean:"Feeling pure joy; thrilled",ex:"Ever since she got accepted, she's been on cloud nine."},
-   {id:"Barking up the wrong tree",mean:"Having the wrong idea or blaming the wrong person",ex:"If you think I'm going to miss your birthday party, you're barking up the wrong tree!"},
-   {id:"A piece of cake",mean:"Very easy to do",ex:"Don't worry about the cycling trail — it'll be a piece of cake for you."},
-   {id:"Once in a blue moon",mean:"Very rarely",ex:"We only get the chance to travel together once in a blue moon."},
-   {id:"Under the weather",mean:"Feeling slightly ill or unwell",ex:"Sorry I missed football practice — I was feeling a bit under the weather."},
-   {id:"Cost an arm and a leg",mean:"Very expensive",ex:"Luckily, the concert tickets didn't cost an arm and a leg!"},
-   {id:"Break a leg",mean:"Good luck (before an exam, match, or show)",ex:"Break a leg in your school play this Friday!"},
-   {id:"Snowed under",mean:"Very busy with too much work",ex:"Sorry I haven't replied sooner — I've been totally snowed under with exams."},
-   {id:"A breath of fresh air",mean:"Something new, refreshing, and exciting",ex:"Moving to a new country will be a real breath of fresh air for him."},
-   {id:"In the same boat",mean:"In the same tricky situation",ex:"Don't stress about the maths test — we're all in the same boat!"},
-   {id:"Out of the blue",mean:"Completely unexpectedly",ex:"The invitation arrived completely out of the blue yesterday."},
-   {id:"Hit the road",mean:"Set off on a journey",ex:"We're planning to hit the road super early on Saturday morning."},
-   {id:"Time flies",mean:"Time passes very quickly",ex:"I can't believe it's already been a year — time flies!"},
-   {id:"Have a blast",mean:"Have an amazing, fun time",ex:"We had a blast at the theme park — you would've loved it!"},
-   {id:"Keep your fingers crossed",mean:"Hope for good luck",ex:"Keep your fingers crossed that the weather stays sunny for our trip!"}
+   {cat:"Feelings",id:"Over the moon",mean:"Extremely happy or delighted",ex:"I was over the moon when I heard we'd won the competition!"},
+   {cat:"Feelings",id:"On cloud nine",mean:"Feeling pure joy; thrilled",ex:"Ever since she got accepted, she's been on cloud nine."},
+   {cat:"Everyday life",id:"Barking up the wrong tree",mean:"Having the wrong idea or blaming the wrong person",ex:"If you think I'm going to miss your birthday party, you're barking up the wrong tree!"},
+   {cat:"School and work",id:"A piece of cake",mean:"Very easy to do",ex:"Don't worry about the cycling trail — it'll be a piece of cake for you."},
+   {cat:"Everyday life",id:"Once in a blue moon",mean:"Very rarely",ex:"We only get the chance to travel together once in a blue moon."},
+   {cat:"Everyday life",id:"Under the weather",mean:"Feeling slightly ill or unwell",ex:"Sorry I missed football practice — I was feeling a bit under the weather."},
+   {cat:"Everyday life",id:"Cost an arm and a leg",mean:"Very expensive",ex:"Luckily, the concert tickets didn't cost an arm and a leg!"},
+   {cat:"Everyday life",id:"Break a leg",mean:"Good luck (before an exam, match, or show)",ex:"Break a leg in your school play this Friday!"},
+   {cat:"School and work",id:"Snowed under",mean:"Very busy with too much work",ex:"Sorry I haven't replied sooner — I've been totally snowed under with exams."},
+   {cat:"Fun and free time",id:"A breath of fresh air",mean:"Something new, refreshing, and exciting",ex:"Moving to a new country will be a real breath of fresh air for him."},
+   {cat:"Friends and family",id:"In the same boat",mean:"In the same tricky situation",ex:"Don't stress about the maths test — we're all in the same boat!"},
+   {cat:"Everyday life",id:"Out of the blue",mean:"Completely unexpectedly",ex:"The invitation arrived completely out of the blue yesterday."},
+   {cat:"Fun and free time",id:"Hit the road",mean:"Set off on a journey",ex:"We're planning to hit the road super early on Saturday morning."},
+   {cat:"Everyday life",id:"Time flies",mean:"Time passes very quickly",ex:"I can't believe it's already been a year — time flies!"},
+   {cat:"Fun and free time",id:"Have a blast",mean:"Have an amazing, fun time",ex:"We had a blast at the theme park — you would've loved it!"},
+   {cat:"Everyday life",id:"Keep your fingers crossed",mean:"Hope for good luck",ex:"Keep your fingers crossed that the weather stays sunny for our trip!"},
+   {cat:"Feelings",id:"On top of the world",mean:"Extremely happy and proud",ex:"I felt on top of the world when I passed my swimming test."},
+   {cat:"Feelings",id:"Down in the dumps",mean:"Sad or unhappy",ex:"I was a bit down in the dumps after we lost the final."},
+   {cat:"Feelings",id:"Have butterflies in your stomach",mean:"Feel very nervous",ex:"I had butterflies in my stomach before my speech."},
+   {cat:"Feelings",id:"Get cold feet",mean:"Suddenly feel too nervous to do something",ex:"I nearly got cold feet at the top of the zip wire."},
+   {cat:"Feelings",id:"A weight off my shoulders",mean:"A great relief",ex:"Finishing my exams was a weight off my shoulders."},
+   {cat:"Feelings",id:"Jump for joy",mean:"Be extremely pleased",ex:"You'll jump for joy when you hear my news!"},
+   {cat:"Feelings",id:"Drive someone up the wall",mean:"Annoy someone very much",ex:"My little brother's drumming is driving me up the wall."},
+   {cat:"Feelings",id:"Lose your temper",mean:"Suddenly become angry",ex:"Dad almost lost his temper when the car wouldn't start."},
+   {cat:"School and work",id:"Hit the books",mean:"Start studying seriously",ex:"I've got to hit the books this weekend."},
+   {cat:"School and work",id:"Learn by heart",mean:"Memorise completely",ex:"I had to learn all my lines by heart."},
+   {cat:"School and work",id:"Pass with flying colours",mean:"Pass with a very high mark",ex:"My sister passed her driving test with flying colours."},
+   {cat:"School and work",id:"Get the hang of",mean:"Learn how to do something",ex:"It took me a week to get the hang of skating."},
+   {cat:"School and work",id:"Burn the midnight oil",mean:"Work or study late at night",ex:"I've been burning the midnight oil to finish my project."},
+   {cat:"School and work",id:"Go the extra mile",mean:"Make more effort than expected",ex:"Our coach always goes the extra mile for us."},
+   {cat:"School and work",id:"Learn the ropes",mean:"Learn how a job or activity is done",ex:"I'm still learning the ropes at the animal shelter."},
+   {cat:"School and work",id:"Think outside the box",mean:"Think in a new, creative way",ex:"We had to think outside the box to win the quiz."},
+   {cat:"Fun and free time",id:"Let your hair down",mean:"Relax and enjoy yourself",ex:"After the exams, we can finally let our hair down."},
+   {cat:"Fun and free time",id:"The time of your life",mean:"A really wonderful time",ex:"We had the time of our lives at the water park."},
+   {cat:"Fun and free time",id:"Up for grabs",mean:"Available to win or take",ex:"There's a new bike up for grabs in the raffle."},
+   {cat:"Fun and free time",id:"Right up your street",mean:"Exactly what you would enjoy",ex:"This art club is right up your street."},
+   {cat:"Fun and free time",id:"Get into the swing of",mean:"Get used to something and enjoy it",ex:"I'm finally getting into the swing of my dance classes."},
+   {cat:"Fun and free time",id:"Take your breath away",mean:"Amaze you",ex:"The view from the mountain took my breath away."},
+   {cat:"Fun and free time",id:"Full of beans",mean:"Full of energy",ex:"My cousins were full of beans all day."},
+   {cat:"Friends and family",id:"Get on like a house on fire",mean:"Become good friends very quickly",ex:"The new girl and I get on like a house on fire."},
+   {cat:"Friends and family",id:"See eye to eye",mean:"Agree with each other",ex:"Mum and I don't always see eye to eye about bedtime."},
+   {cat:"Friends and family",id:"Keep in touch",mean:"Continue to contact each other",ex:"Let's keep in touch over the summer."},
+   {cat:"Friends and family",id:"A shoulder to cry on",mean:"Someone who listens when you are upset",ex:"You've always been a shoulder to cry on."},
+   {cat:"Friends and family",id:"Break the ice",mean:"Make people feel relaxed when they first meet",ex:"We played a game to break the ice."},
+   {cat:"Everyday life",id:"Better late than never",mean:"It is good that something happened, even late",ex:"Here's your birthday present. Better late than never!"},
+   {cat:"Everyday life",id:"In a nutshell",mean:"In a few words",ex:"In a nutshell, the trip was amazing."},
+   {cat:"Everyday life",id:"Call it a day",mean:"Stop what you are doing",ex:"It started raining, so we called it a day."},
+   {cat:"Everyday life",id:"At the last minute",mean:"Just before it is too late",ex:"We booked our tickets at the last minute."},
+   {cat:"Everyday life",id:"Make up your mind",mean:"Decide",ex:"I can't make up my mind which club to join."},
+   {cat:"Everyday life",id:"A blessing in disguise",mean:"Something bad that turns out well",ex:"Missing the bus was a blessing in disguise, as I met Ali."}
   ],
   swaps:[
    ["I am writing to inform you","I'm writing to tell you"],
@@ -692,6 +734,8 @@ function mergeGuides(d){
   TYPE_KEYS.forEach(k=>{
     const base=cloneGuide(BASE_GUIDES[k]),ov=d&&d[k];
     GUIDES[k]=ov?{...base,...ov,marks:{...base.marks,...(ov.marks||{})}}:base;
+    /* a guide saved before the list grew to 50 still gets the added idioms */
+    if(ov&&ov.idioms&&base.idioms){const added=base.idioms.slice(16),ids=new Set(ov.idioms.map(i=>i.id));if(!added.some(i=>ids.has(i.id)))GUIDES[k].idioms=[...ov.idioms,...added]}
   });
 }
 mergeGuides({});
@@ -1384,7 +1428,10 @@ function renderGuide(){
 
   /* 4 inner sub-tabs */
   const subBar=h("div","sg-sub");
-  [["format","1 · Format & Blueprint"],["model","2 · Annotated Model"],["phrases","3 · Useful Phrases"],["marks","4 · Top Marks & Checklist"]].forEach(([k,lbl])=>{
+  const tabs=[["format","📋 Format"],["model","📝 Model answer"],["phrases","💬 Phrases"],["marks","✅ Checklist"]];
+  if(g.idioms&&g.idioms.length)tabs.splice(3,0,["idioms",`⭐ Idioms (${g.idioms.length})`]);
+  if(!tabs.some(t=>t[0]===sgSub))sgSub="phrases";
+  tabs.forEach(([k,lbl])=>{
     const b=h("button","sg-tab"+(k===sgSub?" on":""),lbl);
     b.type="button";
     b.onclick=()=>{sgSub=k;renderGuide()};
@@ -1397,6 +1444,19 @@ function renderGuide(){
   renderGuideBody(body,sgType,g,sgSub,{showBack:true});
   card.append(body);
   box.append(card);
+}
+
+function idiomList(body,list){
+  const search=h("input","sg-search"),chips=h("div","sg-chips"),grid=h("div","sg-idioms"),info=h("p","sg-sec-sub");
+  search.type="search";search.placeholder="Search an idiom or a meaning, e.g. happy";search.setAttribute("aria-label","Search idioms");
+  let cat="All";
+  const draw=()=>{const q=search.value.trim().toLowerCase(),show=list.filter(i=>(cat==="All"||i.cat===cat)&&(i.id+" "+i.mean+" "+i.ex).toLowerCase().includes(q));
+    info.textContent=`${show.length} of ${list.length} idioms. Use only 1 or 2 in an email.`;grid.innerHTML="";
+    show.forEach(i=>{const c=h("div","sg-idcard"),top=h("div","sg-idtop"),cp=h("button",0,"Copy");cp.type="button";cp.onclick=()=>copyText(i.id);
+      top.append(h("b",0,i.id),cp);c.append(top,h("div","sg-idmean",i.mean),h("div","sg-idex","“"+i.ex+"”"));grid.append(c)})};
+  ["All",...new Set(list.map(i=>i.cat).filter(Boolean))].forEach(k=>{const b=h("button","sg-type"+(k===cat?" on":""),k);b.type="button";
+    b.onclick=()=>{cat=k;[...chips.children].forEach(x=>x.classList.toggle("on",x===b));draw()};chips.append(b)});
+  search.oninput=draw;body.append(search,chips,info,grid);draw();
 }
 
 /* Shared renderer used by both the Student Study Guide and Teacher Student Preview */
@@ -1449,7 +1509,7 @@ function renderGuideBody(body,typeKey,g,sub,opts={}){
       pb.append(list);grid.append(pb);
     });
     body.append(grid);
-    if(g.idioms&&g.idioms.length){
+    if(!opts.showBack&&g.idioms&&g.idioms.length){
       body.append(h("h3","sg-sec-hd",`Frequently Used Idioms (${g.idioms.length})`),h("p","sg-sec-sub","Use 1–2 natural idioms in an informal email to boost your Language mark. Click Copy to grab any idiom."));
       const ig=h("div","sg-idioms");
       g.idioms.forEach(item=>{
@@ -1472,6 +1532,8 @@ function renderGuideBody(body,typeKey,g,sub,opts={}){
       });
       body.append(sg);
     }
+  }else if(sub==="idioms"){
+    idiomList(body,g.idioms||[]);
   }else if(sub==="marks"){
     const mk=g.marks||{content:[],language:[],habits:[]};
     const grid=h("div","sg-grid2");
