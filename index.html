@@ -86,6 +86,9 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 #hl .row{display:flex;gap:6px;margin-top:8px}
 /* task card & prompt layout */
 .taskcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 16px #14213d14}
+.tk{margin:8px 12px;background:var(--acc2);border:1px solid #cfe6e2;border-radius:8px}
+.tk summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--acc)}
+.tkp{padding:0 12px 12px;max-height:320px;overflow:auto}
 .tc-top{display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--acc2);border-bottom:1px solid #cfe6e2;flex-wrap:wrap}
 .tc-top label{font-weight:700;color:var(--acc);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
 .tc-top select{width:auto;flex:1;min-width:200px;max-width:480px;font-weight:600;border-color:#b7dad5}
@@ -885,7 +888,7 @@ function renderAll(){
 }
 function makeCard(id){
   const el=h("div","card");el.dataset.uid=id;
-  el.innerHTML=`<div class="hd"><b></b><span class="badge"></span><button class="sm pdf">PDF</button><button class="sm pvw">Preview</button></div><div class="meta"></div><div class="wbody"></div>
+  el.innerHTML=`<div class="hd"><b></b><span class="badge"></span><button class="sm pdf">PDF</button><button class="sm pvw">Preview</button></div><details class="tk"><summary></summary><div class="tkp"></div></details><div class="meta"></div><div class="wbody"></div>
   <div class="tipline">Select a word, phrase or sentence above to comment on it.</div>
   <div class="cm"><div class="row"><input placeholder="Write a comment to help this student improve…" aria-label="Comment"><button>Send</button></div><div class="clist"></div></div>
   <details class="gr"><summary>Grade &amp; feedback <span class="gst"></span></summary><div class="gform"><label><span class="gcl">Content</span><input type="number" min="0" step="1" class="gc"></label><label><span class="gll">Language</span><input type="number" min="0" step="1" class="gl"></label><div class="gt">Total <b>–</b></div></div><textarea class="gf" rows="3" placeholder="Overall feedback for the student…"></textarea><div class="row"><button class="gsend">Send feedback &amp; grade</button><small class="gmsg"></small></div></details>`;
@@ -907,7 +910,10 @@ function fillCard(id){
   const bd=q(".badge"),live=w&&w.updated&&Date.now()-w.updated<20000;
   bd.textContent=!w?"Not started":w.status==="finished"?"Finished":live?"Writing now":"Idle";
   bd.className="badge"+(!w?" off":w.status==="finished"?" fin":live?"":" off");
-  q(".meta").textContent=w?`${w.words||0} words · ${TASKS[w.task]?TASKS[w.task].name:""} · updated ${fmt(w.updated)}`:"Waiting for this student to start";
+  const cur=w&&TASKS[w.task],tk=q(".tk"),tsig=JSON.stringify(cur||null);
+  tk.classList.toggle("hide",!cur);
+  if(cur&&el._tsig!==tsig){el._tsig=tsig;q(".tk summary").textContent=`${taskType(cur).short}: ${cur.name.replace(/^[A-Za-z ]+\d+:\s*/,"")}`;renderPrompt(cur,q(".tkp"))}
+  q(".meta").textContent=w?`${w.words||0} words · updated ${fmt(w.updated)}`:"Waiting for this student to start";
   const sig=JSON.stringify([w&&[w.title,...KEYS.map(k=>w[k])],C[id]]),body=q(".wbody");
   if(el._sig!==sig){el._sig=sig;body.innerHTML="";
     if(!w||(!w.title&&!KEYS.some(k=>w[k])))body.append(h("p","empty","Nothing written yet."));
