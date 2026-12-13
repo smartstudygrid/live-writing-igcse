@@ -263,7 +263,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
   <main>
     <div id="swrite">
     <div class="taskcard">
-      <div class="tc-top"><label for="task">Choose your task</label><select id="task"></select></div>
+      <div class="tc-top"><label for="wtype">Writing type</label><select id="wtype"></select><label for="task">Choose your task</label><select id="task"></select></div>
       <div id="tprompt" class="tc-body"></div>
     </div>
     <div class="two">
@@ -704,8 +704,18 @@ function markToHtml(s){
 }
 
 const BASE={
- t1:{type:"article",name:"Task 1: Teenagers doing volunteer work",ex:"Exercise 6",qn:"",intro:"You have had a discussion in class about teenagers doing volunteer work in their free time. Your teacher has asked you to write an article for the school magazine.",cl:"Here are some comments:",q:["It feels really rewarding to help people in your local community.","You can develop useful skills like teamwork and communication.","I already have too much schoolwork to find the spare time.","It's unfair to work hard and not get paid for it."],ins:"Now write an article for the school magazine, giving your views.",note:"Use some ideas above, and include some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9},
- t2:{type:"article",name:"Task 2: Compulsory cooking classes at school",ex:"Exercise 6",qn:"Question 17",intro:"You have had a discussion in class about whether cooking should be a compulsory subject at school. Your teacher has asked you to write an article for the school magazine.",cl:"Here are some comments:",q:["Everyone needs to know how to prepare healthy meals for themselves.","It's a fun, practical break from sitting at a desk all day.","Ingredients and kitchen equipment would cost the school too much.","Students should focus on academic subjects that help them pass exams."],ins:"Now write an article for the school magazine, giving your views.",note:"Use some ideas above, and include some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9}
+ ess1:{"type": "essay", "name": "Essay 1: School uniforms", "ex": "Exercise 6", "qn": "Question 17", "intro": "You have had a class discussion about school uniforms. Your teacher has asked you to write an essay.", "focus": "In your essay, say whether students should have to wear a uniform.", "cl": "Here are two comments from your classmates:", "q": ["A uniform means nobody is judged by their clothes.", "Choosing what to wear helps us show who we are."], "ins": "Now write an essay for your teacher, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ ess2:{"type": "essay", "name": "Essay 2: Online or classroom learning", "ex": "Exercise 6", "qn": "Question 17", "intro": "You have had a class discussion about learning online. Your teacher has asked you to write an essay.", "focus": "In your essay, discuss whether online lessons can replace classroom learning.", "cl": "Here are two comments from your classmates:", "q": ["Online lessons let us study at our own speed.", "We understand more when a teacher is in the room."], "ins": "Now write an essay for your teacher, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ ess3:{"type": "essay", "name": "Essay 3: Part-time jobs for teenagers", "ex": "Exercise 6", "qn": "Question 17", "intro": "You have had a class discussion about teenagers having part-time jobs. Your teacher has asked you to write an essay.", "focus": "In your essay, say whether teenagers should work while still at school.", "cl": "Here are two comments from your classmates:", "q": ["A job teaches you how to manage money and time.", "Teenagers with jobs have less energy for studying."], "ins": "Now write an essay for your teacher, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ rep1:{"type": "report", "name": "Report 1: Improving the school library", "ex": "Exercise 6", "qn": "Question 17", "intro": "Your principal wants more students to use the school library. You have been asked to write a report saying how it is used now and what should change.", "focus": "", "cl": "Here are two comments from your classmates:", "q": ["We need more places to sit and work in groups.", "The books should be more up to date."], "ins": "Write a report for your principal, giving your suggestions.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ rep2:{"type": "report", "name": "Report 2: School trip to a science museum", "ex": "Exercise 6", "qn": "Question 17", "intro": "Your class recently visited a science museum. Your teacher has asked you to write a report about the visit and say whether other classes should go.", "focus": "", "cl": "Here are two comments from your classmates:", "q": ["The hands-on experiments made science easy to understand.", "There wasn't enough time to see everything."], "ins": "Write a report for your teacher, giving your recommendation.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ rev1:{"type": "review", "name": "Review 1: A new café near school", "ex": "Exercise 6", "qn": "Question 17", "intro": "A new café has opened near your school. You have decided to write a review of it for your school magazine.", "focus": "", "cl": "Here are two comments from your friends:", "q": ["The food is fresh and students can afford it.", "We waited ages to be served."], "ins": "Write a review for your school magazine, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ rev2:{"type": "review", "name": "Review 2: An educational app", "ex": "Exercise 6", "qn": "Question 17", "intro": "You have been using an app to help you learn something new. You have decided to write a review of it for your school magazine.", "focus": "", "cl": "Here are two comments from your friends:", "q": ["The short daily activities keep you motivated.", "You have to pay for the most useful features."], "ins": "Write a review for your school magazine, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ em1:{"type": "email", "name": "Email 1: A new hobby", "ex": "Exercise 5", "qn": "Question 16", "intro": "You have recently started a new hobby.", "focus": "Write an email to a friend about your new hobby.", "cl": "In your email you should:", "q": ["explain why you decided to try it", "describe what happened the first time you did it", "suggest how your friend could get involved"], "ins": "", "note": "", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ em2:{"type": "email", "name": "Email 2: A family celebration", "ex": "Exercise 5", "qn": "Question 16", "intro": "Your family recently organised a celebration for one of your relatives.", "focus": "Write an email to a friend about the celebration.", "cl": "In your email you should:", "q": ["explain what the celebration was for", "describe the part you enjoyed most", "say what you would do differently next time"], "ins": "", "note": "", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ t1:{type:"article",name:"Article 1: Teenagers doing volunteer work",ex:"Exercise 6",qn:"",intro:"You have had a discussion in class about teenagers doing volunteer work in their free time. Your teacher has asked you to write an article for the school magazine.",cl:"Here are some comments:",q:["It feels really rewarding to help people in your local community.","You can develop useful skills like teamwork and communication.","I already have too much schoolwork to find the spare time.","It's unfair to work hard and not get paid for it."],ins:"Now write an article for the school magazine, giving your views.",note:"Use some ideas above, and include some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9},
+ t2:{type:"article",name:"Article 2: Compulsory cooking classes at school",ex:"Exercise 6",qn:"Question 17",intro:"You have had a discussion in class about whether cooking should be a compulsory subject at school. Your teacher has asked you to write an article for the school magazine.",cl:"Here are some comments:",q:["Everyone needs to know how to prepare healthy meals for themselves.","It's a fun, practical break from sitting at a desk all day.","Ingredients and kitchen equipment would cost the school too much.","Students should focus on academic subjects that help them pass exams."],ins:"Now write an article for the school magazine, giving your views.",note:"Use some ideas above, and include some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9},
+ art3:{"type": "article", "name": "Article 3: A day without screens", "ex": "Exercise 6", "qn": "Question 17", "intro": "Your school recently held a day when nobody used a screen. Your teacher has asked you to write an article about it for the school magazine.", "focus": "", "cl": "Here are two comments:", "q": ["People actually talked to each other at break.", "It made finding information far too slow."], "ins": "Now write an article for the school magazine, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9}
 };
 let TASKS={},isT=false,PV=false,myGrade=null,G={};
 const DEF={type:"article",cl:"Here are some comments:",wmin:120,wmax:160,mc:6,ml:9};
@@ -786,7 +796,13 @@ function renderPrompt(t,p){
   }
 }
 
-function fillTaskSel(force){const s=$("#task"),cur=force||s.value;s.innerHTML="";Object.values(TASKS).filter(t=>t.enabled!==false||t.id===cur).forEach(t=>{const o=h("option",0,t.name);o.value=t.id;s.append(o)});s.value=TASKS[cur]?cur:(s.options[0]?s.options[0].value:"")}
+function fillTaskSel(force,type){const s=$("#task"),w=$("#wtype"),cur=force||s.value;
+  const list=Object.values(TASKS).filter(t=>t.enabled!==false||t.id===cur),keyOf=t=>TYPES[t.type]?t.type:"article";
+  const types=TYPE_KEYS.filter(k=>list.some(t=>keyOf(t)===k));
+  const sel=type||(TASKS[cur]?keyOf(TASKS[cur]):types[0]);
+  w.innerHTML="";types.forEach(k=>{const o=h("option",0,TYPES[k].label);o.value=k;w.append(o)});w.value=sel;
+  s.innerHTML="";const mine=list.filter(t=>keyOf(t)===sel);mine.forEach(t=>{const o=h("option",0,t.name);o.value=t.id;s.append(o)});
+  s.value=mine.some(t=>t.id===cur)?cur:(mine[0]?mine[0].id:"")}
 function afterTasks(){if(isT){renderTasks();renderAll()}if(built){fillTaskSel();showTask()}}
 function afterGuides(){
   if(isT&&!$("#guides").classList.contains("hide")&&!tgDirty){tgDraft=cloneGuide(GUIDES[tgType]);renderTGuide()}
@@ -1140,7 +1156,7 @@ function renderTGuideEditor(body,g,sub){
   }
 }
 
-function renderTasks(){const b=$("#tlist");b.innerHTML="";Object.values(TASKS).forEach(t=>{const r=h("div","trow"),on=t.enabled!==false,m=h("div","tinfo"),tp=taskType(t);
+function renderTasks(){const b=$("#tlist");b.innerHTML="";Object.values(TASKS).sort((a,b)=>TYPE_KEYS.indexOf(a.type)-TYPE_KEYS.indexOf(b.type)).forEach(t=>{const r=h("div","trow"),on=t.enabled!==false,m=h("div","tinfo"),tp=taskType(t);
   const itemLbl=tp.mode==="bullets"?"bullets":"comments";
   m.append(h("b",0,t.name),h("small",0,`${tp.label} · ${[t.ex,t.qn].filter(Boolean).join(" · ")||"No paper label"} · ${t.wmin}–${t.wmax} words · ${t.mc}+${t.ml} marks · ${(t.q||[]).length} ${itemLbl}${BASE[t.id]?" · built-in":""}`));
   const bt=(x,f,c)=>{const e=h("button",c==null?"ghost":c,x);e.onclick=f;return e};
@@ -1276,6 +1292,7 @@ function buildStudent(){
   $("#sWrite").onclick=()=>sTab("write");
   $("#sStudy").onclick=()=>{sgType=(curT().type&&GUIDES[curT().type])?curT().type:"article";sTab("study")};
   $("#task").onchange=()=>{showTask();count();queue()};
+  $("#wtype").onchange=()=>{fillTaskSel("",$("#wtype").value);showTask();count();queue()};
   const box=$("#secs");
   KEYS.forEach(k=>{
     const d=h("div","sec");d.id="sec_"+k;
