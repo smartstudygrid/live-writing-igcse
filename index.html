@@ -86,6 +86,8 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 #hl .row{display:flex;gap:6px;margin-top:8px}
 /* task card & prompt layout */
 .taskcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 16px #14213d14}
+.old{margin:8px 12px;font-size:13px}
+.old summary{cursor:pointer;color:var(--mut)}
 .tk{margin:8px 12px;background:var(--acc2);border:1px solid #cfe6e2;border-radius:8px}
 .tk summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--acc)}
 .tkp{padding:0 12px 12px;max-height:320px;overflow:auto}
@@ -849,7 +851,7 @@ let myComments=[],me=null,myName="",timer=null,built=false;
 
 onAuthStateChanged(auth,user=>{
   unsubs.forEach(f=>f());unsubs=[];
-  clearTimeout(timer);PV=false;me=null;myComments=[];myGrade=null;$("#pvbar").classList.add("hide");$("#pop").classList.add("hide");$("#hl").classList.add("hide");
+  clearTimeout(timer);PV=false;me=null;myComments=[];myGrade=null;allCm=[];allG={};curId=null;drafts={};$("#pvbar").classList.add("hide");$("#pop").classList.add("hide");$("#hl").classList.add("hide");
   sTab("write");
   if(built){$("#title").disabled=false;$("#title").value="";KEYS.forEach(k=>{$("#ta_"+k).disabled=false;$("#ta_"+k).value=""});$("#sstate").textContent="";count();renderFb()}
   if(!user){isT=false;show("login");return}
@@ -891,16 +893,16 @@ function makeCard(id){
   el.innerHTML=`<div class="hd"><b></b><span class="badge"></span><button class="sm pdf">PDF</button><button class="sm pvw">Preview</button></div><details class="tk"><summary></summary><div class="tkp"></div></details><div class="meta"></div><div class="wbody"></div>
   <div class="tipline">Select a word, phrase or sentence above to comment on it.</div>
   <div class="cm"><div class="row"><input placeholder="Write a comment to help this student improve…" aria-label="Comment"><button>Send</button></div><div class="clist"></div></div>
-  <details class="gr"><summary>Grade &amp; feedback <span class="gst"></span></summary><div class="gform"><label><span class="gcl">Content</span><input type="number" min="0" step="1" class="gc"></label><label><span class="gll">Language</span><input type="number" min="0" step="1" class="gl"></label><div class="gt">Total <b>–</b></div></div><textarea class="gf" rows="3" placeholder="Overall feedback for the student…"></textarea><div class="row"><button class="gsend">Send feedback &amp; grade</button><small class="gmsg"></small></div></details>`;
+  <details class="gr"><summary>Grade &amp; feedback <span class="gst"></span></summary><div class="gform"><label><span class="gcl">Content</span><input type="number" min="0" step="1" class="gc"></label><label><span class="gll">Language</span><input type="number" min="0" step="1" class="gl"></label><div class="gt">Total <b>–</b></div></div><textarea class="gf" rows="3" placeholder="Overall feedback for the student…"></textarea><div class="row"><button class="gsend">Send feedback &amp; grade</button><small class="gmsg"></small></div></details><details class="old"><summary>Feedback from other tasks</summary><div class="olist"></div></details>`;
   const q=x=>el.querySelector(x),inp=q(".cm input");
-  const send=async()=>{const t=inp.value.trim();if(!t)return;inp.value="";await push(ref(db,"comments/"+id),{text:t,time:Date.now()})};
+  const send=async()=>{const t=inp.value.trim();const task=(W[id]||{}).task;if(!t)return;if(!task){notify("This student has not started a task yet.");return}inp.value="";await push(ref(db,"comments/"+id),{text:t,task,time:Date.now()})};
   q(".cm button").onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};
   q(".pdf").onclick=()=>pdfOne(id);q(".pvw").onclick=()=>{const e=entry(id);previewPdf([e],S[id].name.replace(/\s+/g,"_")+"_"+taskType(e.t).short+".pdf")};
   const tot=()=>{const c=q(".gc").value,l=q(".gl").value;q(".gt b").textContent=c===""||l===""?"–":+c+ +l};
   q(".gc").oninput=q(".gl").oninput=tot;el._tot=tot;
-  q(".gsend").onclick=async()=>{const t=TASKS[(W[id]||{}).task]||TASKS.t2,c=q(".gc").value,l=q(".gl").value,m=q(".gmsg");
+  q(".gsend").onclick=async()=>{const task=(W[id]||{}).task;if(!task){q(".gmsg").textContent="This student has not started a task yet.";return}const t=TASKS[(W[id]||{}).task]||TASKS.t2,c=q(".gc").value,l=q(".gl").value,m=q(".gmsg");
     if(c===""||l===""||+c<0||+c>t.mc||+l<0||+l>t.ml){m.textContent=`Enter content 0–${t.mc} and language 0–${t.ml}.`;return}
-    try{await set(ref(db,"grades/"+id),{content:+c,language:+l,total:+c+ +l,mc:t.mc,ml:t.ml,feedback:q(".gf").value.trim(),time:Date.now()});m.textContent="Sent to student."}
+    try{await set(ref(db,"grades/"+id+"/"+task),{content:+c,language:+l,total:+c+ +l,mc:t.mc,ml:t.ml,feedback:q(".gf").value.trim(),time:Date.now()});m.textContent="Sent to student."}
     catch(e){m.textContent="Not sent. Add the Firebase rules (Tasks tab)."}};
   $("#grid").append(el);return {el};
 }
@@ -914,16 +916,21 @@ function fillCard(id){
   tk.classList.toggle("hide",!cur);
   if(cur&&el._tsig!==tsig){el._tsig=tsig;q(".tk summary").textContent=`${taskType(cur).short}: ${cur.name.replace(/^[A-Za-z ]+\d+:\s*/,"")}`;renderPrompt(cur,q(".tkp"))}
   q(".meta").textContent=w?`${w.words||0} words · updated ${fmt(w.updated)}`:"Waiting for this student to start";
-  const sig=JSON.stringify([w&&[w.title,...KEYS.map(k=>w[k])],C[id]]),body=q(".wbody");
+  const tid=(w&&w.task)||"";
+  const sig=JSON.stringify([tid,w&&[w.title,...KEYS.map(k=>w[k])],C[id]]),body=q(".wbody");
   if(el._sig!==sig){el._sig=sig;body.innerHTML="";
     if(!w||(!w.title&&!KEYS.some(k=>w[k])))body.append(h("p","empty","Nothing written yet."));
-    else{const an=Object.entries(C[id]||{}).filter(([,c])=>c.kind==="hl").map(([cid,c])=>({...c,id:cid}));
+    else{const an=Object.entries(C[id]||{}).filter(([,c])=>c.kind==="hl"&&c.task===tid).map(([cid,c])=>({...c,id:cid}));
       [["title",w.title],...KEYS.map(k=>[k,w[k]])].forEach(([k,tx])=>{if(!tx)return;const p=h(k==="title"?"h4":"p");p.dataset.k=k;marked(p,tx,an.filter(a=>a.k===k),(cov,m)=>showPop(cov,m,id));body.append(p)})}}
   const cl=q(".clist");cl.innerHTML="";
-  Object.entries(C[id]||{}).sort((a,b)=>b[1].time-a[1].time).forEach(([cid,c])=>{const d=h("div","c");if(c.q)d.append(h("em",0,"“"+c.q+"” "));d.append(document.createTextNode(c.text));
-    const sm=h("small",0,fmt(c.time)+" "),x=h("button","lnk","delete");x.onclick=()=>remove(ref(db,"comments/"+id+"/"+cid));sm.append(x);d.append(sm);cl.append(d)});
+  const ol=q(".olist");ol.innerHTML="";const tname=k=>TASKS[k]?TASKS[k].name:"Task not recorded";
+  Object.entries(C[id]||{}).sort((a,b)=>b[1].time-a[1].time).forEach(([cid,c])=>{const d=h("div","c"),mine=!!tid&&c.task===tid;if(!mine)d.append(h("b",0,tname(c.task)+": "));if(c.q)d.append(h("em",0,"“"+c.q+"” "));d.append(document.createTextNode(c.text));
+    const sm=h("small",0,fmt(c.time)+" "),x=h("button","lnk","delete");x.onclick=()=>remove(ref(db,"comments/"+id+"/"+cid));sm.append(x);d.append(sm);(mine?cl:ol).append(d)});
   q(".gcl").textContent="Content / "+t.mc;q(".gll").textContent="Language / "+t.ml;q(".gc").max=t.mc;q(".gl").max=t.ml;
-  const g=G[id];q(".gst").textContent=g?`· sent ${fmt(g.time)} · ${g.total}/${g.mc+g.ml}`:"";
+  const all=G[id]||{};Object.entries(all.content!==undefined?{...all,"":all}:all).forEach(([k,v])=>{if(k!==tid&&v&&v.total!==undefined)ol.append(h("div","c",`${tname(k)}: ${v.total}/${v.mc+v.ml}. ${v.feedback||""}`))});
+  q(".old").classList.toggle("hide",!ol.children.length);
+  if(el._gt!==tid){el._gt=tid;el._gd=0;q(".gc").value=q(".gl").value=q(".gf").value=q(".gmsg").textContent="";el._tot()}
+  const g=all[tid];q(".gst").textContent=g?`· sent ${fmt(g.time)} · ${g.total}/${g.mc+g.ml}`:"";
   if(g&&!el._gd){el._gd=1;q(".gc").value=g.content;q(".gl").value=g.language;q(".gf").value=g.feedback||"";el._tot()}
 }
 /* highlight + comment */
@@ -942,7 +949,7 @@ function selCheck(){setTimeout(()=>{const sel=getSelection();if(!sel.rangeCount|
 $("#grid").addEventListener("mouseup",selCheck);$("#grid").addEventListener("touchend",selCheck);
 $("#hlno").onclick=()=>{$("#hl").classList.add("hide");HL=null};
 const hlSave=async()=>{const t=$("#hlt").value.trim();if(!t||!HL)return;const o=HL;HL=null;$("#hl").classList.add("hide");getSelection().removeAllRanges();
-  await push(ref(db,"comments/"+o.uid),{kind:"hl",k:o.k,s:o.s,e:o.e,q:o.q,text:t,time:Date.now()})};
+  await push(ref(db,"comments/"+o.uid),{kind:"hl",task:(W[o.uid]||{}).task||"",k:o.k,s:o.s,e:o.e,q:o.q,text:t,time:Date.now()})};
 $("#hlok").onclick=hlSave;$("#hlt").onkeydown=e=>{if(e.key==="Enter")hlSave()};
 
 /* tasks tab + editor */
@@ -1257,9 +1264,9 @@ $("#tsave").onclick=async()=>{const d=tmRead(),m=$("#tmerr");
   try{await set(ref(db,"tasks/"+id),d);$("#tm").classList.add("hide")}catch(e){m.textContent="Not saved. Add the Firebase rules first (Tasks tab, bottom)."}};
 
 /* teacher PDFs */
-function entry(id){const w=W[id]||{},t=TASKS[w.task]||TASKS.t2,el=cards[id]&&cards[id].el;let g=G[id]||null;
+function entry(id){const w=W[id]||{},t=TASKS[w.task]||TASKS.t2,el=cards[id]&&cards[id].el;let g=(G[id]||{})[w.task]||null;
   if(el){const c=el.querySelector(".gc").value,l=el.querySelector(".gl").value;if(c!==""&&l!==""&&!el._gd||(el._gd&&c!==""&&l!==""))g={content:+c,language:+l,total:+c+ +l,mc:t.mc,ml:t.ml,feedback:el.querySelector(".gf").value.trim()}}
-  return{name:S[id].name,w,t,cm:Object.values(C[id]||{}),g}}
+  return{name:S[id].name,w,t,cm:Object.values(C[id]||{}).filter(c=>c.task===w.task),g}}
 const pdfOne=id=>{const e=entry(id);buildPdf([e],S[id].name.replace(/\s+/g,"_")+"_"+taskType(e.t).short+".pdf")};
 $("#pdfAll").onclick=()=>{const ids=Object.keys(S).filter(id=>W[id]&&(W[id].title||KEYS.some(k=>W[id][k]))).sort((a,b)=>(S[a].created||0)-(S[b].created||0));
   if(!ids.length){notify("No student writing yet.");return}buildPdf(ids.map(entry),"Class_Writings_"+new Date().toISOString().slice(0,10)+".pdf")};
@@ -1273,7 +1280,7 @@ $("#pvx").onclick=()=>{PV=false;$("#pvbar").classList.add("hide");show("teacher"
 function loadPV(id){const w=(id&&W[id])||{};myName=id?S[id].name:"Student name";$("#sHello").textContent="Hello, "+myName;fillTaskSel(w.task||"");
   drafts={...(w.drafts||{})};curId=$("#task").value;if(!blank(w))drafts[w.task||curId]=pack(w);
   fill(drafts[curId]||{});$("#title").disabled=!!id;KEYS.forEach(k=>$("#ta_"+k).disabled=!!id);
-  myComments=id?Object.values(C[id]||{}):[];myGrade=id?G[id]||null:null;showTask();count();renderFb();$("#sstate").textContent=id?"Read-only view of this student's page.":"Practice only. Nothing is saved."}
+  allCm=id?Object.values(C[id]||{}):[];allG=id?G[id]||{}:{};showTask();count();pickFb();$("#sstate").textContent=id?"Read-only view of this student's page.":"Practice only. Nothing is saved."}
 
 setInterval(()=>{if(!$("#teacher").classList.contains("hide"))Object.keys(cards).forEach(fillCard)},10000);
 
@@ -1306,8 +1313,8 @@ async function startStudent(user){
   const was=w.task||curId;if(!blank(w))drafts[was]=pack(w);
   fill(drafts[curId]||{});showTask();count();
   if(was!==curId&&!blank(w)){try{await update(ref(db,"writings/"+me),{["drafts/"+was]:drafts[was]})}catch(e){}}
-  unsubs.push(onValue(ref(db,"comments/"+me),s=>{myComments=Object.values(s.val()||{});renderFb()}));
-  unsubs.push(onValue(ref(db,"grades/"+me),s=>{myGrade=s.val();renderFb()},()=>{}));
+  unsubs.push(onValue(ref(db,"comments/"+me),s=>{allCm=Object.values(s.val()||{});pickFb()}));
+  unsubs.push(onValue(ref(db,"grades/"+me),s=>{allG=s.val()||{};pickFb()},()=>{}));
 }
 function buildStudent(){
   built=true;fillTaskSel();
@@ -1327,7 +1334,8 @@ function buildStudent(){
   $("#prev").onclick=()=>{const d=data("writing"),t=curT();previewPdf([{name:myName||"Student",w:d,t,cm:myComments,g:myGrade}],((myName||"student").replace(/\s+/g,"_"))+"_"+taskType(t).short+".pdf")};
 }
 /* Each task keeps its own draft; the current one stays at the top level so the teacher sees it live */
-let drafts={},curId=null;
+let drafts={},curId=null,allCm=[],allG={};
+function pickFb(){myComments=allCm.filter(c=>c.task===curId);myGrade=allG[curId]||null;renderFb()}
 const blank=v=>!v.title&&!KEYS.some(k=>v[k]);
 function pack(v){const d={title:v.title||"",words:v.words||0,status:v.status||"writing"};KEYS.forEach(k=>d[k]=v[k]||"");return d}
 function fill(d){$("#title").value=d.title||"";KEYS.forEach(k=>$("#ta_"+k).value=d[k]||"")}
@@ -1336,7 +1344,7 @@ function switchTask(){
   clearTimeout(timer);
   const fields={title:$("#title").value};KEYS.forEach(k=>fields[k]=$("#ta_"+k).value);
   const old=curId,prev=pack({...fields,words:words(KEYS.map(k=>fields[k]).join(" ")),status:drafts[old]&&drafts[old].status});
-  drafts[old]=prev;curId=id;fill(drafts[id]||{});showTask();const n=count();
+  drafts[old]=prev;curId=id;fill(drafts[id]||{});showTask();pickFb();const n=count();
   if(PV||isT){return}
   const next=pack({...(drafts[id]||{}),words:n});
   $("#sstate").textContent="Saving…";
