@@ -816,7 +816,7 @@ function fillTaskSel(force,type){const s=$("#task"),w=$("#wtype"),cur=force||s.v
   w.innerHTML="";types.forEach(k=>{const o=h("option",0,TYPES[k].label);o.value=k;w.append(o)});w.value=sel;
   s.innerHTML="";const mine=list.filter(t=>keyOf(t)===sel);mine.forEach(t=>{const o=h("option",0,t.name);o.value=t.id;s.append(o)});
   s.value=mine.some(t=>t.id===cur)?cur:(mine[0]?mine[0].id:"")}
-function afterTasks(){if(isT){renderTasks();renderAll()}if(built){fillTaskSel();showTask()}}
+function afterTasks(){if(isT){renderTasks();renderAll()}if(built){fillTaskSel();switchTask()}}
 function afterGuides(){
   if(isT&&!$("#guides").classList.contains("hide")&&!tgDirty){tgDraft=cloneGuide(GUIDES[tgType]);renderTGuide()}
   if(built&&!$("#sstudy").classList.contains("hide"))renderGuide();
@@ -1265,7 +1265,8 @@ $("#tPV").onclick=()=>{PV=true;me=null;show("student");sTab("write");$("#pvbar")
 $("#pvsel").onchange=e=>loadPV(e.target.value);
 $("#pvx").onclick=()=>{PV=false;$("#pvbar").classList.add("hide");show("teacher")};
 function loadPV(id){const w=(id&&W[id])||{};myName=id?S[id].name:"Student name";$("#sHello").textContent="Hello, "+myName;fillTaskSel(w.task||"");
-  $("#title").value=w.title||"";$("#title").disabled=!!id;KEYS.forEach(k=>{$("#ta_"+k).value=w[k]||"";$("#ta_"+k).disabled=!!id});
+  drafts={...(w.drafts||{})};curId=$("#task").value;if(!blank(w))drafts[w.task||curId]=pack(w);
+  fill(drafts[curId]||{});$("#title").disabled=!!id;KEYS.forEach(k=>$("#ta_"+k).disabled=!!id);
   myComments=id?Object.values(C[id]||{}):[];myGrade=id?G[id]||null:null;showTask();count();renderFb();$("#sstate").textContent=id?"Read-only view of this student's page.":"Practice only. Nothing is saved."}
 
 setInterval(()=>{if(!$("#teacher").classList.contains("hide"))Object.keys(cards).forEach(fillCard)},10000);
@@ -1294,9 +1295,11 @@ async function startStudent(user){
   if(!built)buildStudent();
   try{mergeTasks((await get(ref(db,"tasks"))).val()||{})}catch(e){}
   const ws=await get(ref(db,"writings/"+me)),w=ws.val()||{};
-  fillTaskSel(TASKS[w.task]?w.task:"t2");$("#title").value=w.title||"";
-  KEYS.forEach(k=>$("#ta_"+k).value=w[k]||"");
-  showTask();count();
+  fillTaskSel(TASKS[w.task]?w.task:"t2");
+  drafts={...(w.drafts||{})};curId=$("#task").value;
+  const was=w.task||curId;if(!blank(w))drafts[was]=pack(w);
+  fill(drafts[curId]||{});showTask();count();
+  if(was!==curId&&!blank(w)){try{await update(ref(db,"writings/"+me),{["drafts/"+was]:drafts[was]})}catch(e){}}
   unsubs.push(onValue(ref(db,"comments/"+me),s=>{myComments=Object.values(s.val()||{});renderFb()}));
   unsubs.push(onValue(ref(db,"grades/"+me),s=>{myGrade=s.val();renderFb()},()=>{}));
 }
@@ -1304,8 +1307,8 @@ function buildStudent(){
   built=true;fillTaskSel();
   $("#sWrite").onclick=()=>sTab("write");
   $("#sStudy").onclick=()=>{sgType=(curT().type&&GUIDES[curT().type])?curT().type:"article";sTab("study")};
-  $("#task").onchange=()=>{showTask();count();queue()};
-  $("#wtype").onchange=()=>{fillTaskSel("",$("#wtype").value);showTask();count();queue()};
+  $("#task").onchange=switchTask;
+  $("#wtype").onchange=()=>{fillTaskSel("",$("#wtype").value);switchTask()};
   const box=$("#secs");
   KEYS.forEach(k=>{
     const d=h("div","sec");d.id="sec_"+k;
@@ -1316,6 +1319,23 @@ function buildStudent(){
   $("#title").oninput=()=>{renderNotes();queue()};
   $("#fin").onclick=finish;
   $("#prev").onclick=()=>{const d=data("writing"),t=curT();previewPdf([{name:myName||"Student",w:d,t,cm:myComments,g:myGrade}],((myName||"student").replace(/\s+/g,"_"))+"_"+taskType(t).short+".pdf")};
+}
+/* Each task keeps its own draft; the current one stays at the top level so the teacher sees it live */
+let drafts={},curId=null;
+const blank=v=>!v.title&&!KEYS.some(k=>v[k]);
+function pack(v){const d={title:v.title||"",words:v.words||0,status:v.status||"writing"};KEYS.forEach(k=>d[k]=v[k]||"");return d}
+function fill(d){$("#title").value=d.title||"";KEYS.forEach(k=>$("#ta_"+k).value=d[k]||"")}
+function switchTask(){
+  const id=$("#task").value;if(!curId||!id||id===curId){showTask();count();return}
+  clearTimeout(timer);
+  const fields={title:$("#title").value};KEYS.forEach(k=>fields[k]=$("#ta_"+k).value);
+  const old=curId,prev=pack({...fields,words:words(KEYS.map(k=>fields[k]).join(" ")),status:drafts[old]&&drafts[old].status});
+  drafts[old]=prev;curId=id;fill(drafts[id]||{});showTask();const n=count();
+  if(PV||isT){return}
+  const next=pack({...(drafts[id]||{}),words:n});
+  $("#sstate").textContent="Saving…";
+  update(ref(db,"writings/"+me),{["drafts/"+old]:prev,task:id,updated:Date.now(),...next})
+    .then(()=>$("#sstate").textContent="Saved").catch(()=>$("#sstate").textContent="Not saved. Check your connection.");
 }
 const curT=()=>TASKS[$("#task").value]||TASKS.t2;
 
@@ -1530,13 +1550,13 @@ function data(status){
   const d={task:$("#task").value,title:$("#title").value,words:count(),updated:Date.now(),status};
   KEYS.forEach(k=>d[k]=$("#ta_"+k).value);return d;
 }
-function queue(){if(PV)return;$("#sstate").textContent="Saving…";clearTimeout(timer);timer=setTimeout(async()=>{
+function queue(){if(PV)return;drafts[curId]={...drafts[curId],status:"writing"};$("#sstate").textContent="Saving…";clearTimeout(timer);timer=setTimeout(async()=>{
   try{await update(ref(db,"writings/"+me),data("writing"));$("#sstate").textContent="Saved"}catch(e){$("#sstate").textContent="Not saved. Check your connection."}},500)}
 async function finish(){
   if(PV){$("#sstate").textContent="Preview only: nothing to finish.";return}
   const d=data("finished"),t=curT(),tp=taskType(t);
   if(d.words<t.wmin||d.words>t.wmax){if(!(await askConfirm(`Your ${tp.word} has ${d.words} words (target ${t.wmin}–${t.wmax}). Finish anyway?`,"Finish anyway")))return}
-  clearTimeout(timer);
+  clearTimeout(timer);drafts[curId]={...drafts[curId],status:"finished"};
   try{await update(ref(db,"writings/"+me),d)}catch(e){notify("Could not save. Check your connection and try again.");return}
   buildPdf([{name:myName,w:d,t,cm:myComments,g:myGrade}],(myName.replace(/\s+/g,"_")||"student")+"_"+tp.short+".pdf");$("#sstate").textContent="Finished. PDF downloaded.";
 }
