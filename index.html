@@ -264,6 +264,42 @@ button.rsubmit{width:100%;padding:13px;font-size:16px;margin:8px 0}.rsent{backgr
 .rwait{background:var(--warnbg);border-radius:8px;padding:8px 12px}.rsentbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 18px;background:var(--acc2)}
 .rfb{display:block;margin-top:4px;font-weight:700;white-space:pre-wrap}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap">
+<style id="ui2">
+:root{--ink:#14213d;--mut:#5d6478;--bg:#faf7f0;--card:#fff;--line:#e6dfcf;--acc:#1f3563;--acc2:#f5eeda;--gold:#c9a227}
+body{font-family:Inter,system-ui,sans-serif}
+header.top,#student header.top{background:var(--ink);border-bottom:3px solid var(--gold);box-shadow:none}
+header.top h1,#student header.top h1,main h2,#login h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header.top h1,#student header.top h1{font-size:24px}
+header.top button{border-color:transparent;color:#fff}
+header.top button.on,header.top button.on:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+main{padding:24px 20px 40px}
+main h2{font-size:28px;margin:8px 0 14px}
+.card,.prompt,.sec,.taskcard{border-radius:10px;box-shadow:none}
+.card{margin-bottom:14px}
+.sec{border-left-width:1px;border-left-color:var(--line)}
+.taskcard{border-top-color:var(--gold)}
+.credit{background:var(--ink);border-top-color:var(--gold);box-shadow:none;color:#f5eeda}
+.pdfbar{background:var(--ink)}
+.rhero{background:var(--ink)!important;border-radius:10px;box-shadow:none}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+/* one tidy block per answer when marking */
+.rcard>summary{padding:14px 16px;background:var(--acc2)}
+.rcard .rmark{margin:14px 14px 0;border-radius:8px 8px 0 0}
+.rcard .rmark+textarea{width:calc(100% - 28px)!important;margin:0 14px 6px!important;border-radius:0 0 8px 8px;background:var(--bg)}
+.rcard .rmhead,.rcard .rkeybox,.rcard .rsentbar{margin:14px 14px 0}
+#grid .card{margin:0}
+@media(min-width:900px){
+ #teacher{display:grid;grid-template-columns:220px minmax(0,1fr);flex:1}
+ #teacher>header.top{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:4px;padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto;border-bottom:0;border-right:3px solid var(--gold)}
+ #teacher>header.top h1{flex:none;margin:0 8px 18px;line-height:1.15}
+ #teacher>header.top button{text-align:left;padding:10px 12px}
+ #teacher>main{align-self:start}
+}
+#tLive{order:1}#tRead{order:2}#tTasks{order:3}#tGuides{order:4}#tAdmin{order:5}#tPV{order:6}#out1{order:7}
+#teacher>header.top h1{order:0}
+@media(min-width:900px){#tPV{margin-top:auto}}
+</style>
 </head>
 <body>
 
