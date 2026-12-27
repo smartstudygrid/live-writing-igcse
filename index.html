@@ -248,6 +248,13 @@ button.rtile{min-height:110px;font-size:18px;text-align:left;padding:18px}
 .dk-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%;padding:0;list-style:none}
 .dk-steps li{background:#0f766e;border-radius:12px;padding:14px}.dk-steps b{display:block;font-size:1.8em;color:#ffd24a}
 .dk-order{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}.dk-order span{background:#fff;color:#0b4a45;border-radius:8px;padding:8px 12px}.dk-order .q6{background:#ffd24a}
+button.rchip{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px}button.rchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rhero{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#0f766e,#0a5c55);color:#fff;border-radius:14px;padding:20px;margin-bottom:12px}.rhero h2,.rhero p{margin:0}
+.ring{width:96px;height:96px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd24a calc(var(--p)*1%),#ffffff33 0)}.ring span{width:74px;height:74px;border-radius:50%;background:#0a5c55;display:grid;place-items:center;font-size:20px;font-weight:700}
+.rcard{margin:10px 0;overflow:hidden}.rcard summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;font-weight:700}.rcard summary span{flex:1}
+.rmeter{width:120px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--acc) var(--p),var(--line) 0)}
+.rcard .rmark{padding:12px 18px;border-left:5px solid #14804a}.rcard .rmark.bad{border-left-color:var(--bad);background:#fdf3f2}
+.rcard .rtick button{width:42px;height:42px;border-radius:50%;padding:0}
 </style>
 </head>
 <body>
@@ -2307,7 +2314,7 @@ function rStudent(){
   if(!rEx){const g=h("div","rgrid");
     Object.keys(RSET).forEach((ex,n)=>g.append(btn("Exercise "+(n+1)+": "+RNAME[ex]+" ("+RMAX[ex]+" marks)",()=>{rEx=ex;rId=null;rStudent()},"rtile")));
     box.append(h("h2",0,"Reading: choose an exercise"),g);
-    if(res){const l=rList(f),c=h("div","card rpad");c.append(h("h3",0,"Your result: "+rSum(l,res.marks||{})),h("p",0,"Teacher’s feedback: "+(res.comment||"None")),btn("Print result",()=>rPrint(myName,f,res)));box.append(c)}
+    if(res){const l=rList(f),c=h("div","card rpad");c.append(h("h3",0,"Your result: "+rSum(l,res.marks||{})),h("p",0,"Teacher’s feedback: "+(res.comment||"None")),btn("Download result PDF",()=>rPrint(myName,f,res)));box.append(c)}
     return;}
   const bar=h("div","rbar");bar.append(btn("← All exercises",()=>{rEx=null;rStudent()},"ghost"),btn("1 · Learn",()=>{rId=null;rStudent()},rId?"ghost":""));
   RSET[rEx].forEach(it=>bar.append(btn("Practise: Assignment "+it.id.slice(1),()=>{rId=it.id;rStudent()},rId===it.id?"":"ghost")));
@@ -2343,7 +2350,7 @@ function rTeacher(){
       const t=h("div","rtick");[["✓",1],["✗",0]].forEach(([x,n])=>{const b=h("button",v===n?(n?"ry":"rn"):"ghost",x);b.setAttribute("aria-pressed",v===n);b.onclick=()=>{d.m[r.key]=n;rTeacher()};t.append(b)});
       row.append(info,t);card.append(row)});box.append(card)});
   const ta=h("textarea");ta.rows=3;ta.placeholder="Feedback for the student";ta.value=d.note??g.comment??"";ta.oninput=()=>d.note=ta.value;
-  const rel=h("button",0,"Release reading result"),pr=h("button","ghost","Print result");
+  const rel=h("button",0,"Release reading result"),pr=h("button","ghost","Download result PDF");
   rel.onclick=async()=>{const marks={...m};list.forEach(c=>c.rows.forEach(r=>marks[r.key]=m[r.key]??r.auto));
     try{await set(ref(db,"readingGrades/"+rPick),{marks,comment:ta.value.trim(),time:Date.now()});notify("Result released.")}catch(e){notify("Not saved. Publish the new Firebase rules (Tasks tab).")}};
   pr.onclick=()=>g.marks?rPrint(S[rPick].name,f,g):notify("Release the result first.");
@@ -2367,6 +2374,60 @@ TABS.tRead="tread";$("#tRead").onclick=()=>{tab("tRead");rTeacherListen();rTeach
 /* email and report lesson slides sit on top of the existing study guides */
 const baseGuide=renderGuide;
 renderGuide=function(){baseGuide();const k={email:"ex5",report:"ex6"}[sgType];if(k)$("#sstudy").append(rDeck(k))};
+/* marking desk */
+let rOpen=new Set();
+rTeacher=function(){
+  const box=$("#tread"),y=scrollY;box.innerHTML="";const ids=Object.keys(S);if(!S[rPick])rPick=ids[0]||"";
+  const btn=(t,c,fn)=>{const e=h("button",c,t);e.onclick=fn;return e};
+  const present=h("select");[["","Show a lesson presentation…"],...Object.keys(RSET).map(e=>[e+"-strategy",DECKS[e+"-strategy"].n])].forEach(([v,t])=>{const o=h("option",0,t);o.value=v;present.append(o)});
+  const stage=h("div");present.onchange=()=>{stage.innerHTML="";if(present.value)stage.append(rDeck(present.value))};
+  box.append(present,stage);
+  if(!rPick){box.append(h("p",0,"Add a student in the Students tab first."));return;}
+  const chips=h("div","rbar");ids.forEach(id=>chips.append(btn(S[id].name+(rGr[id]?" ✓":""),"rchip"+(id===rPick?" on":""),()=>{rPick=id;rOpen.clear();rTeacher()})));
+  const f=rAll[rPick]||{},g=rGr[rPick]||{},d=rDraft[rPick]||(rDraft[rPick]={m:{},note:null}),m={...g.marks,...d.m},list=rList(f);
+  box.append(chips);
+  if(!list.length){box.append(h("p","card rpad","This student has not answered any reading questions yet."));return;}
+  const got=list.reduce((n,c)=>n+rScore(c.ex,c.rows,m),0),max=list.reduce((n,c)=>n+RMAX[c.ex],0),pct=Math.round(got/max*100);
+  const hero=h("div","rhero");hero.innerHTML=`<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><h2></h2><p>${got} of ${max} reading marks</p><small>${g.time?"Released "+new Date(g.time).toLocaleDateString("en-GB"):"Not released yet"}</small></div>`;
+  hero.querySelector("h2").textContent=S[rPick].name;box.append(hero);
+  list.forEach(c=>{const sc=rScore(c.ex,c.rows,m),card=h("details","card rcard"),sum=h("summary");card.open=rOpen.has(c.it.id);
+    card.ontoggle=()=>card.open?rOpen.add(c.it.id):rOpen.delete(c.it.id);
+    const bar=h("i","rmeter");bar.style.setProperty("--p",sc/RMAX[c.ex]*100+"%");
+    sum.append(h("span",0,"Exercise "+c.ex[2]+" · "+c.name),bar,h("b",0,sc+" / "+RMAX[c.ex]));card.append(sum);
+    c.rows.forEach(r=>{const v=m[r.key]??r.auto,row=h("div","rmark "+(v?"good":"bad")),info=h("div"),t=h("div","rtick");
+      info.append(h("div",0,r.label),h("b",0,r.given||"No answer"),h("small",0,"Answer key: "+r.model));
+      [["✓",1],["✗",0]].forEach(([x,n])=>{const b=btn(x,v===n?(n?"ry":"rn"):"ghost",()=>{d.m[r.key]=n;rTeacher()});b.setAttribute("aria-label",n?"Award 1 mark":"No mark");b.setAttribute("aria-pressed",v===n);t.append(b)});
+      row.append(info,t);card.append(row)});box.append(card)});
+  const foot=h("div","card rpad"),ta=h("textarea");ta.rows=3;ta.value=d.note??g.comment??"";ta.oninput=()=>d.note=ta.value;
+  const quick=h("div","rbar");["Good scanning.","Check the exact detail asked.","Keep notes short.","Don’t repeat a point."].forEach(q=>quick.append(btn("+ "+q,"ghost",()=>{ta.value=(ta.value+" "+q).trim();d.note=ta.value})));
+  foot.append(h("h3",0,"Feedback"),quick,ta,btn("Release result","",async()=>{const marks={...m};list.forEach(c=>c.rows.forEach(r=>marks[r.key]=m[r.key]??r.auto));
+      try{await set(ref(db,"readingGrades/"+rPick),{marks,comment:ta.value.trim(),time:Date.now()});notify("Result released.")}catch(e){notify("Not saved. Publish the new Firebase rules (Tasks tab).")}}),
+    btn("Download result PDF","ghost",()=>g.marks?rPrint(S[rPick].name,f,g):notify("Release the result first.")));
+  box.append(foot);scrollTo(0,y);
+};
+/* report card PDF */
+rPrint=function(name,f,res){
+  if(!window.jspdf){notify("PDF library not loaded. Check your connection.");return}
+  const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),m=res.marks||{},list=rList(f),W=210;let y=0;
+  const text=(t,x,yy,size,color,bold,o)=>{doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(...color);doc.text(t,x,yy,o)};
+  const need=n=>{if(y+n>280){doc.addPage();y=16}},ink=[20,33,61],mut=[91,102,119],teal=[15,118,110],white=[255,255,255];
+  const got=list.reduce((n,c)=>n+rScore(c.ex,c.rows,m),0),max=list.reduce((n,c)=>n+RMAX[c.ex],0);
+  doc.setFillColor(...teal);doc.rect(0,0,W,38,"F");
+  text("Smart StudyGrid",14,13,11,white);text("IGCSE ESL result report",14,23,20,white,true);text(name+"  |  "+new Date(res.time).toLocaleDateString("en-GB"),14,32,11,white);
+  text(got+" / "+max,W-14,22,24,white,true,{align:"right"});text("Reading ("+(max?Math.round(got/max*100):0)+"%)",W-14,31,10,white,false,{align:"right"});y=48;
+  const fb=doc.splitTextToSize(res.comment||"No written feedback.",174),fh=fb.length*5+12;
+  doc.setFillColor(255,244,224);doc.roundedRect(14,y,182,fh,3,3,"F");text("Teacher's feedback",18,y+7,11,ink,true);text(fb,18,y+13,10,ink);y+=fh+8;
+  list.forEach(c=>{need(26);const sc=rScore(c.ex,c.rows,m);
+    text("Exercise "+c.ex[2]+": "+RNAME[c.ex]+", "+c.name,14,y,11,ink,true);text(sc+" / "+RMAX[c.ex],196,y,11,teal,true,{align:"right"});
+    doc.setFillColor(217,224,230);doc.rect(14,y+2,182,2,"F");doc.setFillColor(...teal);if(sc)doc.rect(14,y+2,182*sc/RMAX[c.ex],2,"F");y+=10;
+    c.rows.forEach(r=>{const v=m[r.key]??r.auto,q=doc.splitTextToSize(r.label,160),a=doc.splitTextToSize("Answer: "+(r.given||"No answer"),160),k=v?[]:doc.splitTextToSize("Key: "+r.model,160),hh=(q.length+a.length+k.length)*4.5+3;need(hh);
+      doc.setFillColor(...(v?[20,128,74]:[180,35,24]));doc.roundedRect(14,y-3.5,10,6,1.5,1.5,"F");text(String(v),19,y+.8,9,white,true,{align:"center"});
+      text(q,28,y,9,mut);text(a,28,y+q.length*4.5,10,ink,true);if(k.length)text(k,28,y+(q.length+a.length)*4.5,9,teal);y+=hh});y+=5});
+  const wr=Object.entries((S[rPick]&&isT?G[rPick]:allG)||{}).filter(([id])=>TASKS[id]);
+  if(wr.length){need(20);text("Writing marks",14,y,12,ink,true);y+=7;wr.forEach(([id,g])=>{need(8);text(TASKS[id].name,14,y,10,ink);text("Content "+g.content+"  Language "+g.language+"  Total "+g.total,196,y,10,teal,true,{align:"right"});y+=6})}
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);text("amankhan@smartstudygrid.com",14,290,8,mut);text("Page "+i+" of "+n,196,290,8,mut,false,{align:"right"})}
+  doc.save(name.replace(/\s+/g,"_")+"_reading_result.pdf");
+};
 </script>
 </body>
 </html>
