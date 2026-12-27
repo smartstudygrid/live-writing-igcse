@@ -262,6 +262,7 @@ button.rchip{background:#fff;color:var(--ink);border:1px solid var(--line);borde
 .rkeybox{margin:10px 18px;background:var(--warnbg);border-left:5px solid var(--warn);border-radius:8px;padding:10px 14px}.rkeybox ul{margin:6px 0 0;padding-left:18px}
 button.rsubmit{width:100%;padding:13px;font-size:16px;margin:8px 0}.rsent{background:var(--acc2);border-radius:8px;padding:10px 12px;font-weight:600}
 .rwait{background:var(--warnbg);border-radius:8px;padding:8px 12px}.rsentbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 18px;background:var(--acc2)}
+.rfb{display:block;margin-top:4px;font-weight:700;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -2369,7 +2370,7 @@ function rStudent(){
     const l=h("label",rEx==="ex3"?"rq rnote":"rq",rEx==="ex3"?"":r.label);let i;
     if(r.opts){i=h("select");[["","Choose…"],...r.opts].forEach(([v,t])=>{const o=h("option",0,t);o.value=v;i.append(o)})}else i=h("input");
     i.value=r.given;i.disabled=!!(done||sent);if(rEx==="ex3"){i.setAttribute("aria-label",r.label);i.placeholder="Write your note"}i.oninput=()=>rSave(r.key,i.value);l.append(i);
-    if(done)l.append(h("small",0,(res.marks[r.key]?"✓ 1 mark":"✗ 0 marks")+". Answer: "+r.model));qs.append(l)});
+    if(done)l.append(h("small",0,(res.marks[r.key]?"✓ 1 mark":"✗ 0 marks")+". Answer: "+r.model));if(done&&res.notes?.[r.key])l.append(h("small","rfb","Teacher’s feedback: "+res.notes[r.key]));qs.append(l)});
   const st=h("small",0,PV?"Student view: nothing is saved.":"Your answers save automatically.");st.id="rstate";qs.append(st);
   if(sent&&!done)qs.append(h("p","rsent","✓ Submitted on "+new Date(sent).toLocaleString("en-GB")+". Waiting for marks."));
   else if(!done&&!PV)qs.append(btn("Submit this task",()=>rSubmit(it.id,rows),"rsubmit"));
@@ -2420,7 +2421,7 @@ TABS.tRead="tread";$("#tRead").onclick=()=>{tab("tRead");rTeacherListen();rTeach
 const baseGuide=renderGuide;
 renderGuide=function(){baseGuide();const k={email:"ex5",report:"ex6"}[sgType];if(k)$("#sstudy").append(rDeck(k))};
 /* marking desk */
-let rOpen=new Set();
+let rOpen=new Set(); /* cards the teacher has closed */
 rTeacher=function(){
   const box=$("#tread"),y=scrollY;box.innerHTML="";const ids=Object.keys(S);if(!S[rPick])rPick=ids[0]||"";
   const btn=(t,c,fn)=>{const e=h("button",c,t);e.onclick=fn;return e};
@@ -2437,21 +2438,25 @@ rTeacher=function(){
   const got=list.reduce((n,c)=>n+rScore(c.ex,c.rows,m),0),max=list.reduce((n,c)=>n+RMAX[c.ex],0),pct=Math.round(got/max*100);
   const hero=h("div","rhero");hero.innerHTML=`<div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><h2></h2><p>${got} of ${max} reading marks</p><small>${g.time?"Released "+new Date(g.time).toLocaleDateString("en-GB"):"Not released yet"}</small></div>`;
   hero.querySelector("h2").textContent=S[rPick].name;box.append(hero);
-  list.forEach(c=>{const sc=rScore(c.ex,c.rows,m),card=h("details","card rcard"),sum=h("summary");card.open=rOpen.has(c.it.id);
-    card.ontoggle=()=>card.open?rOpen.add(c.it.id):rOpen.delete(c.it.id);
+  list.forEach(c=>{const sc=rScore(c.ex,c.rows,m),card=h("details","card rcard"),sum=h("summary");card.open=!rOpen.has(c.it.id);
+    card.ontoggle=()=>card.open?rOpen.delete(c.it.id):rOpen.add(c.it.id);
     const bar=h("i","rmeter");bar.style.setProperty("--p",sc/RMAX[c.ex]*100+"%");
     sum.append(h("span",0,"Exercise "+c.ex[2]+" · "+c.name),bar,h("b",0,sc+" / "+RMAX[c.ex]));card.append(sum);
     if(f["sub_"+c.it.id]){const bar2=h("div","rsentbar",("Submitted "+new Date(f["sub_"+c.it.id]).toLocaleString("en-GB")));bar2.append(btn("Reopen for student","ghost",async()=>{if(!await askConfirm("Let the student edit "+c.name+" again? Release the result again afterwards.","Reopen"))return;
-      try{await remove(ref(db,"reading/"+rPick+"/sub_"+c.it.id));const gm={...(g.marks||{})};c.rows.forEach(r=>delete gm[r.key]);c.rows.forEach(r=>delete d.m[r.key]);if(g.marks)await set(ref(db,"readingGrades/"+rPick),{...g,marks:gm})}catch(e){notify("Could not reopen. Check the database rules.")}}));card.append(bar2)}
+      try{await remove(ref(db,"reading/"+rPick+"/sub_"+c.it.id));const gm={...(g.marks||{})},gn={...(g.notes||{})};c.rows.forEach(r=>{delete gm[r.key];delete gn[r.key];delete d.m[r.key];delete d.n?.[r.key]});if(g.marks)await set(ref(db,"readingGrades/"+rPick),{...g,marks:gm,notes:gn})}catch(e){notify("Could not reopen. Check the database rules.")}}));card.append(bar2)}
     c.rows.forEach((r,n)=>{if(c.ex==="ex3"&&(n===0||n===4)){card.append(h("h3","rmhead",rHeading(c.it,n?"q9":"q8")));card.append(rKeyBox(c.it[n?"q9":"q8"].accepted,n?3:4));}const v=m[r.key]??r.auto,row=h("div","rmark "+(v?"good":"bad")),info=h("div"),t=h("div","rtick");
       if(c.ex==="ex1"&&r.key===c.it.id+"_6_0")card.append(rKeyBox(c.it.q6.options,3));
       info.append(h("div",0,r.label),h("b",0,r.given||"No answer"));if(c.ex!=="ex3"&&!r.key.includes("_6_"))info.append(h("span","rkey","Answer key: "+r.model));
       [["✓",1],["✗",0]].forEach(([x,n])=>{const b=btn(x,v===n?(n?"ry":"rn"):"ghost",()=>{d.m[r.key]=n;rTeacher()});b.setAttribute("aria-label",n?"Award 1 mark":"No mark");b.setAttribute("aria-pressed",v===n);t.append(b)});
-      row.append(info,t);card.append(row)});box.append(card)});
+      row.append(info,t);card.append(row);
+      const fb=h("textarea");fb.rows=2;fb.placeholder="Feedback on this answer (optional)";fb.setAttribute("aria-label","Feedback on: "+r.label);
+      fb.style.cssText="width:100%;box-sizing:border-box;margin:4px 0 14px";fb.value=d.n?.[r.key]??g.notes?.[r.key]??"";
+      fb.oninput=()=>(d.n||(d.n={}))[r.key]=fb.value;card.append(fb)});box.append(card)});
   const foot=h("div","card rpad"),ta=h("textarea");ta.rows=3;ta.value=d.note??g.comment??"";ta.oninput=()=>d.note=ta.value;
   const quick=h("div","rbar");["Good scanning.","Check the exact detail asked.","Keep notes short.","Don’t repeat a point."].forEach(q=>quick.append(btn("+ "+q,"ghost",()=>{ta.value=(ta.value+" "+q).trim();d.note=ta.value})));
   foot.append(h("h3",0,"Feedback"),quick,ta,btn("Release result","",async()=>{const marks={...m};list.forEach(c=>c.rows.forEach(r=>marks[r.key]=m[r.key]??r.auto));
-      try{await set(ref(db,"readingGrades/"+rPick),{marks,comment:ta.value.trim(),time:Date.now()});notify("Result released.")}catch(e){notify("Not saved. Publish the new Firebase rules (Tasks tab).")}}),
+      const notes=Object.fromEntries(Object.entries({...g.notes,...d.n}).map(([k,v])=>[k,v.trim()]).filter(([,v])=>v));
+      try{await set(ref(db,"readingGrades/"+rPick),{marks,notes,comment:ta.value.trim(),time:Date.now()});notify("Result released.")}catch(e){notify("Not saved. Publish the new Firebase rules (Tasks tab).")}}),
     btn("Download result PDF","ghost",()=>g.marks?rPrint(S[rPick].name,f,g):notify("Release the result first.")));
   box.append(foot);scrollTo(0,y);
 };
@@ -2472,7 +2477,8 @@ rPrint=function(name,f,res){
     doc.setFillColor(217,224,230);doc.rect(14,y+2,182,2,"F");doc.setFillColor(...teal);if(sc)doc.rect(14,y+2,182*sc/RMAX[c.ex],2,"F");y+=10;
     c.rows.forEach(r=>{const v=m[r.key]??r.auto,q=doc.splitTextToSize(r.label,160),a=doc.splitTextToSize("Answer: "+(r.given||"No answer"),160),k=v?[]:doc.splitTextToSize("Key: "+r.model,160),hh=(q.length+a.length+k.length)*4.5+3;need(hh);
       doc.setFillColor(...(v?[20,128,74]:[180,35,24]));doc.roundedRect(14,y-3.5,10,6,1.5,1.5,"F");text(String(v),19,y+.8,9,white,true,{align:"center"});
-      text(q,28,y,9,mut);text(a,28,y+q.length*4.5,10,ink,true);if(k.length)text(k,28,y+(q.length+a.length)*4.5,9,teal);y+=hh});y+=5});
+      text(q,28,y,9,mut);text(a,28,y+q.length*4.5,10,ink,true);if(k.length)text(k,28,y+(q.length+a.length)*4.5,9,teal);y+=hh;
+      if(res.notes?.[r.key]){const t=doc.splitTextToSize("Feedback: "+res.notes[r.key],160);need(t.length*4.5+3);text(t,28,y,9,ink);y+=t.length*4.5+3}});y+=5});
   const wr=Object.entries((S[rPick]&&isT?G[rPick]:allG)||{}).filter(([id])=>TASKS[id]);
   if(wr.length){need(20);text("Writing marks",14,y,12,ink,true);y+=7;wr.forEach(([id,g])=>{need(8);text(TASKS[id].name,14,y,10,ink);text("Content "+g.content+"  Language "+g.language+"  Total "+g.total,196,y,10,teal,true,{align:"right"});y+=6})}
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);text("amankhan@smartstudygrid.com",14,290,8,mut);text("Page "+i+" of "+n,196,290,8,mut,false,{align:"right"})}
