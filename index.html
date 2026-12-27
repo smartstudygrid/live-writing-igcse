@@ -258,6 +258,8 @@ button.rchip{background:#fff;color:var(--ink);border:1px solid var(--line);borde
 .rhead{margin:18px 0 8px;border-top:2px solid var(--line);padding-top:12px}.rhead h3{margin:2px 0;font-size:17px}.rhead small{color:var(--mut)}
 .rq.rnote{position:relative;padding-left:20px;margin-bottom:10px}.rnote::before{content:"•";position:absolute;left:2px;top:8px;font-size:20px}
 .rmhead{margin:0;padding:12px 18px;font-size:15px;background:var(--acc2)}
+.rkey{display:block;margin-top:4px;background:var(--warnbg);border-radius:6px;padding:4px 8px;font-size:13px}
+.rkeybox{margin:10px 18px;background:var(--warnbg);border-left:5px solid var(--warn);border-radius:8px;padding:10px 14px}.rkeybox ul{margin:6px 0 0;padding-left:18px}
 </style>
 </head>
 <body>
@@ -2307,6 +2309,7 @@ function rDeck(key){const d=DECKS[key],box=h("section","dk"),body=h("div","dk-bo
   box.append(top,body,nav);draw();return box;}
 
 const rHeading=(it,q)=>(q==="q8"?"Rules":"Highlights")+" of the "+(it.title.startsWith("Bridgeton")?"":"Bridgeton ")+it.title+":";
+function rKeyBox(list,max){const d=h("div","rkeybox"),u=h("ul");list.forEach(o=>u.append(h("li",0,o.label)));d.append(h("b",0,"Answer key: 1 mark each for any "+max),u);return d}
 function rListen(){if(rBound===unsubs||PV||!me)return;rBound=unsubs;rAns={};rRes=null;rEx=rId=null;rUid=me;
   unsubs.push(onValue(ref(db,"reading/"+me),s=>{const first=!Object.keys(rAns).length;rAns={...(s.val()||{}),...(first?{}:rAns)};if(!$("#sread").contains(document.activeElement))rStudent()},()=>notify("Reading answers cannot load. Publish the new Firebase rules.")));
   unsubs.push(onValue(ref(db,"readingGrades/"+me),s=>{rRes=s.val();rStudent()},()=>{}));}
@@ -2352,7 +2355,8 @@ function rTeacher(){
   if(!list.length){box.append(h("p",0,"This student has not answered any reading questions yet."));return;}
   box.append(h("h3","rtotal","Reading total: "+rSum(list,m)));
   list.forEach(c=>{const card=h("div","card rpad");card.append(h("h3",0,"Exercise "+c.ex[2]+", "+c.name+": "+rScore(c.ex,c.rows,m)+" / "+RMAX[c.ex]));
-    c.rows.forEach(r=>{const row=h("div","rmark"),info=h("div"),v=m[r.key]??r.auto;info.append(h("div",0,r.label),h("b",0,r.given||"No answer"),h("small",0,"Answer key: "+r.model));
+    c.rows.forEach(r=>{const row=h("div","rmark"),info=h("div"),v=m[r.key]??r.auto;if(c.ex==="ex1"&&r.key===c.it.id+"_6_0")card.append(rKeyBox(c.it.q6.options,3));
+      info.append(h("div",0,r.label),h("b",0,r.given||"No answer"));if(c.ex!=="ex3"&&!r.key.includes("_6_"))info.append(h("span","rkey","Answer key: "+r.model));
       const t=h("div","rtick");[["✓",1],["✗",0]].forEach(([x,n])=>{const b=h("button",v===n?(n?"ry":"rn"):"ghost",x);b.setAttribute("aria-pressed",v===n);b.onclick=()=>{d.m[r.key]=n;rTeacher()};t.append(b)});
       row.append(info,t);card.append(row)});box.append(card)});
   const ta=h("textarea");ta.rows=3;ta.placeholder="Feedback for the student";ta.value=d.note??g.comment??"";ta.oninput=()=>d.note=ta.value;
@@ -2400,8 +2404,9 @@ rTeacher=function(){
     card.ontoggle=()=>card.open?rOpen.add(c.it.id):rOpen.delete(c.it.id);
     const bar=h("i","rmeter");bar.style.setProperty("--p",sc/RMAX[c.ex]*100+"%");
     sum.append(h("span",0,"Exercise "+c.ex[2]+" · "+c.name),bar,h("b",0,sc+" / "+RMAX[c.ex]));card.append(sum);
-    c.rows.forEach((r,n)=>{if(c.ex==="ex3"&&(n===0||n===4))card.append(h("h3","rmhead",rHeading(c.it,n?"q9":"q8")));const v=m[r.key]??r.auto,row=h("div","rmark "+(v?"good":"bad")),info=h("div"),t=h("div","rtick");
-      info.append(h("div",0,r.label),h("b",0,r.given||"No answer"),h("small",0,"Answer key: "+r.model));
+    c.rows.forEach((r,n)=>{if(c.ex==="ex3"&&(n===0||n===4)){card.append(h("h3","rmhead",rHeading(c.it,n?"q9":"q8")));card.append(rKeyBox(c.it[n?"q9":"q8"].accepted,n?3:4));}const v=m[r.key]??r.auto,row=h("div","rmark "+(v?"good":"bad")),info=h("div"),t=h("div","rtick");
+      if(c.ex==="ex1"&&r.key===c.it.id+"_6_0")card.append(rKeyBox(c.it.q6.options,3));
+      info.append(h("div",0,r.label),h("b",0,r.given||"No answer"));if(c.ex!=="ex3"&&!r.key.includes("_6_"))info.append(h("span","rkey","Answer key: "+r.model));
       [["✓",1],["✗",0]].forEach(([x,n])=>{const b=btn(x,v===n?(n?"ry":"rn"):"ghost",()=>{d.m[r.key]=n;rTeacher()});b.setAttribute("aria-label",n?"Award 1 mark":"No mark");b.setAttribute("aria-pressed",v===n);t.append(b)});
       row.append(info,t);card.append(row)});box.append(card)});
   const foot=h("div","card rpad"),ta=h("textarea");ta.rows=3;ta.value=d.note??g.comment??"";ta.oninput=()=>d.note=ta.value;
