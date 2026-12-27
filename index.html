@@ -227,6 +227,27 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 .sge-lbl:first-child{margin-top:0}
 .sge-hint{font-size:12.5px;color:var(--mut);margin:4px 0 0}
 .sge-serif{font:15.5px/1.6 Georgia,serif}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+button.rtile{min-height:110px;font-size:18px;text-align:left;padding:18px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.rtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+.rpad{padding:18px;margin:10px 0}.rtext p{font-size:16px;line-height:1.7}
+.rq{display:block;font-weight:600;margin-bottom:14px}.rq small,.rmark small{display:block;color:var(--mut);font-weight:400}
+.rmark{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+.rtick{display:flex;gap:6px;align-items:center}button.ry{background:#14804a}button.rn{background:var(--bad)}
+#tread>select,#tread>textarea{margin-bottom:10px}#tread>button{margin-right:8px}
+.dk{display:flex;flex-direction:column;min-height:480px;background:#0b4a45;color:#fff;border-radius:14px;padding:20px clamp(16px,4vw,48px);margin:12px 0}
+.dk-max{position:fixed;inset:0;z-index:60;border-radius:0;overflow:auto}.dk:fullscreen{border-radius:0;overflow:auto;font-size:1.25em}
+.dk-top,.dk-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dk button{background:transparent;border:2px solid #7fd0c4;border-radius:999px}
+.dk-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;font-size:1.15em;width:100%;max-width:900px;margin:0 auto;padding:16px 0}
+.dk h2{font-size:2em;margin:0}.dk-big{font-size:3.4em;font-weight:800;color:#ffd24a}
+.dk blockquote{background:#fff;color:var(--ink);border-left:8px solid #ffd24a;padding:14px 18px;margin:0;width:100%;white-space:pre-line}
+.dk-q{white-space:pre-line;font-weight:700}.dk button.dk-reveal{background:#ffd24a;border-color:#ffd24a;color:var(--ink)}
+.dk-a{background:#14804a;border-radius:10px;padding:12px 16px;width:100%}
+.dk-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%;padding:0;list-style:none}
+.dk-steps li{background:#0f766e;border-radius:12px;padding:14px}.dk-steps b{display:block;font-size:1.8em;color:#ffd24a}
+.dk-order{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}.dk-order span{background:#fff;color:#0b4a45;border-radius:8px;padding:8px 12px}.dk-order .q6{background:#ffd24a}
 </style>
 </head>
 <body>
@@ -243,7 +264,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
 <!-- TEACHER -->
 <div id="teacher" class="hide">
   <header class="top"><h1>IGCSE English · Live Writing Room</h1>
-    <button id="tLive" class="on">Live writing</button><button id="tAdmin">Students</button><button id="tTasks">Tasks</button><button id="tGuides">Study Guides</button><button id="tPV">Student view</button><button id="out1">Log out</button></header>
+    <button id="tRead">Reading</button><button id="tLive" class="on">Live writing</button><button id="tAdmin">Students</button><button id="tTasks">Tasks</button><button id="tGuides">Study Guides</button><button id="tPV">Student view</button><button id="out1">Log out</button></header>
   <main>
     <div id="live"><div style="text-align:right;margin-bottom:10px"><button id="pdfAll" class="ghost">Download all as PDF</button></div><p id="liveEmpty" style="color:var(--mut)">No students yet. Open the Students tab to add some.</p><div id="grid"></div></div>
     <div id="admin" class="hide">
@@ -266,12 +287,13 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
         <p style="color:var(--mut);font-size:13px">Firebase console, Realtime Database, Rules. Replace your current rules with these, then publish.</p><textarea id="rules" readonly rows="16" style="font-family:monospace;font-size:12px"></textarea></details>
     </div>
     <div id="guides" class="hide"></div>
+    <div id="tread" class="hide"></div>
   </main>
 </div>
 
 <!-- STUDENT -->
 <div id="student" class="hide">
-  <header class="top"><h1 id="sHello">Article writing</h1><button id="sWrite" class="on">✏️ Write</button><button id="sStudy">📘 Study Guide</button><button id="out2">Log out</button></header>
+  <header class="top"><h1 id="sHello">Article writing</h1><button id="sRead">📖 Reading</button><button id="sWrite" class="on">✏️ Writing</button><button id="sStudy">📘 Study Guide</button><button id="out2">Log out</button></header>
   <div id="pvbar" class="pv hide"><b>Student view: nothing is saved.</b> View as <select id="pvsel"></select><button id="pvx" class="ghost">Back to teacher</button></div>
   <main>
     <div id="swrite">
@@ -313,6 +335,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;cursor:pointer}mark.m2{b
     </div>
     </div>
     <div id="sstudy" class="hide"></div>
+    <div id="sread" class="hide"></div>
   </main>
 </div>
 
@@ -760,6 +783,7 @@ const BASE={
  rep2:{"type": "report", "name": "Report 2: School trip to a science museum", "ex": "Exercise 6", "qn": "Question 17", "intro": "Your class recently visited a science museum. Your teacher has asked you to write a report about the visit and say whether other classes should go.", "focus": "", "cl": "Here are some comments from your classmates:", "q": ["The hands-on experiments made science easy to understand.", "The guides explained everything clearly.", "There wasn't enough time to see everything.", "The galleries were too crowded and noisy."], "ins": "Write a report for your teacher, giving your recommendation.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
  rev1:{"type": "review", "name": "Review 1: A new café near school", "ex": "Exercise 6", "qn": "Question 17", "intro": "A new café has opened near your school. You have decided to write a review of it for your school magazine.", "focus": "", "cl": "Here are some comments from your friends:", "q": ["The food is fresh and students can afford it.", "It's a friendly place to meet after school.", "We waited ages to be served.", "It's too small and noisy to relax in."], "ins": "Write a review for your school magazine, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
  rev2:{"type": "review", "name": "Review 2: An educational app", "ex": "Exercise 6", "qn": "Question 17", "intro": "You have been using an app to help you learn something new. You have decided to write a review of it for your school magazine.", "focus": "", "cl": "Here are some comments from your friends:", "q": ["The short daily activities keep you motivated.", "It's easy to use, even for complete beginners.", "You have to pay for the most useful features.", "The exercises soon become repetitive."], "ins": "Write a review for your school magazine, giving your views.", "note": "The comments above may give you some ideas, and you should also use some ideas of your own.", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
+ rep3:{"type":"report","name":"Report 3: Better break times","ex":"Exercise 6","qn":"Question 17","intro":"Your school wants to improve break times. Your headteacher has asked you to write a report.","focus":"","cl":"Here are some comments from your classmates:","q":["There is nowhere to sit.","More clubs would be great."],"ins":"Say what students do now, what the problems are and what you recommend.","note":"","wmin":120,"wmax":160,"mc":6,"ml":9},
  em1:{"type": "email", "name": "Email 1: A new hobby", "ex": "Exercise 5", "qn": "Question 16", "intro": "You have recently started a new hobby.", "focus": "Write an email to a friend about your new hobby.", "cl": "In your email you should:", "q": ["explain why you decided to try it", "describe what happened the first time you did it", "suggest how your friend could get involved"], "ins": "", "note": "", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
  em2:{"type": "email", "name": "Email 2: A family celebration", "ex": "Exercise 5", "qn": "Question 16", "intro": "Your family recently organised a celebration for one of your relatives.", "focus": "Write an email to a friend about the celebration.", "cl": "In your email you should:", "q": ["explain what the celebration was for", "describe the part you enjoyed most", "say what you would do differently next time"], "ins": "", "note": "", "wmin": 120, "wmax": 160, "mc": 6, "ml": 9},
  t1:{type:"article",name:"Article 1: Teenagers doing volunteer work",ex:"Exercise 6",qn:"",intro:"You have had a discussion in class about teenagers doing volunteer work in their free time. Your teacher has asked you to write an article for the school magazine.",cl:"Here are some comments:",q:["It feels really rewarding to help people in your local community.","You can develop useful skills like teamwork and communication.","I already have too much schoolwork to find the spare time.","It's unfair to work hard and not get paid for it."],ins:"Now write an article for the school magazine, giving your views.",note:"Use some ideas above, and include some ideas of your own.",wmin:120,wmax:160,mc:6,ml:9},
@@ -929,7 +953,7 @@ function renderAll(){
   const tb=$("#slist");tb.innerHTML="";
   ids.forEach(id=>{const tr=h("tr");tr.append(h("td",0,S[id].name),h("td",0,S[id].username));
     const td=h("td"),b=h("button","danger","Remove");
-    b.onclick=async()=>{if(await askConfirm("Remove "+S[id].name+" and their writing?","Remove")){await remove(ref(db,"students/"+id));await remove(ref(db,"writings/"+id));await remove(ref(db,"comments/"+id));await remove(ref(db,"grades/"+id))}};
+    b.onclick=async()=>{if(await askConfirm("Remove "+S[id].name+" and their writing?","Remove")){await remove(ref(db,"students/"+id));await remove(ref(db,"writings/"+id));await remove(ref(db,"comments/"+id));await remove(ref(db,"grades/"+id));await remove(ref(db,"reading/"+id));await remove(ref(db,"readingGrades/"+id))}};
     td.append(b);tr.append(td);tb.append(tr)});
 }
 function makeCard(id){
@@ -1000,6 +1024,7 @@ $("#hlok").onclick=hlSave;$("#hlt").onkeydown=e=>{if(e.key==="Enter")hlSave()};
 const T_ONLY=`auth != null && auth.token.email === '${TEACHER_EMAIL}'`,OWN="auth != null && auth.uid === $uid";
 const node=x=>({".read":T_ONLY,".write":T_ONLY,"$uid":{".read":OWN,...x}});
 const RULES=JSON.stringify({rules:{".read":false,".write":false,students:node(),
+  reading:node({".write":OWN+" && root.child('students').child($uid).exists()"}),readingGrades:node(),
   writings:node({".write":OWN+" && root.child('students').child($uid).exists() && newData.exists()"}),
   comments:node(),grades:node(),
   tasks:{".read":`auth != null && (auth.token.email === '${TEACHER_EMAIL}' || root.child('students').child(auth.uid).exists())`,".write":T_ONLY},
@@ -1722,6 +1747,626 @@ function drawArticle(doc,e,k){
   doc.setDrawColor(...LN);doc.setLineWidth(0.2);font("helvetica","italic",10*k,INK);
   for(let i=0;i<rows;i++){need(lh);y+=lh;doc.line(L,y,L+W,y);if(fl[i])doc.text(fl[i],L+1,y-1.6)}
 }
+const EX1_ASSIGNMENTS = [
+      {
+        id: 'a1',
+        tabLabel: 'Assignment 1: Recycling Challenge',
+        title: "Bridgeton's Recycling Challenge returns",
+        sourceLabel: 'Assignment 1 — Exercise 1 (8 marks)',
+        passage: [
+          "Bridgeton's annual Recycling Challenge will run again this spring, eight years after the scheme first began in a single street on the edge of town. This year, the collection point moves to the community centre car park, which residents can reach on foot via the new footpath along the canal, or by parking for free at the adjoining supermarket.",
+          "Taking part costs nothing, but anyone who wants a Recycling Challenge tote bag to keep must order one online before the closing date. Residents of Bridgeton itself can collect a free seed packet on the day, as long as they bring a recent piece of post showing their address to the registration desk.",
+          "Younger visitors have always enjoyed the story time session that ran in previous years, and this year a local artist will instead run a workshop making sculptures from clean plastic bottles, while teenagers can join a talk on how recycled materials are turned into new products.",
+          "The closing ceremony will take place at 4pm, and rather than releasing balloons as in the past, organisers have arranged for a choir to perform, since balloons were found to cause litter once they came back down to earth.",
+          "A nearby bakery is providing free bread for anyone who brings in ten clean cans, and one of the long-serving volunteers has written a short guide to recycling at home, which will be handed out at the registration desk. Organisers say they still urgently need people to help weigh the collected recycling, sort glass into separate colours, direct traffic in the car park, and run the sculpture-making workshop for younger children."
+        ],
+        questions: [
+          {
+            qNum: 1,
+            prompt: 'How long ago did the Recycling Challenge scheme first begin?',
+            marks: 1,
+            keywords: [['eight', '8']],
+            model: 'Eight years ago (8 years ago).',
+            explanation: 'Found in paragraph 1: "...eight years after the scheme first began..."'
+          },
+          {
+            qNum: 2,
+            prompt: 'What must residents show to get a free seed packet?',
+            marks: 1,
+            keywords: [['post', 'mail', 'letter'], ['address']],
+            model: 'A recent piece of post showing their address.',
+            explanation: 'Found in paragraph 2: "...as long as they bring a recent piece of post showing their address to the registration desk."'
+          },
+          {
+            qNum: 3,
+            prompt: 'What activity has been organised specifically for teenagers this year?',
+            marks: 1,
+            keywords: [['talk'], ['recycled', 'materials', 'new products']],
+            model: 'A talk on how recycled materials are turned into new products.',
+            explanation: 'Found in paragraph 3: "...while teenagers can join a talk on how recycled materials are turned into new products."'
+          },
+          {
+            qNum: 4,
+            prompt: 'Why did organisers decide not to release balloons this year?',
+            marks: 1,
+            keywords: [['litter', 'rubbish', 'trash']],
+            model: 'Balloons were found to cause litter once they came back down to earth.',
+            explanation: 'Found in paragraph 4: "...since balloons were found to cause litter once they came back down to earth."'
+          },
+          {
+            qNum: 5,
+            prompt: 'What can visitors get for free if they bring in ten clean cans?',
+            marks: 1,
+            keywords: [['bread']],
+            model: 'Free bread (from a nearby bakery).',
+            explanation: 'Found in paragraph 5: "A nearby bakery is providing free bread for anyone who brings in ten clean cans..."'
+          }
+        ],
+        q6: {
+          qNum: 6,
+          prompt: 'What do organisers still urgently need volunteers to do? Give three details.',
+          marks: 3,
+          options: [
+            { label: 'weigh the collected recycling', keys: [['weigh']] },
+            { label: 'sort glass into separate colours', keys: [['sort', 'glass', 'colour', 'color']] },
+            { label: 'direct traffic in the car park', keys: [['direct', 'traffic', 'car park']] },
+            { label: 'run the sculpture-making workshop for younger children', keys: [['sculpture', 'workshop', 'children']] }
+          ],
+          model: 'Any three of:\n• Weigh the collected recycling\n• Sort glass into separate colours\n• Direct traffic in the car park\n• Run the sculpture-making workshop for younger children',
+          explanation: 'Found at the end of paragraph 5. List one distinct duty per line.'
+        }
+      },
+      {
+        id: 'a2',
+        tabLabel: 'Assignment 2: Youth Sports Tournament',
+        title: 'Riverside Youth Football Tournament announced',
+        sourceLabel: 'Assignment 2 — Exercise 1 (8 marks)',
+        passage: [
+          "The Riverside Youth Football Tournament will take place again this summer, six years after a group of local coaches first organised a single afternoon of matches on the school playing fields. This year's tournament moves to the new all-weather pitches at Riverside Sports Park, which teams can reach by the footbridge from the train station, or by parking at the leisure centre next door.",
+          "Entry for each team costs a small fee, although any team that registers before the early deadline can claim a discount. Local schools that took part last year will also receive a set of free match balls if they bring their certificate of participation from last year's tournament to the registration table.",
+          "Younger age groups have always enjoyed the penalty shoot-out competition held between matches, and this year there will also be a skills challenge for the under-10s, while older players can take part in a coaching session run by a former professional player.",
+          "Matches will run until 6pm, later than in previous years, so that working parents can arrive in time to watch the final games. To reduce noise for nearby residents, the usual loudspeaker announcements have been replaced with a large screen showing scores and updates instead.",
+          "A local sports shop is providing free water bottles for every player, and one of the tournament's founders has written a short history of the event, which will be sold to raise money for new equipment. Organisers say they still need people to help set out the goals and nets before matches begin, referee the younger age-group matches, run the drinks station throughout the day, and collect litter from the stands after the final whistle."
+        ],
+        questions: [
+          {
+            qNum: 1,
+            prompt: 'How long ago did a group of coaches first organise a single afternoon of matches?',
+            marks: 1,
+            keywords: [['six', '6']],
+            model: 'Six years ago (6 years ago).',
+            explanation: 'Found in paragraph 1: "...six years after a group of local coaches first organised a single afternoon of matches..."'
+          },
+          {
+            qNum: 2,
+            prompt: 'What can schools that took part last year receive for free?',
+            marks: 1,
+            keywords: [['match', 'ball', 'balls']],
+            model: 'A set of free match balls.',
+            explanation: 'Found in paragraph 2: "...will also receive a set of free match balls..."'
+          },
+          {
+            qNum: 3,
+            prompt: 'What new activity has been organised for the under-10s this year?',
+            marks: 1,
+            keywords: [['skills', 'challenge']],
+            model: 'A skills challenge.',
+            explanation: 'Found in paragraph 3: "...this year there will also be a skills challenge for the under-10s..."'
+          },
+          {
+            qNum: 4,
+            prompt: 'Why have the loudspeaker announcements been replaced with a screen?',
+            marks: 1,
+            keywords: [['noise', 'residents', 'quiet']],
+            model: 'To reduce noise for nearby residents.',
+            explanation: 'Found in paragraph 4: "To reduce noise for nearby residents, the usual loudspeaker announcements have been replaced..."'
+          },
+          {
+            qNum: 5,
+            prompt: 'What is a local sports shop providing for free?',
+            marks: 1,
+            keywords: [['water', 'bottle', 'bottles']],
+            model: 'Free water bottles (for every player).',
+            explanation: 'Found in paragraph 5: "A local sports shop is providing free water bottles for every player..."'
+          }
+        ],
+        q6: {
+          qNum: 6,
+          prompt: 'What do organisers still need volunteers to do? Give three details.',
+          marks: 3,
+          options: [
+            { label: 'set out the goals and nets before matches begin', keys: [['goal', 'goals', 'net', 'nets']] },
+            { label: 'referee the younger age-group matches', keys: [['referee']] },
+            { label: 'run the drinks station throughout the day', keys: [['drinks', 'station']] },
+            { label: 'collect litter from the stands after the final whistle', keys: [['litter', 'stands']] }
+          ],
+          model: 'Any three of:\n• Set out the goals and nets before matches begin\n• Referee the younger age-group matches\n• Run the drinks station throughout the day\n• Collect litter from the stands after the final whistle',
+          explanation: 'Found at the end of paragraph 5.'
+        }
+      },
+      {
+        id: 'a3',
+        tabLabel: 'Assignment 3: Local History Walking Tour',
+        title: "Oakford's Hidden History walking tour",
+        sourceLabel: 'Assignment 3 — Exercise 1 (8 marks)',
+        passage: [
+          "Oakford's Hidden History walking tour will run again this autumn, twelve years after a retired teacher first started leading small groups around the town's oldest streets. This year's tour begins at the old market cross, which visitors can reach by following the signposted lane from the bus station, or by using the accessible ramp at the rear of the town hall.",
+          "The tour is free, but anyone who wants a printed map to keep afterwards must reserve one in advance through the tourist office. Residents of Oakford can join a shorter, evening version of the tour for free, as long as they show a library card at the meeting point.",
+          "Visitors have always enjoyed hearing about the old bakery ghost story that features on every tour, and this year a costumed guide will also act out scenes from the town's Victorian past, while children can follow a special trail collecting rubber-stamp pictures at each stop.",
+          "The tour usually finishes at the church, but this year it will end instead at the newly restored windmill, since repair work meant the church tower was unsafe for visitors to approach.",
+          "A café near the finishing point is offering a free hot drink to anyone who completes the whole trail, and one of the long-serving guides has written a short booklet about the town's history, which will be given to every visitor at the start. Organisers say they still need volunteers to help hand out maps at the starting point, guide the children's stamp trail, walk at the back of the group to help slower visitors, and collect feedback forms at the end of the tour."
+        ],
+        questions: [
+          {
+            qNum: 1,
+            prompt: 'How long ago did a retired teacher first start leading walking tours?',
+            marks: 1,
+            keywords: [['twelve', '12']],
+            model: 'Twelve years ago (12 years ago).',
+            explanation: 'Found in paragraph 1: "...twelve years after a retired teacher first started leading small groups..."'
+          },
+          {
+            qNum: 2,
+            prompt: 'What must residents show to join the free evening tour?',
+            marks: 1,
+            keywords: [['library', 'card']],
+            model: 'A library card.',
+            explanation: 'Found in paragraph 2: "...as long as they show a library card at the meeting point."'
+          },
+          {
+            qNum: 3,
+            prompt: 'What special activity has been arranged for children this year?',
+            marks: 1,
+            keywords: [['trail', 'stamp', 'rubber']],
+            model: 'A special trail collecting rubber-stamp pictures at each stop.',
+            explanation: 'Found in paragraph 3: "...while children can follow a special trail collecting rubber-stamp pictures at each stop."'
+          },
+          {
+            qNum: 4,
+            prompt: "Why has the tour's finishing point been changed this year?",
+            marks: 1,
+            keywords: [['repair', 'unsafe', 'church', 'tower']],
+            model: 'Repair work meant the church tower was unsafe for visitors to approach.',
+            explanation: 'Found in paragraph 4: "...since repair work meant the church tower was unsafe for visitors to approach."'
+          },
+          {
+            qNum: 5,
+            prompt: 'What can visitors get for free at the café if they complete the whole trail?',
+            marks: 1,
+            keywords: [['hot', 'drink']],
+            model: 'A free hot drink.',
+            explanation: 'Found in paragraph 5: "A café near the finishing point is offering a free hot drink..."'
+          }
+        ],
+        q6: {
+          qNum: 6,
+          prompt: 'What do organisers still need volunteers to do? Give three details.',
+          marks: 3,
+          options: [
+            { label: 'hand out maps at the starting point', keys: [['map', 'maps', 'hand out']] },
+            { label: "guide the children's stamp trail", keys: [['guide', 'stamp', 'trail']] },
+            { label: 'walk at the back of the group to help slower visitors', keys: [['back', 'slower', 'walk']] },
+            { label: 'collect feedback forms at the end of the tour', keys: [['feedback', 'form', 'forms']] }
+          ],
+          model: 'Any three of:\n• Hand out maps at the starting point\n• Guide the children\'s stamp trail\n• Walk at the back of the group to help slower visitors\n• Collect feedback forms at the end of the tour',
+          explanation: 'Found at the end of paragraph 5.'
+        }
+      }
+    ];
+
+    const EX2_ASSIGNMENTS = [
+      {
+        id: 'a4',
+        tabLabel: 'Assignment 4: Beekeeping in the City',
+        title: 'Beekeeping in the City',
+        sourceLabel: 'Assignment 4 — Exercise 2 (9 marks)',
+        sections: {
+          A: "Urban beekeeping has grown rapidly in popularity over the past decade, with rooftop hives now a common sight in many cities. Enthusiasts point out that cities can actually provide bees with a wider variety of flowering plants than some rural areas, where large fields of a single crop leave little else for bees to feed on for much of the year. Beekeeping associations in several cities now run introductory courses for beginners, and demand for places has grown so quickly that many courses now have long waiting lists.",
+          B: "Not everyone welcomes the rise of urban beekeeping, however. Some experts have warned that placing too many hives close together in a small area can lead to competition for the limited flowers available, potentially harming wild bee populations that already face pressure from habitat loss. These experts suggest that supporting wild bees by planting flowers is often more valuable than adding more honeybee hives, particularly in areas where hives are already common.",
+          C: "Maintaining a rooftop hive is not without its practical challenges. Beekeepers must check hives regularly for signs of disease, and accessing a rooftop safely, particularly during bad weather, requires careful planning. Several city councils now require anyone keeping bees on a shared or public building to register the hive and follow specific safety guidelines, partly to reassure other building users who may be nervous about insects nearby.",
+          D: "Despite the challenges, many urban beekeepers describe real benefits beyond the honey they produce. Several report that tending hives has improved their mental wellbeing, offering a calm, focused activity away from busy working lives. Community groups have also used beekeeping projects to bring neighbours together, running open days where local residents can observe a hive safely through a glass panel and learn about the insects without needing to keep bees themselves."
+        },
+        statements: [
+          { id: 'a', text: "an activity that has been found to support people's wellbeing", ans: 'D', evidence: 'D: "...tending hives has improved their mental wellbeing..."' },
+          { id: 'b', text: 'a warning about the effect of too many hives in one area', ans: 'B', evidence: 'B: "...placing too many hives close together in a small area can lead to competition... potentially harming wild bee populations..."' },
+          { id: 'c', text: 'a rule that has been introduced for safety reasons', ans: 'C', evidence: 'C: "...require anyone keeping bees on a shared or public building to register the hive and follow specific safety guidelines..."' },
+          { id: 'd', text: 'a way that hives have been used to bring people together', ans: 'D', evidence: 'D: "Community groups have also used beekeeping projects to bring neighbours together..."' },
+          { id: 'e', text: 'an advantage cities may have over some rural areas', ans: 'A', evidence: 'A: "...cities can actually provide bees with a wider variety of flowering plants than some rural areas..."' },
+          { id: 'f', text: 'a suggestion that a different action might help wildlife more than adding more hives', ans: 'B', evidence: 'B: "...supporting wild bees by planting flowers is often more valuable than adding more honeybee hives..."' },
+          { id: 'g', text: 'evidence that interest in beekeeping is increasing quickly', ans: 'A', evidence: 'A: "...demand for places has grown so quickly that many courses now have long waiting lists."' },
+          { id: 'h', text: "a practical difficulty related to a hive's location", ans: 'C', evidence: 'C: "...accessing a rooftop safely, particularly during bad weather, requires careful planning."' },
+          { id: 'i', text: 'a way for people to learn about bees without becoming beekeepers themselves', ans: 'D', evidence: 'D: "...observe a hive safely through a glass panel and learn about the insects without needing to keep bees themselves."' }
+        ]
+      },
+      {
+        id: 'a5',
+        tabLabel: 'Assignment 5: A New Library App',
+        title: 'A New Library App',
+        sourceLabel: 'Assignment 5 — Exercise 2 (9 marks)',
+        sections: {
+          A: "Bramford Library has launched a new app that allows members to borrow e-books and audiobooks directly to their phone or tablet, without needing to visit the library building at all. The library's head librarian explained that the app was developed after a survey showed that a significant number of members found it difficult to visit during the library's opening hours, particularly people working full-time or caring for young children.",
+          B: "Early feedback on the app has been largely positive, although some older members have reported finding the interface confusing at first. In response, the library has started running free drop-in sessions each week, where staff help members set up the app and show them how to search for titles, place holds, and adjust the text size for easier reading.",
+          C: "Unlike the library's physical collection, the number of digital copies of a popular title is often limited by licensing agreements with publishers, meaning that members may still need to join a waiting list for the most popular new releases, even though the app itself has unlimited storage space. The library is currently negotiating with several publishers to increase the number of licensed copies available for its most requested titles.",
+          D: "The library plans to expand the app further next year, adding a feature that will recommend titles based on what a member has previously borrowed, similar to systems already used by some online shopping websites. Staff are also exploring whether the app could eventually be used to renew items, pay any outstanding fines, and check opening hours, reducing the need for members to contact the library directly for routine tasks."
+        },
+        statements: [
+          { id: 'a', text: "a reason why some members struggle to use the library's physical building", ans: 'A', evidence: 'A: "...difficult to visit during the library\'s opening hours, particularly people working full-time or caring for young children."' },
+          { id: 'b', text: 'support offered to members who find new technology difficult', ans: 'B', evidence: 'B: "...running free drop-in sessions each week, where staff help members set up the app..."' },
+          { id: 'c', text: 'a limitation on digital books that does not apply to physical ones', ans: 'C', evidence: 'C: "Unlike the library\'s physical collection, the number of digital copies of a popular title is often limited by licensing agreements..."' },
+          { id: 'd', text: 'a comparison with technology used in a different type of service', ans: 'D', evidence: 'D: "...similar to systems already used by some online shopping websites."' },
+          { id: 'e', text: 'evidence gathered before the app was created', ans: 'A', evidence: 'A: "...developed after a survey showed that a significant number of members found it difficult..."' },
+          { id: 'f', text: 'a plan to reduce how often members need to contact the library', ans: 'D', evidence: 'D: "...reducing the need for members to contact the library directly for routine tasks."' },
+          { id: 'g', text: 'a current negotiation aimed at improving the choice of digital titles', ans: 'C', evidence: 'C: "The library is currently negotiating with several publishers to increase the number of licensed copies..."' },
+          { id: 'h', text: 'an unexpected difficulty experienced by a particular group of users', ans: 'B', evidence: 'B: "...some older members have reported finding the interface confusing at first."' },
+          { id: 'i', text: "a feature planned for the future based on members' past borrowing", ans: 'D', evidence: 'D: "...adding a feature that will recommend titles based on what a member has previously borrowed..."' }
+        ]
+      },
+      {
+        id: 'a6',
+        tabLabel: 'Assignment 6: A New Bike-Share Scheme',
+        title: 'A New Bike-Share Scheme',
+        sourceLabel: 'Assignment 6 — Exercise 2 (9 marks)',
+        sections: {
+          A: "The city's new bike-share scheme launched last month, offering residents and visitors the chance to hire a bicycle from docking stations across the city centre using a smartphone app. The scheme was introduced after a trial in a neighbouring city showed a noticeable reduction in short car journeys once a similar scheme became available, encouraging local council officials to invest in a larger version for this city.",
+          B: "Riders pay a small unlock fee, followed by a charge for each additional fifteen minutes, although anyone who becomes a monthly member pays a flat fee regardless of how often they ride. Council data suggests that most journeys made using the scheme last under twenty minutes, typically covering short trips to work, university or the train station rather than longer leisure rides.",
+          C: "Several docking stations ran out of available bikes within the first week, particularly near the train station during the morning rush hour, prompting complaints from commuters who had expected to rely on the scheme for the final part of their journey to work. The company running the scheme has since increased the number of bikes delivered to the busiest stations each morning, although some riders report that shortages still occur occasionally.",
+          D: "Cycling campaigners have broadly welcomed the scheme, arguing that any increase in cycling brings benefits for both public health and air quality, but some have also pointed out that many of the routes between docking stations lack dedicated cycle lanes, meaning that new and less confident cyclists may still feel unsafe sharing busy roads with traffic. Campaigners are now pushing the council to expand its network of cycle lanes to match the growth of the bike-share scheme."
+        },
+        statements: [
+          { id: 'a', text: 'evidence from another city that influenced the decision to introduce this scheme', ans: 'A', evidence: 'A: "...after a trial in a neighbouring city showed a noticeable reduction in short car journeys..."' },
+          { id: 'b', text: "a practical problem experienced by some users in the scheme's early days", ans: 'C', evidence: 'C: "Several docking stations ran out of available bikes within the first week..."' },
+          { id: 'c', text: 'a payment option better suited to frequent users', ans: 'B', evidence: 'B: "...anyone who becomes a monthly member pays a flat fee regardless of how often they ride."' },
+          { id: 'd', text: 'a concern about how safe some cyclists may feel', ans: 'D', evidence: 'D: "...new and less confident cyclists may still feel unsafe sharing busy roads with traffic."' },
+          { id: 'e', text: 'an action taken to address a shortage', ans: 'C', evidence: 'C: "The company running the scheme has since increased the number of bikes delivered to the busiest stations each morning..."' },
+          { id: 'f', text: 'the typical length of most journeys made using the scheme', ans: 'B', evidence: 'B: "...most journeys made using the scheme last under twenty minutes..."' },
+          { id: 'g', text: 'an overall positive view combined with a specific concern', ans: 'D', evidence: 'D: "Cycling campaigners have broadly welcomed the scheme... but some have also pointed out that many of the routes... lack dedicated cycle lanes..."' },
+          { id: 'h', text: 'a wider benefit associated with increased cycling', ans: 'D', evidence: 'D: "...brings benefits for both public health and air quality..."' },
+          { id: 'i', text: 'the type of journeys this scheme was expected to reduce', ans: 'A', evidence: 'A: "...noticeable reduction in short car journeys..."' }
+        ]
+      }
+    ];
+
+    const EX3_ASSIGNMENTS = [
+      {
+        id: 'a7',
+        tabLabel: 'Assignment 7: Community First Aid Course',
+        title: 'Community First Aid Course',
+        sourceLabel: 'Assignment 7 — Exercise 3 (7 marks)',
+        passage: [
+          "Have you ever wondered what you would do if someone collapsed in front of you? Here's an example of how you could learn - the Bridgeton Community First Aid Course. This is a free, one-day course, open to any adult resident of the town, and no previous experience or qualifications are required to take part.",
+          "I first heard about the course through a poster in the local health centre, advertising a session for people who wanted to feel more confident helping in an emergency. Places are limited to twenty per session, and you must book at least a week in advance through the community centre website. Unlike some other courses, this one does not issue an official certificate at the end, since it is designed purely to build confidence rather than to meet a formal qualification.",
+          "The course begins in La Salle Community Hall at 9am, and finishes by 4pm, with a short break for lunch, which participants must bring themselves, since no catering is provided on-site. Meeting the other participants at the start is often mentioned as one of the most valuable parts of the day everyone attending shares a similar aim, which is learning simple skills that could genuinely save someone's life. Personally, I found the idea of practising on a training dummy a little strange at first, but most participants agree that hands-on practice, rather than watching a demonstration alone, is what helps the skills stick.",
+          "Trainers explain that during the course, participants must not attempt real emergency procedures on each other, for obvious safety reasons, but many people say that watching real footage of a successful rescue partway through the day is unforgettable. Most course participants are well prepared beforehand, having read a short introductory leaflet sent by email, and by the end of the day, everyone has practised CPR, how to place someone in the recovery position, and how to deal with choking.",
+          "When I attended, the trainer mentioned that the fastest a group had ever completed the full practical assessment was just under three hours. But no matter how long it takes, seeing your own progress by the end of the day is something that gives every participant real confidence. Some might feel nervous handling the training equipment at first - there is limited space in the hall, and another requirement is that participants wear comfortable clothing for the practical sessions. There isn't much time to relax when the day's timetable includes three main activities - practising CPR, learning recovery positions, and covering choking response. Trainers tend to demonstrate for ten minutes, then let participants practise for twenty minutes, and they try to keep this pattern going throughout the day. If that doesn't sound challenging enough, then the final group scenario exercise might interest you - that's what several past participants have said was the most memorable part. I have to admit it's something I found nerve-wracking at the time. But what about you?"
+        ],
+        q8: {
+          heading: 'Question 8 — Rules of the Bridgeton Community First Aid Course:',
+          marks: 4,
+          accepted: [
+            { label: 'places limited to twenty (20) per session', keys: [['twenty', '20', 'limit', 'limited']] },
+            { label: 'book at least a week in advance', keys: [['book', 'week', 'advance']] },
+            { label: 'participants must bring their own lunch / no catering provided', keys: [['lunch', 'catering', 'food']] },
+            { label: 'must not attempt real emergency procedures on each other', keys: [['real', 'procedures', 'each other', 'not attempt']] },
+            { label: 'wear comfortable clothing', keys: [['comfortable', 'clothing', 'clothes']] }
+          ]
+        },
+        q9: {
+          heading: 'Question 9 — Highlights of the Bridgeton Community First Aid Course:',
+          marks: 3,
+          accepted: [
+            { label: 'meeting other participants at the start', keys: [['meeting', 'meet', 'participants', 'others']] },
+            { label: 'watching real footage of a successful rescue', keys: [['footage', 'rescue', 'video']] },
+            { label: 'seeing your own progress by the end of the day', keys: [['progress']] },
+            { label: 'the final group scenario exercise', keys: [['scenario', 'group exercise']] }
+          ]
+        }
+      },
+      {
+        id: 'a8',
+        tabLabel: 'Assignment 8: Youth Film Festival',
+        title: 'Bridgeton Youth Film Festival',
+        sourceLabel: 'Assignment 8 — Exercise 3 (7 marks)',
+        passage: [
+          "Are you interested in film-making? Here's an opportunity for you - the Bridgeton Youth Film Festival. This involves making a short film, on any topic, either alone or with a small group, and entries can be up to five minutes long. It has been described as the region's friendliest film competition for young people.",
+          "I first came across this event when I saw a report about a fifteen-year-old from the next town who won last year's award for a short film she'd made entirely on her phone. She spent three weekends filming, editing and adding music, beating over forty other entries from schools across the region. But then I discovered that she isn't the youngest person to have won a prize - the minimum age to enter is eleven, and I read about at least two entrants aged just twelve who had received a special mention.",
+          "The festival's opening evening takes place at the Riverside Cinema each spring. Meeting other young film-makers before the screening is reported to be one of the more enjoyable aspects of the evening everyone shares the same interest, having spent weeks working towards the same submission deadline. Personally, I can't imagine having the patience to edit a whole film myself, not only because of the technical skill required, but because of the time commitment too. Entrants admit that it is genuinely hard work, and during filming, you cannot use any copyrighted music without permission, but many have experiences that make the effort worthwhile - having your film shown on a cinema screen for the first time is one example. Most entrants are well prepared, though, having storyboarded their ideas in advance, and they use only basic filming equipment such as a phone or tablet. Even so, if something goes wrong with a recording, you are responsible for reshooting the scene yourself, and there is no support available from the organisers during filming, so backing up your footage regularly is an essential habit.",
+          "When I read about the festival, the fastest anyone had completed filming and editing a full entry was just four days. But no matter how long it takes, seeing your name appear in the closing credits list is something that gives every entrant a real thrill. By that point, some entrants might be running low on storage space on their device - there is a strict five-minute limit, and another requirement is to submit entries in a standard video format. There isn't much time to relax when the production process consists of three main tasks - filming, editing and adding sound. Entrants tend to film for a full day, then spend an evening editing, and they try to keep this up over several weekends. If that doesn't sound demanding enough, then entering the following year's live-action category might tempt you - that's what several past winners have said was their next challenge. I have to admit that it's something I'm very unlikely to attempt myself. But what about you?"
+        ],
+        q8: {
+          heading: 'Question 8 — Rules of the Bridgeton Youth Film Festival:',
+          marks: 4,
+          accepted: [
+            { label: 'entries up to five (5) minutes long', keys: [['five', '5', 'minute', 'minutes', 'limit']] },
+            { label: 'minimum age to enter is eleven (11)', keys: [['eleven', '11', 'minimum age', 'age']] },
+            { label: 'cannot use copyrighted music without permission', keys: [['copyright', 'copyrighted', 'music', 'permission']] },
+            { label: 'responsible for reshooting yourself / no organiser support during filming', keys: [['reshoot', 'reshooting', 'no support', 'responsible']] },
+            { label: 'submit entries in a standard video format', keys: [['standard', 'format', 'video format']] }
+          ]
+        },
+        q9: {
+          heading: 'Question 9 — Highlights of the Bridgeton Youth Film Festival:',
+          marks: 3,
+          accepted: [
+            { label: 'meeting other young film-makers before the screening', keys: [['meeting', 'meet', 'film-makers', 'filmmakers']] },
+            { label: 'having your film shown on a cinema screen for the first time', keys: [['cinema', 'screen', 'shown']] },
+            { label: 'seeing your name appear in the closing credits list', keys: [['credits', 'closing credits', 'name']] }
+          ]
+        }
+      }
+    ];
+
+    const EX4_ASSIGNMENTS = [
+      {
+        id: 'a9',
+        tabLabel: 'Assignment 9: The Last Blacksmith in Town',
+        title: 'The last blacksmith in town',
+        author: 'by Callum Reid',
+        sourceLabel: 'Assignment 9 — Exercise 4 (6 marks)',
+        passage: [
+          "When people think of blacksmiths, they often imagine a trade that disappeared centuries ago, so it might surprise you to learn that Thomas Bell still runs a working forge in the middle of Oakford, a small town that has changed very little in appearance over the last hundred years.",
+          "I visited Thomas's workshop after a friend mentioned that he was one of only a handful of full-time blacksmiths left in the entire region. I had assumed that blacksmiths mostly made decorative items these days, such as garden gates or ornaments, but Thomas explained that the majority of his work actually involves repairing agricultural machinery for local farms, work that requires exactly the same skills his grandfather used when he first opened the forge.",
+          "I wanted to understand why Thomas had chosen to continue a trade that many people assume has no future. He told me that demand for his particular skills has actually grown in recent years, partly because modern factories rarely produce spare parts for older machinery, meaning that farmers increasingly need custom-made replacement parts rather than mass-produced ones. Far from struggling to find work, Thomas often has a waiting list of several weeks for urgent repairs.",
+          "How did Thomas end up learning this trade in the first place? I had assumed he must have trained formally at a specialist college, perhaps encouraged by relatives already working in the industry. In fact, Thomas explained that he left school at sixteen with no particular plan, and only began working at the forge after a chance conversation with his grandfather during a difficult period when he couldn't find any other work locally. What began as a temporary arrangement gradually became a career he never expected to have.",
+          "Thomas believes that interest in traditional trades like his is quietly increasing, partly driven by people wanting items that are built to last rather than replaced every few years. He now receives regular enquiries from young people hoping to learn the trade themselves, something that was almost unheard of a decade ago. However, training a new blacksmith properly takes several years, and Thomas admits he simply does not have enough time to take on an apprentice alongside his existing workload, however much he might like to.",
+          "The forge itself has barely changed since it first opened, and Thomas has resisted several offers from developers wanting to buy the building and the land it stands on. For now, at least, the sound of hammering can still be heard echoing along Oakford's high street most weekday mornings — a small but stubborn reminder of a trade many assumed had already disappeared."
+        ],
+        questions: [
+          {
+            qNum: 10,
+            prompt: 'Thomas mostly spends his time',
+            options: { A: 'repairing agricultural machinery for local farms.', B: 'making decorative garden ornaments.', C: 'training new blacksmiths.' },
+            ans: 'A',
+            explanation: 'Paragraph 2 explicitly states that "the majority of his work actually involves repairing agricultural machinery for local farms."'
+          },
+          {
+            qNum: 11,
+            prompt: "Why has demand for Thomas's skills increased?",
+            options: { A: 'More farmers are buying older machinery than before.', B: 'Factories have stopped making machinery altogether.', C: 'Modern factories rarely produce spare parts for older machines.' },
+            ans: 'C',
+            explanation: 'Paragraph 3 states: "modern factories rarely produce spare parts for older machinery, meaning that farmers increasingly need custom-made replacement parts."'
+          },
+          {
+            qNum: 12,
+            prompt: 'How did Thomas originally begin working at the forge?',
+            options: { A: 'He trained formally at a specialist college.', B: 'He began after being unable to find other local work.', C: "He always planned to continue his grandfather's trade." },
+            ans: 'B',
+            explanation: 'Paragraph 4 explains he began "during a difficult period when he couldn\'t find any other work locally."'
+          },
+          {
+            qNum: 13,
+            prompt: "What does 'unheard of' suggest about young people's interest in blacksmithing a decade ago?",
+            options: { A: 'It was too dangerous to attempt.', B: 'It was extremely rare.', C: 'It was completely forbidden.' },
+            ans: 'B',
+            explanation: 'Vocabulary in context: "almost unheard of" means very rare or unusual.'
+          },
+          {
+            qNum: 14,
+            prompt: "What does the text suggest about Thomas's plans for the forge?",
+            options: { A: 'He intends to keep the forge running as it is for now.', B: 'He is planning to sell the building to developers soon.', C: 'He plans to expand the forge into a larger business.' },
+            ans: 'A',
+            explanation: 'Paragraph 6 notes he has "resisted several offers from developers" and "For now, at least, the sound of hammering can still be heard."'
+          },
+          {
+            qNum: 15,
+            prompt: 'What is the main purpose of this text?',
+            options: { A: 'to encourage readers to train as blacksmiths', B: 'to criticise farmers for relying on outdated machinery', C: "to describe a traditional trade and one person's experience of it" },
+            ans: 'C',
+            explanation: 'The article is an informative profile about Thomas Bell and the state of blacksmithing today.'
+          }
+        ]
+      },
+      {
+        id: 'a10',
+        tabLabel: 'Assignment 10: Solar-Powered Street Lights',
+        title: 'Solar-powered street lights arrive in Millbrook',
+        author: 'by Nadia Farooq',
+        sourceLabel: 'Assignment 10 — Exercise 4 (6 marks)',
+        passage: [
+          "Millbrook council has begun replacing the town's ageing street lights with new solar-powered versions, a move officials say will eventually pay for itself through reduced electricity costs, despite the relatively high price of installing the new lights in the first place.",
+          "Each new light uses a small solar panel fitted to the top of the pole, which charges a battery during daylight hours, storing enough energy to power the light automatically once darkness falls. Council engineers explained that, unlike the previous lights, the new versions do not need to be connected to the electricity grid at all, which has already reduced the cost and disruption involved in repairing damaged cables during storms.",
+          "Residents living near the first streets to receive the new lights have generally responded positively, although some have raised concerns about how well the lights will perform during long periods of cloudy weather, when the solar panels receive less sunlight to charge the batteries. Council engineers have responded by pointing out that each battery is designed to store several days' worth of energy, meaning that a single cloudy week should not cause any noticeable reduction in brightness.",
+          "One unexpected challenge engineers faced during testing was that birds occasionally landed on the solar panels, blocking sunlight and reducing how effectively the panels charged. Early designs were adjusted to include a small sloped cover above each panel, discouraging birds from perching there without harming them in any way.",
+          "Some residents have questioned whether the new lights are actually brighter or dimmer than the old ones, since a handful of complaints have already been received about certain streets appearing darker than before. Council officials have explained that the new lights are, in fact, designed to be at least as bright as the previous versions, but that the light they produce has a slightly different colour tone, which some residents may simply be noticing for the first time rather than experiencing an actual reduction in brightness.",
+          "The council has confirmed that all remaining streets will have their lights replaced within the next two years, and officials say lessons learned from Millbrook's project are already being shared with several neighbouring towns considering similar schemes. For a town that has changed relatively little in recent decades, the quiet arrival of solar-powered lighting marks one of its more significant modern updates."
+        ],
+        questions: [
+          {
+            qNum: 10,
+            prompt: 'The council decided to replace the street lights mainly because',
+            options: { A: 'residents complained that the old lights were too dim.', B: 'the new lights will eventually reduce electricity costs.', C: 'the old lights had stopped working completely.' },
+            ans: 'B',
+            explanation: 'Paragraph 1 states the move "will eventually pay for itself through reduced electricity costs."'
+          },
+          {
+            qNum: 11,
+            prompt: 'What is one advantage of the new lights not being connected to the electricity grid?',
+            options: { A: 'They reduced the cost and disruption of repairing damaged cables.', B: 'They no longer require regular repairs.', C: 'They can be installed without council approval.' },
+            ans: 'A',
+            explanation: 'Paragraph 2 states: "...has already reduced the cost and disruption involved in repairing damaged cables during storms."'
+          },
+          {
+            qNum: 12,
+            prompt: 'What reassurance did engineers give about cloudy weather?',
+            options: { A: 'Cloudy weather will not affect the lights at all.', B: 'The council will manually switch on lights during cloudy weeks.', C: 'Batteries store enough energy to last through several cloudy days.' },
+            ans: 'C',
+            explanation: 'Paragraph 3 states: "each battery is designed to store several days\' worth of energy."'
+          },
+          {
+            qNum: 13,
+            prompt: "What does 'perching' suggest birds were doing on the solar panels?",
+            options: { A: 'building nests', B: 'searching for food', C: 'landing and resting' },
+            ans: 'C',
+            explanation: 'Vocabulary in context: "perching" refers to birds landing and sitting/resting on a surface.'
+          },
+          {
+            qNum: 14,
+            prompt: 'What does the text suggest is the real reason some streets seem darker?',
+            options: { A: 'The new lights are genuinely dimmer than the old ones.', B: 'Residents are noticing a different colour of light, not less brightness.', C: 'Some lights have not been switched on yet.' },
+            ans: 'B',
+            explanation: 'Paragraph 5 explains: "the light they produce has a slightly different colour tone, which some residents may simply be noticing."'
+          },
+          {
+            qNum: 15,
+            prompt: 'What is the main purpose of this text?',
+            options: { A: 'to warn residents about problems with solar-powered lighting', B: 'to persuade readers to install solar panels at home', C: "to explain a new technology and residents' reactions to it" },
+            ans: 'C',
+            explanation: 'The text objectively describes how the lights work, challenges faced, and how residents responded.'
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. SLIDE METADATA & APPLICATION STATE
+     *************************************************************************/
+    const WRITE={
+ ex5:{n:5,title:'Informal email',how:['Write 120–160 words to someone you know. Aim for about 25 minutes.','Cover all three prompts and develop each one with a detail, reason or feeling.','Friendly tone: contractions, a warm greeting and a natural sign-off.','Marks: 6 for content, 9 for language (15).'],
+  model:'“Hi Sam, you’ll never guess what happened on Saturday! I finally tried climbing at the new centre, and honestly, my legs were shaking the whole way up…” Notice the hook, the feeling and the chatty tone.',
+  task:'You recently tried a new activity. Write an email to a friend. Explain what you tried, describe how you felt, and say what you plan to do next.'},
+ ex6:{n:6,title:'Formal and semi-formal writing',how:['Write 120–160 words: a report, review or article. Aim for about 30 minutes.','Plan: opening, two developed points, conclusion or recommendation.','Use the comments given as ideas, then add your own. Do not copy them.','Formal tone with linking words. Marks: 6 for content, 9 for language (15).'],
+  model:'“Although many students enjoy the current library, its opening hours limit its usefulness. I would therefore recommend keeping it open until 5 pm.” Notice the contrast linker and clear recommendation.',
+  task:'Your school wants to improve break times. Write a report for the headteacher saying what students do now, what the problems are, and what you recommend. Comments: “There is nowhere to sit.” “More clubs would be great.”'}
+};
+const X=(text,q,a,why)=>({t:'Example',text,q,a,why});
+const DECKS={
+'ex1-strategy':{n:'Exercise 1: Short answers',next:'ex1-practice',s:[
+ {t:'Find the detail',big:'8 marks',p:['Questions 1–5 are worth 1 mark each. Question 6 is worth 3.','Short answers are enough. Use words from the text.']},
+ {t:'Your method',steps:['Read the questions first','Underline the question word','Scan for that idea','Write only the detail asked']},
+ {t:'The order rule',order:1,p:['Answers to Questions 1–5 come in chronological order: the same order as the text.','Question 6 does not follow that order. Look across the whole text for its three details.']},
+ X('The pool opened five years ago. Entry used to be free, but adults now pay a small fee.','How long ago did the pool open?','five years ago','“Used to be free” is about price, not time.'),
+ X('Helpers are wanted to sell tickets on Friday. …Later in the text… We also need people to put out chairs and to take photographs.','What do helpers need to do? Give two details.','Any two: sell tickets, put out chairs, take photographs.','The details are in different places. Keep reading.')]},
+'ex2-strategy':{n:'Exercise 2: Multiple matching',next:'ex2-practice',s:[
+ {t:'Match the idea',big:'9 marks',p:['Nine statements, four sections (A–D). A letter can be used more than once.']},
+ {t:'Your method',steps:['Underline key ideas in each statement','Read one section','Match meaning, not identical words','Prove it with a phrase from the text']},
+ X('A: I cycle because the bus fare keeps rising.\nB: I cycle because my doctor told me to move more.','Who mentions saving money?','A','“Fare keeps rising” means cycling is cheaper.'),
+ X('C: I thought I would hate the choir, yet I now never miss it.\nD: I have loved singing since I was three.','Who changed their opinion?','C','“I thought… yet” signals a change.')]},
+'ex3-strategy':{n:'Exercise 3: Note-making',next:'ex3-practice',s:[
+ {t:'Collect the points',big:'7 marks',p:['Question 8 has 4 notes. Question 9 has 3 notes.']},
+ {t:'Your method',steps:['Circle the two headings','Highlight points for one heading at a time','Write short notes, one idea per line','Check you have not repeated a point']},
+ X('Members must wear boots. The highlight for many is seeing the waterfall.','Write a note under “Rules”.','must wear boots','The waterfall is a highlight, not a rule.'),
+ X('No dogs are allowed on the walk. Walkers also enjoy the free picnic at the end.','Write one rule and one highlight.','Rule: no dogs. Highlight: free picnic.','Short notes score. Full sentences are not needed.')]},
+'ex4-strategy':{n:'Exercise 4: Multiple choice',next:'ex4-practice',s:[
+ {t:'Choose carefully',big:'6 marks',p:['Each question has options A, B and C. Only one is fully correct.']},
+ {t:'Your method',steps:['Read the question, not the options yet','Find that part of the text','Cross out two wrong options','Check the whole option is true']},
+ X('I joined the club to meet people. The cheap fees were a nice surprise.','Why did the writer join?\nA cheap fees  B to make friends  C to get fit','B','A is true, but it was not the reason.'),
+ X('The museum is small, but I could happily have stayed all day.','The writer thinks the museum is\nA too small  B enjoyable  C tiring','B','Read after “but” for the real opinion.')]}
+};
+const WDECK=(k,pts,ex)=>DECKS[k]={n:'Exercise '+WRITE[k].n+': '+WRITE[k].title,s:[{t:'What the examiner wants',big:'15 marks',p:WRITE[k].how},{t:'Build your answer',steps:pts},...ex]};
+WDECK('ex5',['Warm greeting and hook','Prompt 1 with a detail','Prompt 2 with a feeling','Prompt 3 and sign-off'],[
+ X('Weak: “I went to a concert. It was good.”','Make it lively and friendly.','“You won’t believe it, but I finally saw my favourite band live, and I sang until I lost my voice!”','Detail and feeling in a chatty tone.'),
+ X('Task prompt: say what you will do next.','Write one closing idea.','“I’m going again next month. Why don’t you come with me? You’d love it!”','It covers the prompt and speaks to the friend.')]);
+WDECK('ex6',['Title and opening purpose','Point 1 with a reason','Point 2 with an example','Recommendation or conclusion'],[
+ X('Informal: “The canteen is really bad and the queues are crazy.”','Rewrite it formally.','“The canteen is often overcrowded, which results in lengthy queues.”','Neutral words and a linking clause.'),
+ X('Comment: “More clubs would be great.”','Develop it in your own words.','“Offering lunchtime clubs would give students a purposeful way to spend their break.”','The idea is developed, not copied.')]);
+
+
+/* ================ READING SECTION ================ */
+const RMAX={ex1:8,ex2:9,ex3:7,ex4:6}, RSET={ex1:EX1_ASSIGNMENTS,ex2:EX2_ASSIGNMENTS,ex3:EX3_ASSIGNMENTS,ex4:EX4_ASSIGNMENTS};
+const RNAME={ex1:"Short answers",ex2:"Matching",ex3:"Note-making",ex4:"Multiple choice"};
+EX3_ASSIGNMENTS[0].q8.accepted.push({label:"open to adult residents of the town",keys:[["adult","resident"]]});
+let rAns={},rRes=null,rEx=null,rId=null,rBound=null,rUid=null,rT=null,rAll={},rGr={},rPick="",rDraft={},rBoundT=null;
+const norm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const hit=(t,groups)=>groups.some(g=>g.some(k=>norm(t).includes(norm(k))));
+/* one row per question: key, label, input type, answer key, auto mark */
+function rRows(ex,it,f){
+  const row=(key,label,model,ok,opts)=>({key,label,given:f[key]||"",model,opts,auto:f[key]&&ok?1:0});
+  const lines=(pre,label,list,n)=>{const used=new Set();return Array.from({length:n},(_,i)=>{const t=f[pre+i]||"",j=list.findIndex((o,j)=>!used.has(j)&&hit(t,o.keys));if(t&&j>=0)used.add(j);return row(pre+i,label+" "+(i+1),list.map(o=>o.label).join("; "),j>=0)})};
+  if(ex==="ex1")return[...it.questions.map(q=>{const k=it.id+"_"+q.qNum;return row(k,q.qNum+". "+q.prompt,q.model,q.keywords.every(g=>g.some(w=>norm(f[k]).includes(norm(w)))))}),...lines(it.id+"_6_","6. "+it.q6.prompt+" Detail",it.q6.options,3)];
+  if(ex==="ex2")return it.statements.map(s=>{const k=it.id+"_"+s.id;return row(k,"7("+s.id+") "+s.text,s.ans,f[k]===s.ans,["A","B","C","D"].map(x=>[x,x]))});
+  if(ex==="ex3")return[...lines(it.id+"_q8_","Question 8: rule",it.q8.accepted,4),...lines(it.id+"_q9_","Question 9: highlight",it.q9.accepted,3)];
+  return it.questions.map(q=>{const k=it.id+"_"+q.qNum;return row(k,q.qNum+". "+q.prompt,q.ans+". "+q.options[q.ans],f[k]===q.ans,Object.entries(q.options).map(([a,t])=>[a,a+". "+t]))});
+}
+const rScore=(ex,rows,m)=>Math.min(RMAX[ex],rows.reduce((n,r)=>n+(m[r.key]??r.auto),0));
+const rList=f=>Object.keys(RSET).flatMap(ex=>RSET[ex].map(it=>({ex,it,rows:rRows(ex,it,f),name:"Assignment "+it.id.slice(1)}))).filter(c=>c.rows.some(r=>r.given.trim()));
+const rSum=(list,m)=>list.reduce((n,c)=>n+rScore(c.ex,c.rows,m),0)+" / "+list.reduce((n,c)=>n+RMAX[c.ex],0);
+
+function rDeck(key){const d=DECKS[key],box=h("section","dk"),body=h("div","dk-body"),count=h("span");let i=0;
+  const draw=()=>{const s=d.s[i];let x="<h2>"+(s.text?"Example":s.t)+"</h2>";
+    if(s.big)x+=`<div class="dk-big">${s.big}</div>`;
+    if(s.order)x+=`<div class="dk-order">${[1,2,3,4,5].map(n=>`<span>Q${n}</span>`).join("→")}<span class="q6">Q6: anywhere</span></div>`;
+    (s.p||[]).forEach(p=>x+="<p>"+p+"</p>");
+    if(s.steps)x+=`<ol class="dk-steps">${s.steps.map((t,n)=>`<li><b>${n+1}</b>${t}</li>`).join("")}</ol>`;
+    if(s.text)x+=`<blockquote>${s.text}</blockquote><p class="dk-q">${s.q}</p><button class="dk-reveal">Show answer</button><div class="dk-a hide"><b>${s.a}</b><p>${s.why}</p></div>`;
+    body.innerHTML=x;count.textContent=(i+1)+" / "+d.s.length;
+    const b=body.querySelector(".dk-reveal");if(b)b.onclick=()=>{const off=body.querySelector(".dk-a").classList.toggle("hide");b.textContent=off?"Show answer":"Hide answer"}};
+  const go=n=>{i=Math.max(0,Math.min(d.s.length-1,i+n));draw()},btn=(t,f)=>{const e=h("button",0,t);e.onclick=f;return e};
+  const top=h("div","dk-top"),nav=h("div","dk-nav");
+  top.append(h("span",0,d.n),btn("Full screen",()=>{if(document.fullscreenElement)document.exitFullscreen();else if(box.classList.contains("dk-max")||!box.requestFullscreen)box.classList.toggle("dk-max");else box.requestFullscreen()}));
+  nav.append(btn("Back",()=>go(-1)),count,btn("Next",()=>go(1)));
+  box.tabIndex=0;box.onkeydown=e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key==="Escape")box.classList.remove("dk-max")};
+  box.append(top,body,nav);draw();return box;}
+
+function rListen(){if(rBound===unsubs||PV||!me)return;rBound=unsubs;rAns={};rRes=null;rEx=rId=null;rUid=me;
+  unsubs.push(onValue(ref(db,"reading/"+me),s=>{const first=!Object.keys(rAns).length;rAns={...(s.val()||{}),...(first?{}:rAns)};if(!$("#sread").contains(document.activeElement))rStudent()},()=>notify("Reading answers cannot load. Publish the new Firebase rules.")));
+  unsubs.push(onValue(ref(db,"readingGrades/"+me),s=>{rRes=s.val();rStudent()},()=>{}));}
+function rSave(k,v){rAns[k]=v;if(PV)return;const s=$("#rstate");s.textContent="Saving…";
+  update(ref(db,"reading/"+rUid),{[k]:v}).then(()=>s.textContent="Saved",()=>s.textContent="Not saved. Check your connection.");}
+function rStudent(){
+  const box=$("#sread");box.innerHTML="";const f=PV?{}:rAns,res=PV?null:rRes;
+  const btn=(t,fn,c)=>{const e=h("button",c||"",t);e.onclick=fn;return e};
+  if(!rEx){const g=h("div","rgrid");
+    Object.keys(RSET).forEach((ex,n)=>g.append(btn("Exercise "+(n+1)+": "+RNAME[ex]+" ("+RMAX[ex]+" marks)",()=>{rEx=ex;rId=null;rStudent()},"rtile")));
+    box.append(h("h2",0,"Reading: choose an exercise"),g);
+    if(res){const l=rList(f),c=h("div","card rpad");c.append(h("h3",0,"Your result: "+rSum(l,res.marks||{})),h("p",0,"Teacher’s feedback: "+(res.comment||"None")),btn("Print result",()=>rPrint(myName,f,res)));box.append(c)}
+    return;}
+  const bar=h("div","rbar");bar.append(btn("← All exercises",()=>{rEx=null;rStudent()},"ghost"),btn("1 · Learn",()=>{rId=null;rStudent()},rId?"ghost":""));
+  RSET[rEx].forEach(it=>bar.append(btn("Practise: Assignment "+it.id.slice(1),()=>{rId=it.id;rStudent()},rId===it.id?"":"ghost")));
+  box.append(bar);
+  if(!rId){box.append(rDeck(rEx+"-strategy"));return;}
+  const it=RSET[rEx].find(x=>x.id===rId),two=h("div","rtwo"),text=h("article","card rpad rtext"),qs=h("div","card rpad");
+  text.append(h("h2",0,it.title));(it.passage||Object.entries(it.sections).map(([k,v])=>k+". "+v)).forEach(p=>text.append(h("p",0,p)));
+  const rows=rRows(rEx,it,f),done=res&&rows.some(r=>r.key in (res.marks||{}));
+  if(done)qs.append(h("h3",0,"Score: "+rScore(rEx,rows,res.marks)+" / "+RMAX[rEx]));
+  rows.forEach(r=>{const l=h("label","rq",r.label);let i;
+    if(r.opts){i=h("select");[["","Choose…"],...r.opts].forEach(([v,t])=>{const o=h("option",0,t);o.value=v;i.append(o)})}else i=h("input");
+    i.value=r.given;i.disabled=!!done;i.oninput=()=>rSave(r.key,i.value);l.append(i);
+    if(done)l.append(h("small",0,(res.marks[r.key]?"✓ 1 mark":"✗ 0 marks")+". Answer: "+r.model));qs.append(l)});
+  const st=h("small",0,PV?"Student view: nothing is saved.":"Your answers save automatically.");st.id="rstate";qs.append(st);
+  two.append(text,qs);box.append(two);
+}
+
+function rTeacherListen(){if(rBoundT===unsubs)return;rBoundT=unsubs;const redraw=()=>{if(document.activeElement?.tagName!=="TEXTAREA")rTeacher()};
+  unsubs.push(onValue(ref(db,"reading"),s=>{rAll=s.val()||{};redraw()},()=>notify("Publish the new Firebase rules (Tasks tab).")));
+  unsubs.push(onValue(ref(db,"readingGrades"),s=>{rGr=s.val()||{};redraw()},()=>{}));}
+function rTeacher(){
+  const box=$("#tread"),y=scrollY;box.innerHTML="";const ids=Object.keys(S);if(!S[rPick])rPick=ids[0]||"";
+  const sel=h("select");ids.forEach(id=>{const o=h("option",0,S[id].name);o.value=id;sel.append(o)});sel.value=rPick;sel.onchange=()=>{rPick=sel.value;rTeacher()};
+  const present=h("select");[["","Show a lesson presentation…"],...Object.keys(RSET).map(e=>[e+"-strategy",DECKS[e+"-strategy"].n])].forEach(([v,t])=>{const o=h("option",0,t);o.value=v;present.append(o)});
+  const stage=h("div");present.onchange=()=>{stage.innerHTML="";if(present.value)stage.append(rDeck(present.value))};
+  box.append(present,stage,h("h2",0,"Reading marking"),sel);
+  if(!rPick){box.append(h("p",0,"Add a student in the Students tab first."));return;}
+  const f=rAll[rPick]||{},g=rGr[rPick]||{},d=rDraft[rPick]||(rDraft[rPick]={m:{},note:null}),m={...g.marks,...d.m},list=rList(f);
+  if(!list.length){box.append(h("p",0,"This student has not answered any reading questions yet."));return;}
+  box.append(h("h3","rtotal","Reading total: "+rSum(list,m)));
+  list.forEach(c=>{const card=h("div","card rpad");card.append(h("h3",0,"Exercise "+c.ex[2]+", "+c.name+": "+rScore(c.ex,c.rows,m)+" / "+RMAX[c.ex]));
+    c.rows.forEach(r=>{const row=h("div","rmark"),info=h("div"),v=m[r.key]??r.auto;info.append(h("div",0,r.label),h("b",0,r.given||"No answer"),h("small",0,"Answer key: "+r.model));
+      const t=h("div","rtick");[["✓",1],["✗",0]].forEach(([x,n])=>{const b=h("button",v===n?(n?"ry":"rn"):"ghost",x);b.setAttribute("aria-pressed",v===n);b.onclick=()=>{d.m[r.key]=n;rTeacher()};t.append(b)});
+      row.append(info,t);card.append(row)});box.append(card)});
+  const ta=h("textarea");ta.rows=3;ta.placeholder="Feedback for the student";ta.value=d.note??g.comment??"";ta.oninput=()=>d.note=ta.value;
+  const rel=h("button",0,"Release reading result"),pr=h("button","ghost","Print result");
+  rel.onclick=async()=>{const marks={...m};list.forEach(c=>c.rows.forEach(r=>marks[r.key]=m[r.key]??r.auto));
+    try{await set(ref(db,"readingGrades/"+rPick),{marks,comment:ta.value.trim(),time:Date.now()});notify("Result released.")}catch(e){notify("Not saved. Publish the new Firebase rules (Tasks tab).")}};
+  pr.onclick=()=>g.marks?rPrint(S[rPick].name,f,g):notify("Release the result first.");
+  box.append(ta,rel,pr);scrollTo(0,y);
+}
+function rPrint(name,f,res){const w=window.open("","_blank");if(!w){notify("Allow pop-ups to print.");return}
+  const list=rList(f),m=res.marks||{},add=(t,x)=>{const e=w.document.createElement(t);e.textContent=x;w.document.body.append(e)};
+  w.document.title="Reading result: "+name;w.document.body.style.fontFamily="Arial";
+  add("h2","Smart StudyGrid: IGCSE ESL reading result");add("p",name+", "+new Date(res.time).toLocaleDateString("en-GB"));add("h3","Total: "+rSum(list,m));add("p","Feedback: "+(res.comment||"None"));
+  list.forEach(c=>{add("h4","Exercise "+c.ex[2]+", "+c.name+": "+rScore(c.ex,c.rows,m)+" / "+RMAX[c.ex]);c.rows.forEach(r=>add("div",(m[r.key]?"✓ ":"✗ ")+r.label+" — "+(r.given||"No answer")))});
+  w.focus();w.print();}
+
+/* navigation: a Reading section for students and teacher */
+sTab=function(mode){
+  [["write","#swrite","#sWrite"],["study","#sstudy","#sStudy"],["read","#sread","#sRead"]].forEach(([k,v,b])=>{$(v).classList.toggle("hide",k!==mode);$(b).classList.toggle("on",k===mode)});
+  if(mode==="study")renderGuide();
+  if(mode==="read"){rListen();rStudent()}
+};
+$("#sRead").onclick=()=>sTab("read");
+TABS.tRead="tread";$("#tRead").onclick=()=>{tab("tRead");rTeacherListen();rTeacher()};
+/* email and report lesson slides sit on top of the existing study guides */
+const baseGuide=renderGuide;
+renderGuide=function(){baseGuide();const k={email:"ex5",report:"ex6"}[sgType];if(k)$("#sstudy").append(rDeck(k))};
 </script>
 </body>
 </html>
