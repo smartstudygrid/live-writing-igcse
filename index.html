@@ -324,7 +324,7 @@ button.rsubmit{width:100%;padding:13px;font-size:16px;margin:8px 0}.rsent{backgr
         </div>
         <div id="secs"></div>
         <div id="notes" class="sec hide"><h3><b id="notesHd">Teacher's notes on your article</b> <span>tap a highlight</span></h3><div id="nbody" class="wbody" style="max-height:none"></div></div>
-        <button id="prev" class="ghost" style="font-size:16px;padding:12px 20px;margin-right:8px">Preview PDF</button><button id="fin" style="font-size:16px;padding:12px 20px">Finish and download PDF</button> <button id="sub" style="font-size:16px;padding:12px 20px">Submit this task</button>
+        <div id="donemsg" role="status" class="hide" style="margin:10px 0;padding:12px 16px;border:2px solid #14804a;border-radius:8px;color:#14804a;font-weight:700">✓ Done. This task has been sent to your teacher.</div><button id="prev" class="ghost" style="font-size:16px;padding:12px 20px;margin-right:8px">Preview PDF</button><button id="fin" style="font-size:16px;padding:12px 20px">Finish and download PDF</button> <button id="sub" style="font-size:16px;padding:12px 20px">Submit this task</button>
         <span id="sstate" style="margin-left:10px;color:var(--mut)"></span>
       </div>
       <div class="side">
@@ -1675,7 +1675,9 @@ function data(status){
 }
 const sent=()=>!PV&&drafts[curId]?.status==="submitted";
 function lock(){const x=sent();["#title",...KEYS.map(k=>"#ta_"+k)].forEach(i=>{const e=$(i);if(e)e.readOnly=x});
-  $("#fin").disabled=x;const b=$("#sub");b.disabled=x;b.textContent=x?"✓ Submitted":"Submit this task";}
+  $("#fin").disabled=x;const b=$("#sub");b.disabled=x;b.textContent=x?"✓ Submitted":"Submit this task";
+  $("#donemsg").classList.toggle("hide",!x);
+  [...$("#task").options].forEach(o=>{o.dataset.n??=o.textContent;o.textContent=o.dataset.n+(!PV&&drafts[o.value]?.status==="submitted"?" ✓ Done":"")});}
 async function submitW(){
   if(PV){$("#sstate").textContent="Preview only: nothing is submitted.";return}
   if(blank(data()))return notify("Write something first.");
@@ -2350,7 +2352,7 @@ function rStudent(){
   const box=$("#sread");box.innerHTML="";const f=PV?{}:rAns,res=PV?null:rRes;
   const btn=(t,fn,c)=>{const e=h("button",c||"",t);e.onclick=fn;return e};
   if(!rEx){const g=h("div","rgrid");
-    Object.keys(RSET).forEach((ex,n)=>g.append(btn("Exercise "+(n+1)+": "+RNAME[ex]+" ("+RMAX[ex]+" marks)",()=>{rEx=ex;rId=null;rStudent()},"rtile")));
+    Object.keys(RSET).forEach((ex,n)=>g.append(btn("Exercise "+(n+1)+": "+RNAME[ex]+" ("+RMAX[ex]+" marks)"+(PV?"":" · "+RSET[ex].filter(it=>f["sub_"+it.id]).length+" of "+RSET[ex].length+" submitted"),()=>{rEx=ex;rId=null;rStudent()},"rtile")));
     box.append(h("h2",0,"Reading: choose an exercise"),g);
     if(res){const l=rList(f).filter(c=>rMarked(c,res.marks)),c=h("div","card rpad");c.append(h("h3",0,"Your result: "+rSum(l,res.marks||{})),h("p",0,"Teacher’s feedback: "+(res.comment||"None")),btn("Download result PDF",()=>rPrint(myName,f,res)));box.append(c)}
     return;}
